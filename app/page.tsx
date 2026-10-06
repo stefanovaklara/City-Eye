@@ -62,6 +62,31 @@ function CityVisual() {
   );
 }
 
+const recentReports = [
+  { category: "Street lighting", title: "Streetlight flickering by the river", location: "Kej 13 Noemvri, Skopje", status: "Under review", tone: "gold" },
+  { category: "Roads & sidewalks", title: "Uneven paving near the old bazaar", location: "Shirok Sokak, Bitola", status: "In progress", tone: "coral" },
+  { category: "Waste & recycling", title: "Recycling point needs collection", location: "Hackney Road, London", status: "Resolved", tone: "green" },
+];
+
+function RecentReports() {
+  return (
+    <section className="recent-section" aria-labelledby="recent-reports-title">
+      <div className="recent-heading">
+        <div><span className="eyebrow">Neighbors keeping an eye out</span><h2 id="recent-reports-title">Recent city reports</h2></div>
+        <a className="recent-link" href="#reports">Explore all reports <span aria-hidden="true">→</span></a>
+      </div>
+      <div className="recent-grid">
+        {recentReports.map((report) => (
+          <article className="recent-card" key={report.title}>
+            <div className="recent-card-top"><span className={`recent-category ${report.tone}`}>{report.category}</span><span className={`recent-status status-${report.tone}`}><i />{report.status}</span></div>
+            <h3>{report.title}</h3>
+            <p className="recent-location"><span aria-hidden="true">⌖</span>{report.location}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 export default function Home() {
   return (
     <main>
@@ -75,6 +100,11 @@ export default function Home() {
           <div className="hero-proof"><div className="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span><span>+</span></div><p><strong>Good neighbors make great cities.</strong><br />Join people looking out for their block.</p></div>
         </div>
         <CityVisual />
+      </section>
+      <RecentReports />
+      <section className="city-reach" aria-labelledby="city-reach-title">
+        <div className="city-reach-copy"><span className="eyebrow">Rooted here. Ready for anywhere.</span><h2 id="city-reach-title">From Skopje to every city.</h2><p>CityEye starts with local communities and is designed to help neighbors make a difference in cities around the world.</p></div>
+        <div className="city-list" aria-label="Cities CityEye is designed for"><span>Skopje</span><span>Bitola</span><span>Ohrid</span><span>London</span><span>Berlin</span><span>New York</span></div>
       </section>
       <section className="how-strip" id="how-it-works">
         <div className="how-intro"><span className="eyebrow">City care, made simple</span><h2>One small report.<br />A better block.</h2></div>
