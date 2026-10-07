@@ -1,0 +1,525 @@
+.page {
+  min-height: 100vh;
+  background: #fbfcf8;
+  color: #18332c;
+}
+
+.header {
+  height: 78px;
+  padding: 0 max(28px, calc((100vw - 1156px) / 2));
+  border-bottom: 1px solid rgba(24, 51, 44, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #18332c;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+
+.brandMark {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  color: #36775b;
+}
+
+.brandMark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brandAccent {
+  color: #438366;
+}
+
+.homeLink {
+  color: #587661;
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 160ms ease;
+}
+
+.homeLink:hover {
+  color: #2a755b;
+}
+
+.content {
+  width: min(100% - 56px, 1080px);
+  margin: 0 auto;
+  padding: 66px 0 88px;
+}
+
+.pageIntro {
+  position: relative;
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: #77917e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.65px;
+  text-transform: uppercase;
+}
+
+.pageIntro h1 {
+  margin: 12px 0 10px;
+  color: #19372f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 5vw, 54px);
+  font-weight: 500;
+  letter-spacing: -1.8px;
+  line-height: 1.05;
+}
+
+.pageIntro p {
+  max-width: 530px;
+  margin: 0;
+  color: #68776e;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.reportCount {
+  display: inline-block;
+  margin-top: 18px;
+  color: #789080;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.reportGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.reportCard,
+.stateCard,
+.skeletonCard {
+  border: 1px solid #e7ece5;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(35, 67, 50, 0.05);
+}
+
+.reportCard {
+  min-height: 222px;
+  padding: 18px 18px 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 9px;
+}
+
+.category {
+  max-width: 60%;
+  overflow: hidden;
+  color: #66806c;
+  font-size: 9px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 30px;
+  padding: 6px 9px;
+  font-size: 9px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.statusOpen {
+  background: #f7f0dc;
+  color: #967329;
+}
+
+.statusInProgress {
+  background: #f8e8e0;
+  color: #ad684a;
+}
+
+.statusResolved {
+  background: #e8f1e8;
+  color: #508063;
+}
+
+.statusUnknown {
+  background: #eef1ed;
+  color: #69776d;
+}
+
+.reportCard h2 {
+  margin: 16px 0 8px;
+  color: #30483a;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.35px;
+  line-height: 1.4;
+}
+
+.description {
+  margin: 0 0 20px;
+  color: #77847b;
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.cardMeta {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #f0f2ee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #929b94;
+  font-size: 9px;
+}
+
+.location {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.location span {
+  color: #7c9882;
+  font-size: 14px;
+}
+
+.cardMeta time {
+  flex-shrink: 0;
+}
+
+.stateCard {
+  min-height: 230px;
+  padding: 38px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.stateIcon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 13px;
+  border-radius: 50%;
+  background: #edf3eb;
+  color: #508063;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.stateCard h2 {
+  margin: 0 0 7px;
+  color: #30483a;
+  font: 500 21px/1.3 Georgia, "Times New Roman", serif;
+}
+
+.stateCard p {
+  margin: 0;
+  color: #7b887f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.skeletonCard {
+  min-height: 222px;
+  padding: 19px;
+}
+
+.skeletonTag,
+.skeletonTitle,
+.skeletonLine,
+.skeletonLineShort {
+  display: block;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #edf1eb 25%, #f7f8f5 50%, #edf1eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeletonTag {
+  width: 92px;
+  height: 22px;
+}
+
+.skeletonTitle {
+  width: 78%;
+  height: 19px;
+  margin-top: 25px;
+}
+
+.skeletonLine,
+.skeletonLineShort {
+  height: 10px;
+  margin-top: 16px;
+}
+
+.skeletonLineShort {
+  width: 58%;
+  margin-top: 9px;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (max-width: 900px) {
+  .reportGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    height: 68px;
+    padding: 0 20px;
+  }
+
+  .content {
+    width: calc(100% - 40px);
+    padding: 46px 0 60px;
+  }
+
+  .pageIntro {
+    margin-bottom: 23px;
+  }
+
+  .pageIntro h1 {
+    font-size: 40px;
+    letter-spacing: -1.3px;
+  }
+
+  .pageIntro p {
+    font-size: 13px;
+  }
+
+  .reportGrid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .reportCard {
+    min-height: 205px;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonTag,
+  .skeletonTitle,
+  .skeletonLine,
+  .skeletonLineShort {
+    animation: none;
+  }
+
+  .homeLink {
+    transition: none;
+  }
+}
+.filters {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.6fr) repeat(2, minmax(170px, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin: 0 0 5px;
+}
+
+.filterField {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #66806c;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.filterField input,
+.filterField select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid #e1e8e0;
+  border-radius: 7px;
+  background: #fff;
+  color: #30483a;
+  font: inherit;
+  font-size: 11px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.filterField input:focus,
+.filterField select:focus {
+  border-color: #75a184;
+  box-shadow: 0 0 0 3px rgba(86, 131, 106, 0.12);
+}
+
+.filterField select {
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.searchInputWrap {
+  position: relative;
+  display: block;
+}
+
+.filterField .searchInputWrap input {
+  padding: 0 13px 0 37px;
+}
+
+.filterField input::placeholder {
+  color: #a2aba4;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  transform: translateY(-52%);
+  color: #789080;
+  font-size: 20px;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+.resultsHeading {
+  min-height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.resultsHeading .reportCount {
+  margin-top: 0;
+}
+
+.clearInline {
+  padding: 5px 0 5px 8px;
+  border: 0;
+  background: transparent;
+  color: #587661;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.clearInline:hover,
+.clearButton:hover {
+  color: #2a755b;
+  text-decoration: underline;
+}
+
+.filteredEmpty {
+  margin-top: 5px;
+}
+
+.clearButton {
+  margin-top: 17px;
+  padding: 9px 13px;
+  border: 1px solid #dce6dc;
+  border-radius: 6px;
+  background: #fbfcf8;
+  color: #476653;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.clearButton:hover {
+  border-color: #b7cdb9;
+}
+
+@media (max-width: 900px) {
+  .filters {
+    grid-template-columns: minmax(200px, 1.3fr) repeat(2, minmax(145px, 1fr));
+    gap: 9px;
+  }
+}
+
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: 1fr;
+    gap: 11px;
+    margin-bottom: 7px;
+  }
+
+  .filterField input,
+  .filterField select {
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filterField input,
+  .filterField select,
+  .clearButton {
+    transition: none;
+  }
+}
+
+.reportLink {
+  display: block;
+  border-radius: 11px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.reportLink .reportCard {
+  height: 100%;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.reportLink:hover .reportCard {
+  transform: translateY(-3px);
+  border-color: #d2e0d1;
+  box-shadow: 0 14px 34px rgba(35, 67, 50, 0.1);
+}
+
+.reportLink:focus-visible {
+  outline: 2px solid #56836a;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reportLink .reportCard {
+    transition: none;
+  }
+}

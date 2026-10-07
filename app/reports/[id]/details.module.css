@@ -1,0 +1,234 @@
+.detailContent {
+  max-width: 900px;
+}
+
+.backLink,
+.stateLink {
+  display: inline-flex;
+  align-items: center;
+  color: #587661;
+  font-size: 11px;
+  font-weight: 650;
+  transition: color 150ms ease;
+}
+
+.backLink {
+  margin: 0 0 18px;
+}
+
+.backLink:hover,
+.stateLink:hover {
+  color: #2a755b;
+}
+
+.detailCard,
+.stateCard,
+.detailSkeleton {
+  border: 1px solid #e7ece5;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(35, 67, 50, 0.06);
+}
+
+.detailCard {
+  padding: clamp(22px, 5vw, 48px);
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.category {
+  color: #66806c;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.detailCard h1 {
+  margin: 23px 0 19px;
+  color: #19372f;
+  font: 500 clamp(30px, 5vw, 46px)/1.12 Georgia, "Times New Roman", serif;
+  letter-spacing: -1.3px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 15px 0;
+  border-top: 1px solid #edf0eb;
+  border-bottom: 1px solid #edf0eb;
+  color: #7f8b82;
+  font-size: 11px;
+}
+
+.meta > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metaIcon {
+  color: #789080;
+  font-size: 15px;
+}
+
+.description {
+  padding-top: 24px;
+}
+
+.description h2 {
+  margin: 0 0 10px;
+  color: #30483a;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.description p {
+  margin: 0;
+  color: #68776e;
+  font-size: 13px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.stateCard {
+  min-height: 280px;
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.stateIcon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #edf3eb;
+  color: #508063;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.stateCard h1 {
+  margin: 0 0 8px;
+  color: #30483a;
+  font: 500 24px/1.25 Georgia, "Times New Roman", serif;
+}
+
+.stateCard p {
+  max-width: 420px;
+  margin: 0;
+  color: #7b887f;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.stateLink {
+  margin-top: 17px;
+  padding: 9px 12px;
+  border: 1px solid #dce6dc;
+  border-radius: 6px;
+}
+
+.detailSkeleton {
+  min-height: 360px;
+  padding: clamp(22px, 5vw, 48px);
+}
+
+.skeletonBack,
+.skeletonCategory,
+.skeletonTitle,
+.skeletonMeta,
+.skeletonLine,
+.skeletonLineShort {
+  display: block;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #edf1eb 25%, #f7f8f5 50%, #edf1eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+.skeletonBack {
+  width: 105px;
+  height: 12px;
+  margin-bottom: 18px;
+}
+
+.skeletonCategory {
+  width: 120px;
+  height: 20px;
+}
+
+.skeletonTitle {
+  width: 65%;
+  height: 36px;
+  margin-top: 28px;
+}
+
+.skeletonMeta {
+  width: 42%;
+  height: 13px;
+  margin: 22px 0;
+}
+
+.skeletonLine,
+.skeletonLineShort {
+  height: 11px;
+  margin-top: 12px;
+}
+
+.skeletonLineShort {
+  width: 68%;
+}
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (max-width: 600px) {
+  .detailContent {
+    padding-top: 34px;
+  }
+
+  .detailCard {
+    padding: 20px;
+  }
+
+  .detailCard h1 {
+    font-size: 32px;
+  }
+
+  .meta {
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .stateCard {
+    min-height: 245px;
+    padding: 28px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backLink,
+  .stateLink {
+    transition: none;
+  }
+
+  .skeletonBack,
+  .skeletonCategory,
+  .skeletonTitle,
+  .skeletonMeta,
+  .skeletonLine,
+  .skeletonLineShort {
+    animation: none;
+  }
+}
