@@ -4,6 +4,7 @@ import { useActionState, useEffect, useId, useRef, useState, startTransition, ty
 import type { Dictionary } from "@/lib/dictionaries";
 import { categoryOrder, type CategoryKey } from "@/lib/reports";
 import { createReport } from "./actions";
+import { lookupAddress } from "./location-actions";
 import { limits, photoTypes, type FieldName, type FormErrorCode, type ReportFormState } from "./form-config";
 import styles from "./report.module.css";
 
@@ -62,7 +63,7 @@ function validate(values: { title: string; category: string; location: string; d
   return errors;
 }
 
-export default function ReportForm({ t, categories }: { t: FormLabels; categories: Record<CategoryKey, string> }) {
+export default function ReportForm({ t, categories, locale }: { t: FormLabels; categories: Record<CategoryKey, string>; locale: string }) {
   const [state, formAction, isPending] = useActionState<ReportFormState, FormData>(createReport, { status: "idle" });
   const [values, setValues] = useState({ title: "", category: "", location: "", description: "" });
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldName, FormErrorCode>>>({});
@@ -70,6 +71,9 @@ export default function ReportForm({ t, categories }: { t: FormLabels; categorie
   const [photo, setPhoto] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [preparingPhoto, setPreparingPhoto] = useState(false);
+  const [position, setPosition] = useState<{ latitude: number; longitude: number; accuracy: number } | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [locationError, setLocationError] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const id = useId();
@@ -123,6 +127,31 @@ export default function ReportForm({ t, categories }: { t: FormLabels; categorie
     setPreview(URL.createObjectURL(prepared));
   }
 
+  function shareLocation() {
+    if (!("geolocation" in navigator)) {
+      setLocationError(t.errLocationUnavailable);
+      return;
+    }
+    setLocating(true);
+    setLocationError(null);
+    navigator.geolocation.getCurrentPosition(
+      async ({ coords }) => {
+        const found = { latitude: coords.latitude, longitude: coords.longitude, accuracy: Math.round(coords.accuracy) };
+        setPosition(found);
+        setLocating(false);
+        if (!values.location.trim()) {
+          const address = await lookupAddress(found.latitude, found.longitude, locale).catch(() => null);
+          if (address) setValues((current) => (current.location.trim() ? current : { ...current, location: address }));
+        }
+      },
+      (error) => {
+        setLocating(false);
+        setLocationError(error.code === error.PERMISSION_DENIED ? t.errLocationDenied : t.errLocationUnavailable);
+      },
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 },
+    );
+  }
+
   function removePhoto() {
     setPhoto(null);
     setPreview(null);
@@ -151,6 +180,10 @@ export default function ReportForm({ t, categories }: { t: FormLabels; categorie
     data.set("location", values.location);
     data.set("description", values.description);
     if (startedAt.current) data.set("startedAt", String(startedAt.current));
+    if (position) {
+      data.set("latitude", String(position.latitude));
+      data.set("longitude", String(position.longitude));
+    }
     data.set("website", (event.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "");
     if (photo) data.set("photo", photo);
     startTransition(() => formAction(data));
@@ -223,6 +256,20 @@ export default function ReportForm({ t, categories }: { t: FormLabels; categorie
             aria-invalid={Boolean(fieldErrors.location) || undefined}
             aria-describedby={describedBy("location")}
           />
+        </div>
+        <div className={styles.locationRow}>
+          {position ? (
+            <p className={styles.locationOk} role="status">
+              <span aria-hidden="true">●</span>
+              {t.located.replace("{meters}", String(position.accuracy))}
+              <button type="button" className={styles.textButton} onClick={() => setPosition(null)}>{t.removeLocation}</button>
+            </p>
+          ) : (
+            <button type="button" className={styles.locationButton} onClick={shareLocation} disabled={locating} aria-busy={locating || undefined}>
+              <span aria-hidden="true">◎</span> {locating ? t.locating : t.useLocation}
+            </button>
+          )}
+          {locationError && <p className={styles.locationError} role="alert">{locationError}</p>}
         </div>
         {fieldErrors.location && <p className={styles.error} id={`${id}-location-error`}>{message(fieldErrors.location)}</p>}
       </div>

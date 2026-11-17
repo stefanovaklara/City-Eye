@@ -9,6 +9,8 @@ export type Report = {
   image_url?: string | null;
   hidden?: boolean | null;
   status_changed_at?: string | null;
+  latitude?: number | null;
+  longitude?: number | null;
   /** Date already formatted on the server, so browsers without Macedonian date data still show it correctly. */
   dateLabel?: string | null;
 };

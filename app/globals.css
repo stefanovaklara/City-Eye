@@ -94,3 +94,9 @@ h1{margin:25px 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:clam
 .header-cta>span[aria-hidden]{color:var(--blush)}
 .recent-card-link:hover .recent-card{border-color:var(--blush)!important}
 .category-tile:hover{border-color:var(--blush)!important}
+
+/* Report map (Leaflet) */
+.report-map{position:relative;overflow:hidden;border:1px solid #e7ece5;border-radius:12px;background:#eef2ea}.report-map-canvas{position:absolute;inset:0;z-index:0}.report-map-loading{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:#6b7d71;font-size:13px;font-weight:600}
+.report-map .leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 12px 28px rgba(36,75,58,.18)}.report-map .leaflet-popup-content{margin:12px 14px;font-family:inherit}
+.map-popup{display:flex;flex-direction:column;gap:5px;min-width:180px}.map-popup strong{font-size:14px;color:#19372f;line-height:1.35}.map-popup small{font-size:12px;color:#7f8b82}.map-popup a{margin-top:2px;font-size:13px;font-weight:650;color:#2b7055!important}
+.map-popup-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#4e6656;text-transform:uppercase;letter-spacing:.6px}.map-popup-status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--dot)}

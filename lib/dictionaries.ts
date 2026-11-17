@@ -14,6 +14,7 @@ const en = {
   },
   common: {
     navStats: "Statistics",
+    navMap: "Map",
     navMyReports: "My reports",
     menuOpen: "Menu",
     menuClose: "Close menu",
@@ -171,6 +172,7 @@ const en = {
     shareByEmail: "Share by email",
     shareText: "Help get this fixed: {title}",
     openMap: "Open in map",
+    mapTitle: "On the map",
     relatedTitle: "More reports like this",
     savedHint: "Saved to “My reports” on this device, so you can follow it.",
     myReportsLink: "Go to My reports",
@@ -216,6 +218,12 @@ const en = {
     locationLabel: "Where is it?",
     locationHint: "Street and number, a landmark, and the city.",
     locationPlaceholder: "Partizanska 12, near the bus stop, Skopje",
+    useLocation: "Use my location",
+    locating: "Finding you…",
+    located: "Location added (±{meters} m)",
+    removeLocation: "Remove",
+    errLocationDenied: "Location access is blocked. You can still type the address.",
+    errLocationUnavailable: "We couldn’t get your location. Please type the address.",
     descriptionLabel: "Describe it",
     descriptionHint: "What’s wrong, since when, and is it dangerous?",
     descriptionPlaceholder:
@@ -358,6 +366,17 @@ const en = {
     empty: "No reports here.",
     statusChanged: "Status changed {date}",
   },
+  map: {
+    metaTitle: "Map",
+    metaDescription: "Every CityEye report with a location, on one map.",
+    eyebrow: "Map",
+    title: "Reports on the map",
+    intro: "Every report with a location, colored by its status. Tap a pin to see the report.",
+    loading: "Loading the map…",
+    empty: "No reports with a location yet.",
+    notShown: { one: "{count} report has no exact location yet, so it isn’t on the map.", other: "{count} reports have no exact location yet, so they aren’t on the map." } satisfies Plural,
+    mapLabel: "Map of reports",
+  },
 };
 
 export type Dictionary = typeof en;
@@ -369,6 +388,7 @@ const mk: Dictionary = {
   },
   common: {
     navStats: "Статистика",
+    navMap: "Мапа",
     navMyReports: "Мои пријави",
     menuOpen: "Мени",
     menuClose: "Затвори мени",
@@ -526,6 +546,7 @@ const mk: Dictionary = {
     shareByEmail: "Сподели по е-пошта",
     shareText: "Помогни ова да се поправи: {title}",
     openMap: "Отвори на мапа",
+    mapTitle: "На мапа",
     relatedTitle: "Слични пријави",
     savedHint: "Зачувано во „Мои пријави“ на овој уред, за да ја следиш.",
     myReportsLink: "Кон Мои пријави",
@@ -571,6 +592,12 @@ const mk: Dictionary = {
     locationLabel: "Каде се наоѓа?",
     locationHint: "Улица и број, позната точка и град.",
     locationPlaceholder: "Партизанска 12, кај автобуската станица, Скопје",
+    useLocation: "Користи ја мојата локација",
+    locating: "Те бараме…",
+    located: "Локацијата е додадена (±{meters} m)",
+    removeLocation: "Отстрани",
+    errLocationDenied: "Пристапот до локацијата е блокиран. Сепак можеш да ја напишеш адресата.",
+    errLocationUnavailable: "Не можевме да ја најдеме твојата локација. Напиши ја адресата.",
     descriptionLabel: "Опиши го",
     descriptionHint: "Што не е во ред, од кога и дали е опасно?",
     descriptionPlaceholder:
@@ -712,6 +739,17 @@ const mk: Dictionary = {
     view: "Отвори",
     empty: "Нема пријави тука.",
     statusChanged: "Статусот сменет {date}",
+  },
+  map: {
+    metaTitle: "Мапа",
+    metaDescription: "Сите пријави на CityEye со локација, на една мапа.",
+    eyebrow: "Мапа",
+    title: "Пријави на мапа",
+    intro: "Секоја пријава со локација, обоена според статусот. Кликни на пин за да ја видиш пријавата.",
+    loading: "Се вчитува мапата…",
+    empty: "Сè уште нема пријави со локација.",
+    notShown: { one: "{count} пријава сè уште нема точна локација, па не е на мапата.", other: "{count} пријави сè уште немаат точна локација, па не се на мапата." },
+    mapLabel: "Мапа на пријавите",
   },
 };
 

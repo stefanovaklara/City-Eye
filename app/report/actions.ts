@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { geocodeAddress, parseCoordinates } from "@/lib/geocode";
 import { categoryOrder, categoryValues, type CategoryKey } from "@/lib/reports";
 import { supabase } from "@/lib/supabase";
 import { limits, photoTypes, PHOTO_BUCKET, type FieldName, type FormErrorCode, type ReportFormState } from "./form-config";
@@ -64,19 +65,23 @@ export async function createReport(_previous: ReportFormState, formData: FormDat
     }
   }
 
-  const row: Record<string, string> = {
+  // Exact position from the phone's GPS when shared; otherwise look the typed address up.
+  const coordinates = parseCoordinates(formData.get("latitude"), formData.get("longitude")) ?? (await geocodeAddress(values.location));
+
+  const row: Record<string, string | number> = {
     title: values.title,
     category: categoryValues[values.category as CategoryKey],
     location: values.location,
     description: values.description,
     status: "open",
+    ...(coordinates ? { latitude: coordinates.latitude, longitude: coordinates.longitude } : {}),
   };
 
   let reportId: string | null = null;
   let errorCode: FormErrorCode | null = null;
 
   try {
-    const payload: Record<string, string> = imageUrl ? { ...row, image_url: imageUrl } : row;
+    const payload: Record<string, string | number> = imageUrl ? { ...row, image_url: imageUrl } : row;
     let result = await supabase
       .from("reports")
       .insert(payload)

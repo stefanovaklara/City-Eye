@@ -757,3 +757,11 @@ button.stateLink {
     transform: none;
   }
 }
+
+.mapSection {
+  margin-top: 16px;
+}
+
+.miniMap {
+  height: 220px;
+}

@@ -15,12 +15,13 @@ export function BrandMark() {
   );
 }
 
-type NavKey = "reports" | "about" | "report" | "stats" | "my-reports";
+type NavKey = "reports" | "about" | "report" | "stats" | "my-reports" | "map";
 
 export function SiteHeader({ t, locale, home = false, current }: { t: Dictionary; locale: Locale; home?: boolean; current?: NavKey }) {
   const howHref = home ? "#how-it-works" : "/#how-it-works";
   const mobileLinks: MenuLink[] = [
     { href: "/reports", label: t.common.navReports, current: current === "reports" },
+    { href: "/map", label: t.common.navMap, current: current === "map" },
     { href: "/my-reports", label: t.common.navMyReports, current: current === "my-reports" },
     { href: "/stats", label: t.common.navStats, current: current === "stats" },
     { href: howHref, label: t.common.navHowItWorks },
@@ -35,6 +36,7 @@ export function SiteHeader({ t, locale, home = false, current }: { t: Dictionary
         </Link>
         <nav className="main-nav" aria-label={t.common.mainNav}>
           <Link href="/reports" aria-current={current === "reports" ? "page" : undefined}>{t.common.navReports}</Link>
+          <Link href="/map" aria-current={current === "map" ? "page" : undefined}>{t.common.navMap}</Link>
           <Link href="/stats" aria-current={current === "stats" ? "page" : undefined}>{t.common.navStats}</Link>
           <Link href="/about" aria-current={current === "about" ? "page" : undefined}>{t.common.navAbout}</Link>
         </nav>
@@ -65,6 +67,7 @@ export function SiteFooter({ t }: { t: Dictionary }) {
       <nav className="footer-links" aria-label="Footer">
         <Link href="/reports">{t.common.navReports}</Link>
         <Link href="/report">{t.common.reportCta}</Link>
+        <Link href="/map">{t.common.navMap}</Link>
         <Link href="/my-reports">{t.common.navMyReports}</Link>
         <Link href="/stats">{t.common.navStats}</Link>
         <Link href="/about">{t.common.navAbout}</Link>

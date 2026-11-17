@@ -3,6 +3,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import ReportMap from "@/app/components/report-map";
 import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
 import { fill, type Dictionary } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
@@ -90,6 +91,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
   const title = report?.title || t.reports.untitled;
   const reportedAt = report ? formatDateTime(report.created_at, locale) : null;
   const reportedOn = report ? formatDateTime(report.created_at, locale, false) : null;
+  const hasCoordinates = typeof report?.latitude === "number" && typeof report?.longitude === "number";
 
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
@@ -153,7 +155,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
                   <dt>{t.detail.location}</dt>
                   <dd>{report.location || t.reports.noLocation}</dd>
                   {report.location && (
-                    <a className={styles.mapLink} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(report.location)}`} target="_blank" rel="noopener noreferrer">
+                    <a className={styles.mapLink} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hasCoordinates ? `${report.latitude},${report.longitude}` : report.location)}`} target="_blank" rel="noopener noreferrer">
                       {t.detail.openMap} <span aria-hidden="true">↗</span>
                     </a>
                   )}
@@ -175,6 +177,19 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
                   <img src={report.image_url} alt={fill(t.detail.photoAlt, { title })} />
                 </a>
               </figure>
+            )}
+
+            {hasCoordinates && (
+              <section className={styles.mapSection} aria-label={t.detail.mapTitle}>
+                <ReportMap
+                  points={[{ id: String(report.id), title, latitude: report.latitude as number, longitude: report.longitude as number, status: statusKey, statusLabel: t.status[statusKey === "unknown" ? "open" : statusKey], meta: report.location ?? "" }]}
+                  label={t.detail.mapTitle}
+                  loadingLabel={t.map.loading}
+                  viewLabel={t.home.viewReport}
+                  interactive={false}
+                  className={styles.miniMap}
+                />
+              </section>
             )}
 
             <ProgressTracker statusKey={statusKey} reportedOn={reportedOn} changedOn={formatDateTime(report.status_changed_at, locale, false)} t={t} />
