@@ -15,7 +15,7 @@ export function BrandMark() {
   );
 }
 
-type NavKey = "reports" | "about" | "report" | "stats" | "my-reports" | "map";
+type NavKey = "reports" | "about" | "report" | "stats" | "my-reports" | "map" | "privacy";
 
 export function SiteHeader({ t, locale, home = false, current }: { t: Dictionary; locale: Locale; home?: boolean; current?: NavKey }) {
   const howHref = home ? "#how-it-works" : "/#how-it-works";
@@ -71,6 +71,7 @@ export function SiteFooter({ t }: { t: Dictionary }) {
         <Link href="/my-reports">{t.common.navMyReports}</Link>
         <Link href="/stats">{t.common.navStats}</Link>
         <Link href="/about">{t.common.navAbout}</Link>
+        <Link href="/privacy">{t.common.navPrivacy}</Link>
       </nav>
       <span className="footer-made">{t.common.footerMade} <b>♥</b></span>
     </footer>

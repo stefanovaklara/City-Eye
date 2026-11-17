@@ -720,3 +720,14 @@
   color: #a2654c;
   font-size: 13px;
 }
+
+.privacy p {
+  margin: 0;
+}
+
+.privacy a {
+  color: #2b7055;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

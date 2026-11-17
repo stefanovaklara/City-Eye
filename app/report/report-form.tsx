@@ -339,7 +339,12 @@ export default function ReportForm({ t, categories, locale }: { t: FormLabels; c
       </div>
 
       <div className={styles.submitRow}>
-        <p className={styles.privacy}><span aria-hidden="true">◎</span>{t.privacy}</p>
+        <div className={styles.privacy}>
+          <span aria-hidden="true">◎</span>
+          <p>
+            {t.privacy} {t.agree} <a href="/privacy" target="_blank" rel="noopener">{t.agreeLink}</a>.
+          </p>
+        </div>
         <button className={styles.submit} type="submit" disabled={isPending || preparingPhoto} aria-busy={isPending || undefined}>
           {isPending ? t.submitting : t.submit} <span aria-hidden="true">↗</span>
         </button>
