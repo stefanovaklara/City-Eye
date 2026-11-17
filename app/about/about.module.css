@@ -29,8 +29,8 @@
 .hero h1 {
   margin: 14px 0 16px;
   color: #19372f;
-  font: 500 clamp(40px, 6vw, 66px)/1.02 Georgia, "Times New Roman", serif;
-  letter-spacing: -2.2px;
+  font: 500 clamp(40px, 6vw, 66px)/1.14 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.6px;
 }
 
 .hero p {

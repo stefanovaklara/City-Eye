@@ -75,7 +75,7 @@
   margin: 23px 0 19px;
   color: #19372f;
   font: 500 clamp(30px, 5vw, 46px)/1.12 Georgia, "Times New Roman", serif;
-  letter-spacing: -1.3px;
+  letter-spacing: -0.6px;
 }
 
 .facts {

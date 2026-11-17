@@ -25,8 +25,8 @@
 .intro h1 {
   margin: 12px 0 12px;
   color: #19372f;
-  font: 500 clamp(34px, 5vw, 48px)/1.08 Georgia, "Times New Roman", serif;
-  letter-spacing: -1.4px;
+  font: 500 clamp(34px, 5vw, 48px)/1.14 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.6px;
 }
 
 .intro p {
