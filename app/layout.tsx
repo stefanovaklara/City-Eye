@@ -1,15 +1,37 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { getI18n } from "@/lib/i18n";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-export const metadata: Metadata = {
-  title: "CityEye — A better city starts with being seen",
-  description: "Spot something that needs attention? Report it to your city and follow its progress with CityEye.",
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, t } = await getI18n();
+
+  return {
+    ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+    title: { default: t.meta.siteTitle, template: "%s | CityEye" },
+    description: t.meta.siteDescription,
+    applicationName: "CityEye",
+    openGraph: {
+      type: "website",
+      siteName: "CityEye",
+      title: t.meta.siteTitle,
+      description: t.meta.siteDescription,
+      locale: locale === "mk" ? "mk_MK" : "en_US",
+    },
+    twitter: { card: "summary_large_image", title: t.meta.siteTitle, description: t.meta.siteDescription },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#2b7055",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}><body className="min-h-full flex flex-col">{children}</body></html>;
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { locale } = await getI18n();
+  return <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}><body className="min-h-full flex flex-col">{children}</body></html>;
 }

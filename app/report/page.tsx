@@ -1,0 +1,62 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
+import { getI18n } from "@/lib/i18n";
+import ReportForm from "./report-form";
+import styles from "./report.module.css";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.form.metaTitle, description: t.form.metaDescription };
+}
+
+export const dynamic = "force-dynamic";
+
+export default async function ReportPage() {
+  const { locale, t } = await getI18n();
+
+  return (
+    <main className={styles.page}>
+      <SiteHeader t={t} locale={locale} current="report" />
+      <section className={styles.content} aria-labelledby="report-title">
+        <nav className={styles.breadcrumb} aria-label={t.detail.breadcrumbAria}>
+          <Link href="/">CityEye</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{t.form.title}</span>
+        </nav>
+        <div className={styles.layout}>
+          <div className={styles.main}>
+            <div className={styles.intro}>
+              <span className={styles.eyebrow}>{t.form.eyebrow}</span>
+              <h1 id="report-title">{t.form.title}</h1>
+              <p>{t.form.intro}</p>
+            </div>
+            <div className={styles.card}>
+              <ReportForm t={t.form} categories={t.categories} />
+            </div>
+          </div>
+          <aside className={styles.aside} aria-labelledby="tips-title">
+            <div className={styles.tips}>
+              <h2 id="tips-title">{t.form.tipsTitle}</h2>
+              <ul>
+                <li><span aria-hidden="true">✓</span>{t.form.tipWhat}</li>
+                <li><span aria-hidden="true">✓</span>{t.form.tipWhere}</li>
+                <li><span aria-hidden="true">✓</span>{t.form.tipWhen}</li>
+                <li><span aria-hidden="true">✓</span>{t.form.tipPhoto}</li>
+              </ul>
+            </div>
+            <div className={styles.flow}>
+              <span className={styles.eyebrow}>{t.home.howEyebrow}</span>
+              <ol>
+                <li><b>01</b>{t.home.stepSpotTitle}</li>
+                <li><b>02</b>{t.home.stepShareTitle}</li>
+                <li><b>03</b>{t.home.stepChangeTitle}</li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <SiteFooter t={t} />
+    </main>
+  );
+}

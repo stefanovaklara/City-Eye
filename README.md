@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CityEye
 
-## Getting Started
+CityEye is a civic reporting web app: neighbors report everyday city problems — potholes, broken streetlights, overflowing bins — and follow them until they're fixed. It starts with Macedonian cities and is built to work anywhere.
 
-First, run the development server:
+## Features
+
+- **Landing page** with live numbers from Supabase (open / in progress / resolved), latest reports, categories with counts, impact numbers, FAQ and city shortcuts
+- **Reports** (`/reports`): search (city names match in Cyrillic and Latin), category and status filters, sorting and "show more"; filters are kept in the URL so a view can be shared (`/reports?q=Skopje&status=open`)
+- **Report details** (`/reports/[id]`): status progress, location with "open in map", date, optional photo, share buttons (Viber, WhatsApp, Facebook, X, email, native share), copy-link, related reports, per-report page title and share preview
+- **Statistics** (`/stats`): reports shared, resolved share, this month, cities; weekly activity, status, categories and most active cities, each with hover details and a table view
+- **My reports** (`/my-reports`): reports sent from this browser are remembered locally, so people can follow their status without an account
+- **Report a problem** (`/report`): title, category, location, description and an optional photo (resized in the browser before upload). Works without JavaScript, has basic bot protection (honeypot + minimum fill time) and keeps what the person typed if something fails
+- **Macedonian / English**: picked from the browser language, switchable from the header, remembered in a cookie
+- **About** page, branded 404 and error pages, favicon, app icons, web manifest and Open Graph image
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment variables (`.env.local`)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | yes | Your Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Your Supabase anon (public) key |
+| `NEXT_PUBLIC_SITE_URL` | recommended in production | Public URL of the site, e.g. `https://cityeye.mk`. Used for absolute links in share previews |
 
-## Learn More
+On **Vercel** the same variables are set under Project → Settings → Environment Variables (already done for the `city-eye` project). Without them the build still succeeds, and pages show a "not available" message instead of data.
 
-To learn more about Next.js, take a look at the following resources:
+### Supabase setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Already applied to the City Eye project (migration `report_submissions_and_photos`). For a new project, run
+[`supabase/setup-report-submissions.sql`](supabase/setup-report-submissions.sql) once in **Supabase → SQL Editor**. It:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. adds an optional `image_url` column to `public.reports`
+2. makes new reports start as `open`
+3. adds a policy that lets visitors insert reports within the same limits as the form
+4. creates a public `report-photos` storage bucket (JPG/PNG/WebP, max 5 MB) and lets visitors upload to it
 
-## Deploy on Vercel
+Until it's run, the form shows a friendly "submissions aren't enabled yet" message. If only the photo part is missing, reports are still saved without the photo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+> Free Supabase projects are paused after a period of inactivity. If the site suddenly shows "Reports aren't available right now", open the Supabase dashboard and restore the project.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project structure
+
+```
+app/
+  page.tsx                 Landing page
+  reports/                 Reports list, filters and report details
+  report/                  "Report a problem" form and its server action
+  about/                   About page
+  stats/                   Statistics page
+  my-reports/              Reports saved in this browser
+  components/              Shared header, footer and language switcher
+  actions/locale.ts        Saves the chosen language
+lib/
+  supabase.ts              Supabase client
+  reports.ts               Report types, categories, statuses, date helpers
+  report-queries.ts        Shared, per-request cached report query
+  stats.ts                 Statistics and city detection (Cyrillic/Latin)
+  my-reports.ts            "My reports" storage in the browser
+  dictionaries.ts          Macedonian and English text
+  i18n.ts                  Detects the visitor's language
+supabase/
+  setup-report-submissions.sql
+```
+
+## Scripts
+
+- `npm run dev` — development server
+- `npm run build` — production build
+- `npm run start` — run the production build
+- `npm run lint` — ESLint

@@ -1,116 +1,229 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
+import { notFound } from "next/navigation";
+import { cache } from "react";
+import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
+import { fill, type Dictionary } from "@/lib/dictionaries";
+import { getI18n } from "@/lib/i18n";
+import { getAllReports } from "@/lib/report-queries";
+import { categoryGroup, categoryLabel, formatDateTime, formatRelative, normalizeStatus, type Report, type StatusKey } from "@/lib/reports";
 import { supabase } from "@/lib/supabase";
-import type { Report } from "../report-filters";
 import reportStyles from "../reports.module.css";
+import CopyLinkButton from "./copy-link-button";
+import RememberReport from "./remember-report";
+import ShareButtons from "./share-buttons";
 import styles from "./details.module.css";
-
-export const metadata: Metadata = {
-  title: "Report details | CityEye",
-};
 
 export const dynamic = "force-dynamic";
 
-function getStatus(status: string | null) {
-  switch (status?.trim().toLowerCase().replace(/[\s-]+/g, "_")) {
-    case "open":
-      return { label: "Open", className: reportStyles.statusOpen };
-    case "in_progress":
-      return { label: "In progress", className: reportStyles.statusInProgress };
-    case "resolved":
-      return { label: "Resolved", className: reportStyles.statusResolved };
-    default: {
-      const label = status?.trim().replaceAll("_", " ") || "Unknown";
-      return { label, className: reportStyles.statusUnknown };
-    }
-  }
-}
-
-function formatDate(value: string | null) {
-  if (!value) return "Date unavailable";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Date unavailable";
-  return new Intl.DateTimeFormat("en", { dateStyle: "medium", timeStyle: "short" }).format(date);
-}
-
-export default async function ReportDetailsPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-  let report: Report | null = null;
-  let hasError = false;
-
+const getReport = cache(async (id: string): Promise<{ report: Report | null; hasError: boolean }> => {
   try {
-    const { data, error } = await supabase
-      .from("reports")
-      .select("id, title, description, category, location, status, created_at")
-      .eq("id", id)
-      .maybeSingle();
-
-    if (error) {
-      hasError = true;
-    } else {
-      report = data as Report | null;
-    }
+    const { data, error } = await supabase.from("reports").select("*").eq("id", id).maybeSingle();
+    if (error) return { report: null, hasError: true };
+    return { report: data as Report | null, hasError: false };
   } catch {
-    hasError = true;
+    return { report: null, hasError: true };
   }
+});
 
-  const status = report ? getStatus(report.status) : null;
+export async function generateMetadata({ params }: PageProps<"/reports/[id]">): Promise<Metadata> {
+  const [{ id }, { t }] = await Promise.all([params, getI18n()]);
+  const { report } = await getReport(id);
+  if (!report) return { title: t.detail.notFoundTitle, robots: { index: false } };
+
+  const title = report.title || t.reports.untitled;
+  const description = [report.location, report.description].filter(Boolean).join(" — ").slice(0, 160) || t.meta.siteDescription;
+  return {
+    title,
+    description,
+    openGraph: { title, description, ...(report.image_url ? { images: [{ url: report.image_url }] } : {}) },
+  };
+}
+
+const statusClass: Record<StatusKey, string> = {
+  open: reportStyles.statusOpen,
+  in_progress: reportStyles.statusInProgress,
+  resolved: reportStyles.statusResolved,
+  unknown: reportStyles.statusUnknown,
+};
+
+function ProgressTracker({ statusKey, reportedOn, t }: { statusKey: StatusKey; reportedOn: string | null; t: Dictionary }) {
+  const steps = [
+    { key: "open", title: t.detail.stepReported, note: reportedOn ?? t.detail.stepReportedNote },
+    { key: "in_progress", title: t.detail.stepProgress, note: t.detail.stepProgressNote },
+    { key: "resolved", title: t.detail.stepResolved, note: t.detail.stepResolvedNote },
+  ] as const;
+  const currentIndex = steps.findIndex((step) => step.key === statusKey);
+
+  return (
+    <section className={styles.progress} aria-labelledby="progress-title">
+      <h2 id="progress-title">{t.detail.progress}</h2>
+      <ol className={styles.progressList}>
+        {steps.map((step, index) => {
+          const state = currentIndex === -1 ? "upcoming" : index < currentIndex ? "done" : index === currentIndex ? "current" : "upcoming";
+          const isComplete = state === "done" || (state === "current" && step.key === "resolved");
+          return (
+            <li className={styles.progressStep} data-state={state} key={step.key} aria-current={state === "current" ? "step" : undefined}>
+              <span className={styles.progressDot} aria-hidden="true">{isComplete ? "✓" : index + 1}</span>
+              <span className={styles.progressCopy}>
+                <strong>{step.title}</strong>
+                <small>{step.note}</small>
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      {currentIndex === -1 && <p className={styles.progressNote}>{t.detail.progressUnknown}</p>}
+    </section>
+  );
+}
+
+export default async function ReportDetailsPage({ params, searchParams }: PageProps<"/reports/[id]">) {
+  const [{ id }, query, { locale, t }] = await Promise.all([params, searchParams, getI18n()]);
+  const { report, hasError } = await getReport(id);
+  if (!hasError && !report) notFound();
+
+  const justSubmitted = query.submitted === "1";
+  const photoSkipped = query.photo === "0";
+  const statusKey = report ? normalizeStatus(report.status) : "unknown";
+  const title = report?.title || t.reports.untitled;
+  const reportedAt = report ? formatDateTime(report.created_at, locale) : null;
+  const reportedOn = report ? formatDateTime(report.created_at, locale, false) : null;
+
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
+  const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? `${requestHeaders.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https")}://${host}`;
+  const shareUrl = `${origin}/reports/${encodeURIComponent(id)}`;
+
+  let related: Report[] = [];
+  if (report) {
+    const { reports: all } = await getAllReports();
+    const others = all.filter((item) => String(item.id) !== String(report.id));
+    const group = categoryGroup(report.category);
+    related = [...others.filter((item) => categoryGroup(item.category) === group), ...others.filter((item) => categoryGroup(item.category) !== group)].slice(0, 3);
+  }
 
   return (
     <main className={reportStyles.page}>
-      <header className={reportStyles.header}>
-        <Link className={reportStyles.brand} href="/" aria-label="CityEye home">
-          <span className={reportStyles.brandMark} aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M3.5 16s4.6-8 12.5-8 12.5 8 12.5 8-4.6 8-12.5 8S3.5 16 3.5 16Z" stroke="currentColor" strokeWidth="2.4" />
-              <circle cx="16" cy="16" r="4.1" fill="currentColor" />
-              <path d="M16 11.9v8.2M11.9 16h8.2" stroke="white" strokeWidth="1.3" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span>city<span className={reportStyles.brandAccent}>eye</span></span>
-        </Link>
-        <Link className={reportStyles.homeLink} href="/reports">← All reports</Link>
-      </header>
+      <SiteHeader t={t} locale={locale} current="reports" />
 
       <section className={`${reportStyles.content} ${styles.detailContent}`}>
-        <Link className={styles.backLink} href="/reports">← Back to reports</Link>
+        <nav className={styles.breadcrumb} aria-label={t.detail.breadcrumbAria}>
+          <Link href="/reports">{t.detail.breadcrumb}</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{report ? title : t.detail.metaTitle}</span>
+        </nav>
+
+        {report && justSubmitted && (
+          <div className={styles.successBanner} role="status">
+            <RememberReport id={String(report.id)} />
+            <span className={styles.successIcon} aria-hidden="true">✓</span>
+            <div>
+              <strong>{t.detail.submittedTitle}</strong>
+              <p>{photoSkipped ? t.detail.photoSkipped : t.detail.submittedText}</p>
+              <p className={styles.savedHint}>{t.detail.savedHint} <Link href="/my-reports">{t.detail.myReportsLink} →</Link></p>
+            </div>
+          </div>
+        )}
 
         {hasError ? (
           <div className={styles.stateCard} role="alert">
             <span className={styles.stateIcon} aria-hidden="true">!</span>
-            <h1>We couldn’t load this report</h1>
-            <p>Please try again in a moment.</p>
-            <Link className={styles.stateLink} href="/reports">Return to all reports</Link>
+            <h1>{t.detail.errorTitle}</h1>
+            <p>{t.detail.errorText}</p>
+            <Link className={styles.stateLink} href="/reports">{t.detail.returnAll}</Link>
           </div>
-        ) : !report || !status ? (
-          <div className={styles.stateCard} role="status">
-            <span className={styles.stateIcon} aria-hidden="true">⌕</span>
-            <h1>Report not found</h1>
-            <p>This report may have been removed or the link may be incorrect.</p>
-            <Link className={styles.stateLink} href="/reports">Return to all reports</Link>
-          </div>
-        ) : (
+        ) : !report ? null : (
           <article className={styles.detailCard}>
             <div className={styles.cardTop}>
-              <span className={styles.category}>{report.category || "Community report"}</span>
-              <span className={`${reportStyles.status} ${status.className}`}><i aria-hidden="true" />{status.label}</span>
+              <span className={styles.category}>
+                {categoryLabel(report.category, t.categories, t.reports.communityReport)}
+              </span>
+              <span className={`${reportStyles.status} ${statusClass[statusKey]}`}>
+                <i aria-hidden="true" />{statusKey === "unknown" ? report.status || t.status.unknown : t.status[statusKey]}
+              </span>
             </div>
-            <h1>{report.title || "Untitled report"}</h1>
-            <div className={styles.meta}>
-              <span><span className={styles.metaIcon} aria-hidden="true">⌖</span>{report.location || "Location not specified"}</span>
-              <time dateTime={report.created_at ?? undefined}>Reported {formatDate(report.created_at)}</time>
-            </div>
+            <h1>{title}</h1>
+
+            <dl className={styles.facts}>
+              <div className={styles.fact}>
+                <span className={styles.factIcon} aria-hidden="true">⌖</span>
+                <div>
+                  <dt>{t.detail.location}</dt>
+                  <dd>{report.location || t.reports.noLocation}</dd>
+                  {report.location && (
+                    <a className={styles.mapLink} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(report.location)}`} target="_blank" rel="noopener noreferrer">
+                      {t.detail.openMap} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+              <div className={styles.fact}>
+                <span className={styles.factIcon} aria-hidden="true">◷</span>
+                <div>
+                  <dt>{t.detail.reported}</dt>
+                  <dd>{reportedAt ? <time dateTime={report.created_at ?? undefined}>{reportedAt}</time> : t.reports.dateUnavailable}</dd>
+                </div>
+              </div>
+            </dl>
+
+            {report.image_url && (
+              <figure className={styles.photo}>
+                <a href={report.image_url} target="_blank" rel="noopener noreferrer">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- user photos come from Supabase Storage */}
+                  <img src={report.image_url} alt={fill(t.detail.photoAlt, { title })} />
+                </a>
+              </figure>
+            )}
+
+            <ProgressTracker statusKey={statusKey} reportedOn={reportedOn} t={t} />
+
             <div className={styles.description}>
-              <h2>About this report</h2>
-              <p>{report.description || "No description provided."}</p>
+              <h2>{t.detail.about}</h2>
+              <p>{report.description || t.reports.noDescription}</p>
+            </div>
+
+            <ShareButtons url={shareUrl} text={fill(t.detail.shareText, { title })} labels={{ share: t.detail.share, shareOn: t.detail.shareOn, shareByEmail: t.detail.shareByEmail }} />
+
+            <div className={styles.cardActions}>
+              <CopyLinkButton labels={{ idle: t.detail.copyLink, copied: t.detail.copied, failed: t.detail.copyFailed }} />
+              <div className={styles.actionLinks}>
+                {justSubmitted && <Link className={styles.moreLink} href="/report">{t.detail.reportAnother} <span aria-hidden="true">↗</span></Link>}
+                <Link className={styles.moreLink} href="/reports">{t.detail.moreReports} <span aria-hidden="true">→</span></Link>
+              </div>
             </div>
           </article>
         )}
+
+        {related.length > 0 && (
+          <section className={styles.related} aria-labelledby="related-title">
+            <h2 id="related-title">{t.detail.relatedTitle}</h2>
+            <ul>
+              {related.map((item) => {
+                const itemStatus = normalizeStatus(item.status);
+                const itemTitle = item.title || t.reports.untitled;
+                return (
+                  <li key={item.id}>
+                    <Link href={`/reports/${encodeURIComponent(item.id)}`} aria-label={fill(t.reports.viewAria, { title: itemTitle })}>
+                      <span className={styles.relatedTop}>
+                        <span>{categoryLabel(item.category, t.categories, t.reports.communityReport)}</span>
+                        <span className={`${reportStyles.status} ${statusClass[itemStatus]}`}><i aria-hidden="true" />{itemStatus === "unknown" ? item.status || t.status.unknown : t.status[itemStatus]}</span>
+                      </span>
+                      <strong>{itemTitle}</strong>
+                      <span className={styles.relatedMeta}>
+                        <span>⌖ {item.location || t.reports.noLocation}</span>
+                        <span>{formatRelative(item.created_at, locale)}</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
       </section>
+      <SiteFooter t={t} />
     </main>
   );
 }

@@ -1,118 +1,290 @@
-function Brand() {
-  return (
-    <a className="brand" href="#top" aria-label="CityEye home">
-      <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M3.5 16s4.6-8 12.5-8 12.5 8 12.5 8-4.6 8-12.5 8S3.5 16 3.5 16Z" stroke="currentColor" strokeWidth="2.4"/><circle cx="16" cy="16" r="4.1" fill="currentColor"/><path d="M16 11.9v8.2M11.9 16h8.2" stroke="white" strokeWidth="1.3" strokeLinecap="round"/></svg></span>
-      <span>city<span className="brand-accent">eye</span></span>
-    </a>
-  );
+import Link from "next/link";
+import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
+import { fill, plural, type Dictionary, type Locale } from "@/lib/dictionaries";
+import { getI18n } from "@/lib/i18n";
+import { categoryGroup, categoryLabel, categoryOrder, formatRelative, normalizeStatus, type CategoryKey, type Report, type StatusKey } from "@/lib/reports";
+import { getAllReports } from "@/lib/report-queries";
+import { computeStats, type ReportStats } from "@/lib/stats";
+
+export const dynamic = "force-dynamic";
+
+type HomeData =
+  | { ok: true; latest: Report[]; total: number; counts: Record<StatusKey, number>; stats: ReportStats }
+  | { ok: false };
+
+async function getHomeData(): Promise<HomeData> {
+  const { reports, ok } = await getAllReports();
+  if (!ok) return { ok: false };
+  const stats = computeStats(reports);
+  return { ok: true, latest: reports.slice(0, 6), total: stats.total, counts: stats.byStatus, stats };
 }
 
-function SiteHeader() {
-  return (
-    <header className="site-header" id="top">
-      <div className="header-inner">
-        <Brand />
-        <nav className="main-nav" aria-label="Main navigation">
-          <a href="#how-it-works">How it works</a>
-          <a href="#reports">Explore reports</a>
-          <a href="#about">About CityEye</a>
-        </nav>
-        <a className="header-cta" href="#report">Report an issue <span aria-hidden="true">↗</span></a>
-      </div>
-    </header>
-  );
-}
+const statusTone: Record<StatusKey, "gold" | "coral" | "green"> = {
+  open: "gold",
+  in_progress: "coral",
+  resolved: "green",
+  unknown: "gold",
+};
 
-const reports = [
-  { icon: "↗", title: "Street light out", place: "Oak & 8th Street", time: "12 min ago", tone: "gold", status: "Received" },
-  { icon: "⌁", title: "Pothole on road", place: "Near Riverside Park", time: "38 min ago", tone: "coral", status: "In review" },
-  { icon: "♧", title: "Overflowing bins", place: "Market Square", time: "1 hr ago", tone: "green", status: "Resolved" },
-];
+const categoryTone: Record<CategoryKey, "gold" | "coral" | "green"> = {
+  roads: "coral",
+  lighting: "gold",
+  waste: "green",
+  parks: "green",
+  water: "gold",
+  other: "gold",
+};
 
-function CityVisual() {
+function CityVisual({ t, locale, data }: { t: Dictionary; locale: Locale; data: HomeData }) {
+  const number = new Intl.NumberFormat(locale);
+  const count = (value: number) => (data.ok ? number.format(value) : "—");
+  const active = data.ok ? data.counts.open + data.counts.in_progress : 0;
+
+  const pulse = [
+    { key: "open", icon: "!", tone: "coral", title: t.home.pulseOpenTitle, sub: t.home.pulseOpenSub, value: data.ok ? data.counts.open : 0 },
+    { key: "in_progress", icon: "↻", tone: "gold", title: t.home.pulseProgressTitle, sub: t.home.pulseProgressSub, value: data.ok ? data.counts.in_progress : 0 },
+    { key: "resolved", icon: "✓", tone: "green", title: t.home.pulseResolvedTitle, sub: t.home.pulseResolvedSub, value: data.ok ? data.counts.resolved : 0 },
+  ] as const;
+
   return (
-    <section className="visual-wrap" id="reports" aria-label="A preview of city reports">
+    <section className="visual-wrap" aria-label={t.home.visualAria}>
       <div className="visual-halo" />
       <div className="map-card">
-        <div className="map-topline"><span className="live-dot" /><span>Your neighborhood</span><span className="map-menu" aria-hidden="true">•••</span></div>
-        <div className="map-art" role="img" aria-label="Illustrated neighborhood map with reported problems">
+        <div className="map-topline"><span className="live-dot" /><span>{t.home.mapTopline}</span><span className="map-menu" aria-hidden="true">•••</span></div>
+        <div className="map-art" role="img" aria-label={t.home.mapAria}>
           <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <rect width="560" height="360" fill="#e8efdf" />
             <path d="M-30 99 158 147 304 119 590 175M-35 283 166 229 313 258 585 205M204-25 225 390M417-20 367 387" stroke="white" strokeWidth="31" fill="none" />
             <path d="M-30 99 158 147 304 119 590 175M-35 283 166 229 313 258 585 205M204-25 225 390M417-20 367 387" stroke="#d9dfd1" strokeWidth="2" fill="none" strokeDasharray="4 5" />
             <path d="m11 29 67-14 18 46-59 15ZM290 18l83-4 11 51-71 7ZM463 249l75-17 13 57-74 20ZM71 183l63-20 15 42-67 20Z" fill="#d0dfc7" />
             <path d="M274 181c22-20 46-25 73-17 22 7 37 22 43 44-17 27-35 40-59 43-26-8-45-28-57-70Z" fill="#c1d8b8" />
-            <text x="28" y="129" fill="#98a193" fontSize="9" fontFamily="sans-serif" letterSpacing="1.4">MAPLE AVE</text>
-            <text x="390" y="145" fill="#98a193" fontSize="9" fontFamily="sans-serif" letterSpacing="1.4" transform="rotate(12 390 145)">OAK STREET</text>
-            <text x="246" y="286" fill="#98a193" fontSize="9" fontFamily="sans-serif" letterSpacing="1.4">RIVERSIDE WALK</text>
           </svg>
           <span className="map-pin pin-one"><span>!</span></span><span className="map-pin pin-two"><span>!</span></span><span className="map-pin pin-three"><span>✓</span></span>
-          <div className="map-label"><span className="live-dot" />8 reports nearby</div>
+          {data.ok && <div className="map-label"><span className="live-dot" />{plural(locale, active, t.home.activeReports)}</div>}
         </div>
-        <div className="map-foot"><span><strong>Maplewood</strong><br />Central District</span><span className="map-zoom">＋<i />−</span></div>
+        <div className="map-foot"><span><strong>{t.home.mapFootTitle}</strong><br />{t.home.mapFootSub}</span><span className="map-zoom" aria-hidden="true">＋<i />−</span></div>
       </div>
       <div className="reports-card">
-        <div className="reports-heading"><div><span className="eyebrow">Community pulse</span><h3>Reports near you</h3></div><a href="#reports" aria-label="See all reports">↗</a></div>
-        <div className="report-list">{reports.map((report) => <article className="report-row" key={report.title}><span className={`report-icon ${report.tone}`} aria-hidden="true">{report.icon}</span><div className="report-copy"><strong>{report.title}</strong><span>{report.place} <i>·</i> {report.time}</span></div><span className={`status status-${report.tone}`}><i />{report.status}</span></article>)}</div>
-        <a className="all-reports" href="#reports">View all neighborhood reports <span>→</span></a>
+        <div className="reports-heading"><div><span className="eyebrow">{t.home.pulseEyebrow}</span><h3>{t.home.pulseTitle}</h3></div><Link href="/reports" aria-label={t.home.pulseAllAria}>↗</Link></div>
+        <div className="report-list">
+          {pulse.map((row) => (
+            <Link className="report-row" href={`/reports?status=${row.key}`} key={row.key}>
+              <span className={`report-icon ${row.tone}`} aria-hidden="true">{row.icon}</span>
+              <span className="report-copy"><strong>{row.title}</strong><span>{row.sub}</span></span>
+              <span className={`pulse-count status-${row.tone}`}>{count(row.value)}</span>
+            </Link>
+          ))}
+        </div>
+        <Link className="all-reports" href="/reports">{t.home.pulseAll} <span aria-hidden="true">→</span></Link>
       </div>
-      <div className="floating-note"><span className="note-check">✓</span><span><strong>It’s been fixed!</strong><small>Thanks for speaking up</small></span></div>
-      <div className="floating-stat"><span className="stat-spark">✳</span><span><strong>1,284</strong><small>neighbors making a difference</small></span></div>
+      <div className="floating-note"><span className="note-check" aria-hidden="true">✓</span><span><strong>{t.home.noteTitle}</strong><small>{t.home.noteSub}</small></span></div>
+      {data.ok && (
+        <div className="floating-stat"><span className="stat-spark" aria-hidden="true">✳</span><span><strong>{number.format(data.total)}</strong><small>{plural(locale, data.total, t.home.totalReports)}</small></span></div>
+      )}
     </section>
   );
 }
 
-const recentReports = [
-  { category: "Street lighting", title: "Streetlight flickering by the river", location: "Kej 13 Noemvri, Skopje", status: "Under review", tone: "gold" },
-  { category: "Roads & sidewalks", title: "Uneven paving near the old bazaar", location: "Shirok Sokak, Bitola", status: "In progress", tone: "coral" },
-  { category: "Waste & recycling", title: "Recycling point needs collection", location: "Hackney Road, London", status: "Resolved", tone: "green" },
-];
-
-function RecentReports() {
+function RecentReports({ t, locale, data }: { t: Dictionary; locale: Locale; data: HomeData }) {
   return (
-    <section className="recent-section" aria-labelledby="recent-reports-title">
+    <section className="recent-section" id="recent-reports" aria-labelledby="recent-reports-title">
       <div className="recent-heading">
-        <div><span className="eyebrow">Neighbors keeping an eye out</span><h2 id="recent-reports-title">Recent city reports</h2></div>
-        <a className="recent-link" href="#reports">Explore all reports <span aria-hidden="true">→</span></a>
+        <div><span className="eyebrow">{t.home.recentEyebrow}</span><h2 id="recent-reports-title">{t.home.recentTitle}</h2></div>
+        <Link className="recent-link" href="/reports">{t.home.recentLink} <span aria-hidden="true">→</span></Link>
       </div>
-      <div className="recent-grid">
-        {recentReports.map((report) => (
-          <article className="recent-card" key={report.title}>
-            <div className="recent-card-top"><span className={`recent-category ${report.tone}`}>{report.category}</span><span className={`recent-status status-${report.tone}`}><i />{report.status}</span></div>
-            <h3>{report.title}</h3>
-            <p className="recent-location"><span aria-hidden="true">⌖</span>{report.location}</p>
-          </article>
+      {!data.ok ? (
+        <div className="recent-state" role="alert"><span aria-hidden="true">!</span><div><strong>{t.home.recentErrorTitle}</strong><p>{t.home.recentErrorText}</p></div></div>
+      ) : data.latest.length === 0 ? (
+        <div className="recent-state" role="status">
+          <span aria-hidden="true">✳</span>
+          <div><strong>{t.home.recentEmptyTitle}</strong><p>{t.home.recentEmptyText}</p></div>
+          <Link className="button button-primary recent-state-cta" href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
+        </div>
+      ) : (
+        <div className="recent-grid">
+          {data.latest.map((report) => {
+            const status = normalizeStatus(report.status);
+            const group = categoryGroup(report.category);
+            const relative = formatRelative(report.created_at, locale);
+            const title = report.title || t.reports.untitled;
+            return (
+              <Link className="recent-card-link" href={`/reports/${encodeURIComponent(report.id)}`} key={report.id} aria-label={fill(t.reports.viewAria, { title })}>
+                <article className="recent-card">
+                  <div className="recent-card-top">
+                    <span className={`recent-category ${categoryTone[group]}`}>{categoryLabel(report.category, t.categories, t.reports.communityReport)}</span>
+                    <span className={`recent-status status-${statusTone[status]}`}><i aria-hidden="true" />{status === "unknown" ? report.status || t.status.unknown : t.status[status]}</span>
+                  </div>
+                  <h3>{title}</h3>
+                  <p className="recent-location"><span aria-hidden="true">⌖</span>{report.location || t.reports.noLocation}</p>
+                  <span className="recent-card-cta">
+                    <span className="recent-time">{relative}</span>
+                    <span className="recent-view">{t.home.viewReport} <span aria-hidden="true">→</span></span>
+                  </span>
+                </article>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
+
+const categoryIcons: Record<CategoryKey, string> = {
+  roads: "M7 3 4 21M17 3l3 18M12 4v3M12 10v3M12 16v3",
+  lighting: "M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.3V16h6v-.2c0-.9.4-1.7 1-2.3A6 6 0 0 0 12 3Z",
+  waste: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
+  parks: "M12 21v-5M6 16h12L12 3Z",
+  water: "M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z",
+  other: "M12 5v14M5 12h14",
+};
+
+const categoryDescription: Record<CategoryKey, keyof Dictionary["home"]> = {
+  roads: "catDescRoads",
+  lighting: "catDescLighting",
+  waste: "catDescWaste",
+  parks: "catDescParks",
+  water: "catDescWater",
+  other: "catDescOther",
+};
+
+function Categories({ t, locale, data }: { t: Dictionary; locale: Locale; data: HomeData }) {
+  return (
+    <section className="categories-section" aria-labelledby="categories-title">
+      <div className="recent-heading">
+        <div><span className="eyebrow">{t.home.categoriesEyebrow}</span><h2 id="categories-title">{t.home.categoriesTitle}</h2></div>
+        <Link className="recent-link" href="/reports">{t.home.categoriesLink} <span aria-hidden="true">→</span></Link>
+      </div>
+      <ul className="category-grid">
+        {categoryOrder.map((key) => (
+          <li key={key}>
+            <Link className="category-tile" href={`/reports?category=${key}`} data-tone={categoryTone[key]}>
+              <span className="category-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={categoryIcons[key]} /></svg>
+              </span>
+              <span className="category-copy">
+                <strong>{t.categories[key]}</strong>
+                <small>{t.home[categoryDescription[key]] as string}</small>
+              </span>
+              {data.ok && <span className="category-count">{plural(locale, data.stats.byCategory[key], t.reports.count)}</span>}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Impact({ t, locale, data }: { t: Dictionary; locale: Locale; data: HomeData }) {
+  if (!data.ok || data.stats.total === 0) return null;
+  const number = new Intl.NumberFormat(locale);
+  const share = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(data.stats.resolvedShare);
+  const items = [
+    { value: number.format(data.stats.total), label: t.home.impactTotal },
+    { value: share, label: t.home.impactResolved },
+    { value: number.format(data.stats.thisMonth), label: t.home.impactMonth },
+    { value: number.format(data.stats.cities.length), label: t.home.impactCities },
+  ];
+  return (
+    <section className="impact-strip" aria-labelledby="impact-title">
+      <div className="impact-copy">
+        <span className="eyebrow">{t.home.impactEyebrow}</span>
+        <h2 id="impact-title">{t.home.impactTitle}</h2>
+        <Link className="recent-link" href="/stats">{t.home.impactLink} <span aria-hidden="true">→</span></Link>
+      </div>
+      <dl className="impact-numbers">
+        {items.map((item) => (
+          <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function Faq({ t }: { t: Dictionary }) {
+  const items = [
+    [t.home.faq1q, t.home.faq1a],
+    [t.home.faq2q, t.home.faq2a],
+    [t.home.faq3q, t.home.faq3a],
+    [t.home.faq4q, t.home.faq4a],
+    [t.home.faq5q, t.home.faq5a],
+    [t.home.faq6q, t.home.faq6a],
+  ];
+  return (
+    <section className="faq-section" id="faq" aria-labelledby="faq-title">
+      <div className="faq-intro"><span className="eyebrow">{t.home.faqEyebrow}</span><h2 id="faq-title">{t.home.faqTitle}</h2></div>
+      <div className="faq-list">
+        {items.map(([question, answer]) => (
+          <details key={question}>
+            <summary>{question}<span aria-hidden="true">+</span></summary>
+            <p>{answer}</p>
+          </details>
         ))}
       </div>
     </section>
   );
 }
-export default function Home() {
+
+function FinalCta({ t }: { t: Dictionary }) {
+  return (
+    <section className="final-cta" aria-labelledby="final-cta-title">
+      <div>
+        <h2 id="final-cta-title">{t.about.ctaTitle}</h2>
+        <p>{t.about.ctaText}</p>
+      </div>
+      <div className="final-cta-actions">
+        <Link className="final-cta-primary" href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
+        <Link className="final-cta-secondary" href="/reports">{t.common.exploreReports}</Link>
+      </div>
+    </section>
+  );
+}
+
+const cities = [
+  { query: "Skopje", mk: "Скопје", en: "Skopje" },
+  { query: "Bitola", mk: "Битола", en: "Bitola" },
+  { query: "Ohrid", mk: "Охрид", en: "Ohrid" },
+  { query: "London", mk: "Лондон", en: "London" },
+  { query: "Berlin", mk: "Берлин", en: "Berlin" },
+  { query: "New York", mk: "Њујорк", en: "New York" },
+] as const;
+
+export default async function Home() {
+  const [{ locale, t }, data] = await Promise.all([getI18n(), getHomeData()]);
+
   return (
     <main>
-      <SiteHeader />
-      <section className="hero" id="about">
+      <SiteHeader t={t} locale={locale} home />
+      <section className="hero">
         <div className="hero-copy">
-          <div className="eyebrow hero-kicker"><span className="kicker-icon">✳</span>A little care goes a long way</div>
-          <h1>See something?<br /><span>Say something.</span></h1>
-          <p className="hero-description">The broken streetlight. The sidewalk that needs a little love. CityEye helps you report the small things that make a big difference in your neighborhood.</p>
-          <div className="hero-actions" id="report"><a className="button button-primary" href="#report">Report a Problem <span aria-hidden="true">↗</span></a><a className="button button-secondary" href="#reports"><span className="play-icon" aria-hidden="true">▷</span>Explore Reports</a></div>
-          <div className="hero-proof"><div className="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span><span>+</span></div><p><strong>Good neighbors make great cities.</strong><br />Join people looking out for their block.</p></div>
+          <div className="eyebrow hero-kicker"><span className="kicker-icon" aria-hidden="true">✳</span>{t.home.kicker}</div>
+          <h1>{t.home.titleA}<br /><span>{t.home.titleB}</span></h1>
+          <p className="hero-description">{t.home.description}</p>
+          <div className="hero-actions"><Link className="button button-primary" href="/report">{t.home.primary} <span aria-hidden="true">↗</span></Link><Link className="button button-secondary" href="/reports"><span className="play-icon" aria-hidden="true">▷</span>{t.home.secondary}</Link></div>
+          <div className="hero-proof"><div className="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span><span>+</span></div><p><strong>{t.home.proofTitle}</strong><br />{t.home.proofText}</p></div>
         </div>
-        <CityVisual />
+        <CityVisual t={t} locale={locale} data={data} />
       </section>
-      <RecentReports />
-      <section className="city-reach" aria-labelledby="city-reach-title">
-        <div className="city-reach-copy"><span className="eyebrow">Rooted here. Ready for anywhere.</span><h2 id="city-reach-title">From Skopje to every city.</h2><p>CityEye starts with local communities and is designed to help neighbors make a difference in cities around the world.</p></div>
-        <div className="city-list" aria-label="Cities CityEye is designed for"><span>Skopje</span><span>Bitola</span><span>Ohrid</span><span>London</span><span>Berlin</span><span>New York</span></div>
+      <RecentReports t={t} locale={locale} data={data} />
+      <Categories t={t} locale={locale} data={data} />
+      <Impact t={t} locale={locale} data={data} />
+      <section className="city-reach" id="cities" aria-labelledby="city-reach-title">
+        <div className="city-reach-copy"><span className="eyebrow">{t.home.reachEyebrow}</span><h2 id="city-reach-title">{t.home.reachTitle}</h2><p>{t.home.reachText}</p></div>
+        <ul className="city-list" aria-label={t.home.reachListAria}>
+          {cities.map((city) => (
+            <li key={city.query}><Link href={`/reports?q=${encodeURIComponent(city.query)}`} aria-label={fill(t.home.cityLinkAria, { city: city[locale] })}>{city[locale]}</Link></li>
+          ))}
+        </ul>
       </section>
       <section className="how-strip" id="how-it-works">
-        <div className="how-intro"><span className="eyebrow">City care, made simple</span><h2>One small report.<br />A better block.</h2></div>
-        <div className="how-step"><span className="step-number">01</span><div><h3>Spot it</h3><p>See something that could be better? Your eyes are the first step.</p></div></div>
-        <div className="how-step"><span className="step-number">02</span><div><h3>Share it</h3><p>Send a quick report so the right people know where to look.</p></div></div>
-        <div className="how-step"><span className="step-number">03</span><div><h3>See change</h3><p>Follow along as your community works toward a fix.</p></div></div>
+        <div className="how-intro"><span className="eyebrow">{t.home.howEyebrow}</span><h2>{t.home.howTitleA}<br />{t.home.howTitleB}</h2></div>
+        <div className="how-step"><span className="step-number">01</span><div><h3>{t.home.stepSpotTitle}</h3><p>{t.home.stepSpotText}</p></div></div>
+        <div className="how-step"><span className="step-number">02</span><div><h3>{t.home.stepShareTitle}</h3><p>{t.home.stepShareText}</p></div></div>
+        <div className="how-step"><span className="step-number">03</span><div><h3>{t.home.stepChangeTitle}</h3><p>{t.home.stepChangeText}</p></div></div>
       </section>
-      <footer className="site-footer"><span>© 2025 CityEye</span><span>Made for the places we call home <b>♥</b></span><a href="#top">Back to top ↑</a></footer>
+      <Faq t={t} />
+      <FinalCta t={t} />
+      <SiteFooter t={t} />
     </main>
   );
 }

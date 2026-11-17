@@ -1,30 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
+import { getI18n } from "@/lib/i18n";
+import { categoryOrder, formatDateTime, type Report } from "@/lib/reports";
 import { supabase } from "@/lib/supabase";
-import ReportFilters, { type Report } from "./report-filters";
+import ReportFilters, { type CategoryFilter, type SortOrder, type StatusFilter } from "./report-filters";
 import styles from "./reports.module.css";
 
-export const metadata: Metadata = {
-  title: "City Reports | CityEye",
-  description: "Browse the latest reports shared by your community.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t.reports.metaTitle, description: t.reports.metaDescription };
+}
 
 export const dynamic = "force-dynamic";
 
-export default async function ReportsPage() {
+function firstValue(value: string | string[] | undefined) {
+  return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
+}
+
+export default async function ReportsPage({ searchParams }: PageProps<"/reports">) {
+  const [{ locale, t }, params] = await Promise.all([getI18n(), searchParams]);
+
+  const q = firstValue(params.q).slice(0, 100);
+  const categoryParam = firstValue(params.category);
+  const statusParam = firstValue(params.status);
+  const initialCategory: CategoryFilter = (categoryOrder as string[]).includes(categoryParam) ? (categoryParam as CategoryFilter) : "all";
+  const sortParam = firstValue(params.sort);
+  const initialSort: SortOrder = sortParam === "oldest" || sortParam === "open" ? sortParam : "newest";
+  const initialStatus: StatusFilter = ["open", "in_progress", "resolved"].includes(statusParam) ? (statusParam as StatusFilter) : "all";
+
   let reports: Report[] = [];
   let hasError = false;
 
   try {
     const { data, error } = await supabase
       .from("reports")
-      .select("id, title, description, category, location, status, created_at")
+      .select("*")
       .order("created_at", { ascending: false });
 
     if (error) {
       hasError = true;
     } else {
-      reports = (data ?? []) as Report[];
+      reports = ((data ?? []) as Report[]).map((report) => ({ ...report, dateLabel: formatDateTime(report.created_at, locale) }));
     }
   } catch {
     hasError = true;
@@ -32,43 +49,43 @@ export default async function ReportsPage() {
 
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <Link className={styles.brand} href="/" aria-label="CityEye home">
-          <span className={styles.brandMark} aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none">
-              <path d="M3.5 16s4.6-8 12.5-8 12.5 8 12.5 8-4.6 8-12.5 8S3.5 16 3.5 16Z" stroke="currentColor" strokeWidth="2.4" />
-              <circle cx="16" cy="16" r="4.1" fill="currentColor" />
-              <path d="M16 11.9v8.2M11.9 16h8.2" stroke="white" strokeWidth="1.3" strokeLinecap="round" />
-            </svg>
-          </span>
-          <span>city<span className={styles.brandAccent}>eye</span></span>
-        </Link>
-        <Link className={styles.homeLink} href="/">← Back to home</Link>
-      </header>
+      <SiteHeader t={t} locale={locale} current="reports" />
 
       <section className={styles.content} aria-labelledby="reports-title">
-        <div className={styles.pageIntro}>
-          <span className={styles.eyebrow}>Community pulse</span>
-          <h1 id="reports-title">Reports from your city</h1>
-          <p>See what neighbors are bringing to light and follow the little fixes that make a city better.</p>
+        <div className={styles.introRow}>
+          <div className={styles.pageIntro}>
+            <span className={styles.eyebrow}>{t.reports.eyebrow}</span>
+            <h1 id="reports-title">{t.reports.title}</h1>
+            <p>{t.reports.intro}</p>
+          </div>
+          <Link className={styles.introCta} href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
         </div>
 
         {hasError ? (
           <div className={styles.stateCard} role="alert">
             <span className={styles.stateIcon} aria-hidden="true">!</span>
-            <h2>Reports aren’t available right now</h2>
-            <p>Please try again in a moment.</p>
+            <h2>{t.reports.errorTitle}</h2>
+            <p>{t.reports.errorText}</p>
           </div>
         ) : reports.length === 0 ? (
           <div className={styles.stateCard} role="status">
             <span className={styles.stateIcon} aria-hidden="true">✳</span>
-            <h2>No reports yet</h2>
-            <p>When neighbors share a city issue, it will show up here.</p>
+            <h2>{t.reports.emptyTitle}</h2>
+            <p>{t.reports.emptyText}</p>
           </div>
         ) : (
-          <ReportFilters reports={reports} />
+          <ReportFilters
+            reports={reports}
+            locale={locale}
+            t={{ reports: t.reports, status: t.status, categories: t.categories }}
+            initialSearch={q}
+            initialCategory={initialCategory}
+            initialStatus={initialStatus}
+            initialSort={initialSort}
+          />
         )}
       </section>
+      <SiteFooter t={t} />
     </main>
   );
 }
