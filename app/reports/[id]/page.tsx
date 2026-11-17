@@ -48,11 +48,11 @@ const statusClass: Record<StatusKey, string> = {
   unknown: reportStyles.statusUnknown,
 };
 
-function ProgressTracker({ statusKey, reportedOn, t }: { statusKey: StatusKey; reportedOn: string | null; t: Dictionary }) {
+function ProgressTracker({ statusKey, reportedOn, changedOn, t }: { statusKey: StatusKey; reportedOn: string | null; changedOn: string | null; t: Dictionary }) {
   const steps = [
     { key: "open", title: t.detail.stepReported, note: reportedOn ?? t.detail.stepReportedNote },
-    { key: "in_progress", title: t.detail.stepProgress, note: t.detail.stepProgressNote },
-    { key: "resolved", title: t.detail.stepResolved, note: t.detail.stepResolvedNote },
+    { key: "in_progress", title: t.detail.stepProgress, note: statusKey === "in_progress" && changedOn ? changedOn : t.detail.stepProgressNote },
+    { key: "resolved", title: t.detail.stepResolved, note: statusKey === "resolved" && changedOn ? changedOn : t.detail.stepResolvedNote },
   ] as const;
   const currentIndex = steps.findIndex((step) => step.key === statusKey);
 
@@ -177,7 +177,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
               </figure>
             )}
 
-            <ProgressTracker statusKey={statusKey} reportedOn={reportedOn} t={t} />
+            <ProgressTracker statusKey={statusKey} reportedOn={reportedOn} changedOn={formatDateTime(report.status_changed_at, locale, false)} t={t} />
 
             <div className={styles.description}>
               <h2>{t.detail.about}</h2>
