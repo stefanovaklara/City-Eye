@@ -58,8 +58,8 @@
 .intro h1 {
   margin: 12px 0 10px;
   color: #19372f;
-  font: 500 clamp(36px, 5vw, 52px)/1.05 Georgia, "Times New Roman", serif;
-  letter-spacing: -1.6px;
+  font: 500 clamp(36px, 5vw, 52px)/1.14 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.6px;
 }
 
 .intro p {
@@ -660,4 +660,74 @@
   .submit:hover:not(:disabled) {
     transform: none;
   }
+}
+
+.locationRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 10px;
+}
+
+.locationButton {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px dashed #b9cfbe;
+  border-radius: 999px;
+  background: #f7faf5;
+  color: #2b7055;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.locationButton:hover:not(:disabled) {
+  border-style: solid;
+  background: #eef5ec;
+}
+
+.locationButton:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.locationButton:focus-visible {
+  outline: 2px solid #2a755b;
+  outline-offset: 3px;
+}
+
+.locationOk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #2a755b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.locationOk > span {
+  font-size: 10px;
+}
+
+.locationError {
+  margin: 0;
+  color: #a2654c;
+  font-size: 13px;
+}
+
+.privacy p {
+  margin: 0;
+}
+
+.privacy a {
+  color: #2b7055;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

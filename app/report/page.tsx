@@ -32,7 +32,7 @@ export default async function ReportPage() {
               <p>{t.form.intro}</p>
             </div>
             <div className={styles.card}>
-              <ReportForm t={t.form} categories={t.categories} />
+              <ReportForm t={t.form} categories={t.categories} locale={locale} />
             </div>
           </div>
           <aside className={styles.aside} aria-labelledby="tips-title">

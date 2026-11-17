@@ -76,7 +76,7 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(38px, 5vw, 54px);
   font-weight: 500;
-  letter-spacing: -1.8px;
+  letter-spacing: -0.6px;
   line-height: 1.05;
 }
 
@@ -320,7 +320,7 @@
 
   .pageIntro h1 {
     font-size: 40px;
-    letter-spacing: -1.3px;
+    letter-spacing: -0.6px;
   }
 
   .pageIntro p {
@@ -627,4 +627,18 @@
   .filters > .filterField:last-child {
     grid-column: 1 / -1;
   }
+}
+
+.supportPill {
+  width: fit-content;
+  margin: -4px 0 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--blush-soft);
+  color: var(--blush-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
 }

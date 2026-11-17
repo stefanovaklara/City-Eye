@@ -3,6 +3,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import ReportMap from "@/app/components/report-map";
 import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
 import { fill, type Dictionary } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
@@ -13,6 +14,7 @@ import reportStyles from "../reports.module.css";
 import CopyLinkButton from "./copy-link-button";
 import RememberReport from "./remember-report";
 import ShareButtons from "./share-buttons";
+import SupportButton from "./support-button";
 import styles from "./details.module.css";
 
 export const dynamic = "force-dynamic";
@@ -48,11 +50,11 @@ const statusClass: Record<StatusKey, string> = {
   unknown: reportStyles.statusUnknown,
 };
 
-function ProgressTracker({ statusKey, reportedOn, t }: { statusKey: StatusKey; reportedOn: string | null; t: Dictionary }) {
+function ProgressTracker({ statusKey, reportedOn, changedOn, t }: { statusKey: StatusKey; reportedOn: string | null; changedOn: string | null; t: Dictionary }) {
   const steps = [
     { key: "open", title: t.detail.stepReported, note: reportedOn ?? t.detail.stepReportedNote },
-    { key: "in_progress", title: t.detail.stepProgress, note: t.detail.stepProgressNote },
-    { key: "resolved", title: t.detail.stepResolved, note: t.detail.stepResolvedNote },
+    { key: "in_progress", title: t.detail.stepProgress, note: statusKey === "in_progress" && changedOn ? changedOn : t.detail.stepProgressNote },
+    { key: "resolved", title: t.detail.stepResolved, note: statusKey === "resolved" && changedOn ? changedOn : t.detail.stepResolvedNote },
   ] as const;
   const currentIndex = steps.findIndex((step) => step.key === statusKey);
 
@@ -90,6 +92,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
   const title = report?.title || t.reports.untitled;
   const reportedAt = report ? formatDateTime(report.created_at, locale) : null;
   const reportedOn = report ? formatDateTime(report.created_at, locale, false) : null;
+  const hasCoordinates = typeof report?.latitude === "number" && typeof report?.longitude === "number";
 
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host") ?? "localhost:3000";
@@ -153,7 +156,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
                   <dt>{t.detail.location}</dt>
                   <dd>{report.location || t.reports.noLocation}</dd>
                   {report.location && (
-                    <a className={styles.mapLink} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(report.location)}`} target="_blank" rel="noopener noreferrer">
+                    <a className={styles.mapLink} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hasCoordinates ? `${report.latitude},${report.longitude}` : report.location)}`} target="_blank" rel="noopener noreferrer">
                       {t.detail.openMap} <span aria-hidden="true">↗</span>
                     </a>
                   )}
@@ -177,7 +180,27 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
               </figure>
             )}
 
-            <ProgressTracker statusKey={statusKey} reportedOn={reportedOn} t={t} />
+            {hasCoordinates && (
+              <section className={styles.mapSection} aria-label={t.detail.mapTitle}>
+                <ReportMap
+                  points={[{ id: String(report.id), title, latitude: report.latitude as number, longitude: report.longitude as number, status: statusKey, statusLabel: t.status[statusKey === "unknown" ? "open" : statusKey], meta: report.location ?? "" }]}
+                  label={t.detail.mapTitle}
+                  loadingLabel={t.map.loading}
+                  viewLabel={t.home.viewReport}
+                  interactive={false}
+                  className={styles.miniMap}
+                />
+              </section>
+            )}
+
+            <SupportButton
+              reportId={String(report.id)}
+              initialCount={report.support_count ?? 0}
+              locale={locale}
+              labels={{ button: t.detail.supportButton, hint: t.detail.supportHint, done: t.detail.supportDone, failed: t.detail.supportFailed, count: t.detail.supportCount }}
+            />
+
+            <ProgressTracker statusKey={statusKey} reportedOn={reportedOn} changedOn={formatDateTime(report.status_changed_at, locale, false)} t={t} />
 
             <div className={styles.description}>
               <h2>{t.detail.about}</h2>
