@@ -11,12 +11,12 @@ export type { Report } from "@/lib/reports";
 
 export type CategoryFilter = "all" | CategoryKey;
 export type StatusFilter = "all" | Exclude<StatusKey, "unknown">;
-export type SortOrder = "newest" | "oldest" | "open";
+export type SortOrder = "newest" | "oldest" | "open" | "supported";
 
 const PAGE_SIZE = 12;
 const statusRank: Record<StatusKey, number> = { open: 0, in_progress: 1, unknown: 2, resolved: 3 };
 
-type Labels = Pick<Dictionary, "reports" | "status" | "categories">;
+type Labels = Pick<Dictionary, "reports" | "status" | "categories"> & { detail: Pick<Dictionary["detail"], "supportCount"> };
 
 const statusOptions: Exclude<StatusFilter, "all">[] = ["open", "in_progress", "resolved"];
 
@@ -88,6 +88,7 @@ export default function ReportFilters({
     const time = (report: Report) => (report.created_at ? new Date(report.created_at).getTime() || 0 : 0);
     return matches.sort((a, b) => {
       if (sort === "oldest") return time(a) - time(b);
+      if (sort === "supported") return (b.support_count ?? 0) - (a.support_count ?? 0) || time(b) - time(a);
       if (sort === "open") return statusRank[normalizeStatus(a.status)] - statusRank[normalizeStatus(b.status)] || time(b) - time(a);
       return time(b) - time(a);
     });
@@ -141,6 +142,7 @@ export default function ReportFilters({
             <option value="newest">{t.reports.sortNewest}</option>
             <option value="oldest">{t.reports.sortOldest}</option>
             <option value="open">{t.reports.sortOpen}</option>
+            <option value="supported">{t.reports.sortSupported}</option>
           </select>
         </label>
         <label className={styles.filterField}>
@@ -198,6 +200,12 @@ export default function ReportFilters({
                     </span>
                   </div>
                   <h2>{title}</h2>
+                  {(report.support_count ?? 0) > 0 && (
+                    <span className={styles.supportPill} title={plural(locale, report.support_count ?? 0, t.detail.supportCount)}>
+                      <span aria-hidden="true">✋</span> {report.support_count}
+                      <span className="sr-only">{plural(locale, report.support_count ?? 0, t.detail.supportCount)}</span>
+                    </span>
+                  )}
                   <p className={styles.description}>{report.description || t.reports.noDescription}</p>
                   <div className={styles.cardMeta}>
                     <span className={styles.location}><span aria-hidden="true">⌖</span>{report.location || t.reports.noLocation}</span>

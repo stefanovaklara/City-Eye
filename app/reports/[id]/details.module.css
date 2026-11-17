@@ -765,3 +765,93 @@ button.stateLink {
 .miniMap {
   height: 220px;
 }
+
+.support {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--blush);
+  border-radius: 12px;
+  background: var(--blush-soft);
+}
+
+.supportButton {
+  height: 42px;
+  flex: none;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blush-ink);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.supportButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.supportButton[data-done] {
+  background: #fff;
+  color: var(--blush-ink);
+  box-shadow: inset 0 0 0 1px var(--blush);
+  cursor: default;
+}
+
+.supportButton:disabled:not([data-done]) {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.supportButton:focus-visible {
+  outline: 2px solid var(--blush-ink);
+  outline-offset: 3px;
+}
+
+.supportCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.supportCopy strong {
+  color: #3d5446;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.supportCopy small {
+  color: var(--blush-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.supportCopy .supportError {
+  color: #a2654c;
+}
+
+@media (max-width: 600px) {
+  .support {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supportButton {
+    transition: none;
+  }
+
+  .supportButton:hover:not(:disabled) {
+    transform: none;
+  }
+}

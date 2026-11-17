@@ -100,6 +100,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                       <div className={styles.meta}>
                         <span>{categoryLabel(report.category, t.categories, t.reports.communityReport)}</span>
                         <span>{formatDateTime(report.created_at, locale) ?? t.reports.dateUnavailable}</span>
+                        {(report.support_count ?? 0) > 0 && <span>✋ {fill(t.admin.supporters, { count: report.support_count ?? 0 })}</span>}
                         {report.hidden && <strong className={styles.hiddenBadge}>{t.admin.hiddenBadge}</strong>}
                         {saved === String(report.id) && <strong className={styles.savedBadge} role="status">✓ {t.admin.saved}</strong>}
                       </div>

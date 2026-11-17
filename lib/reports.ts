@@ -11,6 +11,7 @@ export type Report = {
   status_changed_at?: string | null;
   latitude?: number | null;
   longitude?: number | null;
+  support_count?: number | null;
   /** Date already formatted on the server, so browsers without Macedonian date data still show it correctly. */
   dateLabel?: string | null;
 };

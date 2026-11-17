@@ -14,6 +14,7 @@ import reportStyles from "../reports.module.css";
 import CopyLinkButton from "./copy-link-button";
 import RememberReport from "./remember-report";
 import ShareButtons from "./share-buttons";
+import SupportButton from "./support-button";
 import styles from "./details.module.css";
 
 export const dynamic = "force-dynamic";
@@ -191,6 +192,13 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
                 />
               </section>
             )}
+
+            <SupportButton
+              reportId={String(report.id)}
+              initialCount={report.support_count ?? 0}
+              locale={locale}
+              labels={{ button: t.detail.supportButton, hint: t.detail.supportHint, done: t.detail.supportDone, failed: t.detail.supportFailed, count: t.detail.supportCount }}
+            />
 
             <ProgressTracker statusKey={statusKey} reportedOn={reportedOn} changedOn={formatDateTime(report.status_changed_at, locale, false)} t={t} />
 

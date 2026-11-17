@@ -26,7 +26,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
   const statusParam = firstValue(params.status);
   const initialCategory: CategoryFilter = (categoryOrder as string[]).includes(categoryParam) ? (categoryParam as CategoryFilter) : "all";
   const sortParam = firstValue(params.sort);
-  const initialSort: SortOrder = sortParam === "oldest" || sortParam === "open" ? sortParam : "newest";
+  const initialSort: SortOrder = sortParam === "oldest" || sortParam === "open" || sortParam === "supported" ? sortParam : "newest";
   const initialStatus: StatusFilter = ["open", "in_progress", "resolved"].includes(statusParam) ? (statusParam as StatusFilter) : "all";
 
   let reports: Report[] = [];
@@ -77,7 +77,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
           <ReportFilters
             reports={reports}
             locale={locale}
-            t={{ reports: t.reports, status: t.status, categories: t.categories }}
+            t={{ reports: t.reports, status: t.status, categories: t.categories, detail: { supportCount: t.detail.supportCount } }}
             initialSearch={q}
             initialCategory={initialCategory}
             initialStatus={initialStatus}
