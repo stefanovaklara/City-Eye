@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LanguageMenu, MobileMenu, type MenuLink } from "@/app/components/header-menus";
 import LanguageSwitcher from "@/app/components/language-switcher";
 import type { Dictionary, Locale } from "@/lib/dictionaries";
+import { getCurrentUser } from "@/lib/supabase-server";
 
 export function BrandMark() {
   return (
@@ -15,9 +16,11 @@ export function BrandMark() {
   );
 }
 
-type NavKey = "reports" | "about" | "report" | "stats" | "my-reports" | "map" | "privacy";
+type NavKey = "reports" | "about" | "report" | "stats" | "my-reports" | "map" | "privacy" | "login" | "profile";
 
-export function SiteHeader({ t, locale, home = false, current }: { t: Dictionary; locale: Locale; home?: boolean; current?: NavKey }) {
+export async function SiteHeader({ t, locale, home = false, current }: { t: Dictionary; locale: Locale; home?: boolean; current?: NavKey }) {
+  const user = await getCurrentUser();
+  const userName = user ? user.displayName || user.email.split("@")[0] : null;
   const howHref = home ? "#how-it-works" : "/#how-it-works";
   const mobileLinks: MenuLink[] = [
     { href: "/reports", label: t.common.navReports, current: current === "reports" },
@@ -26,6 +29,9 @@ export function SiteHeader({ t, locale, home = false, current }: { t: Dictionary
     { href: "/stats", label: t.common.navStats, current: current === "stats" },
     { href: howHref, label: t.common.navHowItWorks },
     { href: "/about", label: t.common.navAbout, current: current === "about" },
+    user
+      ? { href: "/profile", label: t.common.navProfile, current: current === "profile" }
+      : { href: "/login", label: t.common.navLogin, current: current === "login" },
   ];
   return (
     <header className="site-header" id="top">
@@ -41,6 +47,13 @@ export function SiteHeader({ t, locale, home = false, current }: { t: Dictionary
           <Link href="/about" aria-current={current === "about" ? "page" : undefined}>{t.common.navAbout}</Link>
         </nav>
         <div className="header-actions">
+          {user ? (
+            <Link className="profile-chip" href="/profile" aria-label={t.common.navProfile} title={userName ?? undefined} aria-current={current === "profile" ? "page" : undefined}>
+              <span aria-hidden="true">{(userName ?? "?").charAt(0).toLocaleUpperCase(locale)}</span>
+            </Link>
+          ) : (
+            <Link className="login-link" href="/login" aria-current={current === "login" ? "page" : undefined}>{t.common.navLogin}</Link>
+          )}
           <LanguageMenu label={t.common.language} current={locale === "mk" ? "МК" : "EN"}>
             <LanguageSwitcher locale={locale} />
           </LanguageMenu>

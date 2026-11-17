@@ -148,6 +148,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
               </span>
             </div>
             <h1>{title}</h1>
+            {report.reporter_name && <p className={styles.reportedBy}>{fill(t.detail.reportedBy, { name: report.reporter_name })}</p>}
 
             <dl className={styles.facts}>
               <div className={styles.fact}>

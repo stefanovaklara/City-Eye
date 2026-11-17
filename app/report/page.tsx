@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
+import { fill } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
+import { getCurrentUser } from "@/lib/supabase-server";
 import ReportForm from "./report-form";
 import styles from "./report.module.css";
 
@@ -13,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 export default async function ReportPage() {
-  const { locale, t } = await getI18n();
+  const [{ locale, t }, user] = await Promise.all([getI18n(), getCurrentUser()]);
 
   return (
     <main className={styles.page}>
@@ -31,6 +33,13 @@ export default async function ReportPage() {
               <h1 id="report-title">{t.form.title}</h1>
               <p>{t.form.intro}</p>
             </div>
+            <p className={styles.account}>
+              {user ? (
+                <><span aria-hidden="true">●</span> {user.displayName ? fill(t.form.signedInAs, { name: user.displayName }) : t.form.signedInAnonymous}</>
+              ) : (
+                <>{t.form.signInHint} <Link href="/login?next=/report">{t.common.navLogin} →</Link></>
+              )}
+            </p>
             <div className={styles.card}>
               <ReportForm t={t.form} categories={t.categories} locale={locale} />
             </div>

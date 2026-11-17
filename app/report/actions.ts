@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { geocodeAddress, parseCoordinates } from "@/lib/geocode";
 import { categoryOrder, categoryValues, type CategoryKey } from "@/lib/reports";
-import { supabase } from "@/lib/supabase";
+import { createSupabaseServerClient } from "@/lib/supabase-server";
 import { limits, photoTypes, PHOTO_BUCKET, type FieldName, type FormErrorCode, type ReportFormState } from "./form-config";
 
 function text(formData: FormData, key: string, multiline = false) {
@@ -44,6 +44,9 @@ export async function createReport(_previous: ReportFormState, formData: FormDat
   else if (photo && photo.size > limits.photoBytes) fieldErrors.photo = "photoSize";
 
   if (Object.keys(fieldErrors).length > 0) return { status: "error", fieldErrors, values };
+
+  // Uses the visitor's session when signed in, so the report is linked to their profile; anonymous otherwise.
+  const supabase = await createSupabaseServerClient();
 
   let imageUrl: string | null = null;
   let photoSkipped = false;

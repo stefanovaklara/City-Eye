@@ -731,3 +731,31 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+.account {
+  margin: -8px 0 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--blush-soft);
+  color: #4e6656;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.account span {
+  margin-right: 4px;
+  color: #2b7055;
+  font-size: 10px;
+}
+
+.account a {
+  color: #2b7055;
+  font-weight: 650;
+}
+
+@media (max-width: 900px) {
+  .account {
+    order: -1;
+    margin: 0 0 16px;
+  }
+}

@@ -1,12 +1,16 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-/** Keeps the admin session fresh: refreshes Supabase auth cookies before admin pages render. */
+/**
+ * Keeps signed-in sessions fresh by refreshing Supabase auth cookies before pages render.
+ * Visitors without an auth cookie (most of them) pass straight through.
+ */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  if (!url || !key) return response;
+  const hasSession = request.cookies.getAll().some((cookie) => cookie.name.startsWith("sb-") && cookie.name.includes("-auth-token"));
+  if (!url || !key || !hasSession) return response;
 
   const supabase = createServerClient(url, key, {
     cookies: {
@@ -25,5 +29,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  // Every page, but not static files, images or Next.js internals.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|opengraph-image|manifest.webmanifest|.*\\.(?:png|jpg|jpeg|webp|svg|ico|txt)$).*)"],
 };
