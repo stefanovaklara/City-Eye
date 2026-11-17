@@ -1,20 +1,17 @@
+import { SiteHeader } from "@/app/components/site-chrome";
+import { getI18n } from "@/lib/i18n";
 import styles from "./reports.module.css";
 
-export default function ReportsLoading() {
+export default async function ReportsLoading() {
+  const { locale, t } = await getI18n();
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <a className={styles.brand} href="/" aria-label="CityEye home">
-          <span className={styles.brandMark} aria-hidden="true">◉</span>
-          <span>city<span className={styles.brandAccent}>eye</span></span>
-        </a>
-        <a className={styles.homeLink} href="/">← Back to home</a>
-      </header>
-      <section className={styles.content} aria-label="Loading reports" aria-busy="true">
+      <SiteHeader t={t} locale={locale} current="reports" />
+      <section className={styles.content} aria-label={t.reports.loading} aria-busy="true">
         <div className={styles.pageIntro}>
-          <span className={styles.eyebrow}>Community pulse</span>
-          <h1>Reports from your city</h1>
-          <p>Loading the latest reports from your community…</p>
+          <span className={styles.eyebrow}>{t.reports.eyebrow}</span>
+          <h1>{t.reports.title}</h1>
+          <p>{t.reports.loading}</p>
         </div>
         <div className={styles.reportGrid} aria-hidden="true">
           {[1, 2, 3].map((item) => (
