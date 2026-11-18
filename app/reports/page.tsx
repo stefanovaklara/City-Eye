@@ -69,7 +69,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
           </div>
         ) : reports.length === 0 ? (
           <div className={styles.stateCard} role="status">
-            <span className={styles.stateIcon} aria-hidden="true">✳</span>
+            <span className={styles.stateIcon} aria-hidden="true">⌕</span>
             <h2>{t.reports.emptyTitle}</h2>
             <p>{t.reports.emptyText}</p>
           </div>

@@ -37,7 +37,7 @@ export default function MyReportsList({ t, locale }: { t: Labels; locale: Locale
   if (saved.length === 0) {
     return (
       <div className={styles.empty} role="status">
-        <span aria-hidden="true">✳</span>
+        <span aria-hidden="true">+</span>
         <h2>{t.myReports.emptyTitle}</h2>
         <p>{t.myReports.emptyText}</p>
         <Link className={styles.cta} href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
