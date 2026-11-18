@@ -163,6 +163,10 @@ export default async function StatsPage() {
           <span className={styles.eyebrow}>{t.stats.eyebrow}</span>
           <h1 id="stats-title">{t.stats.title}</h1>
           <p>{t.stats.intro}</p>
+          <p className={styles.download}>
+            <a href="/data/reports.csv" download>⬇ {t.stats.downloadCsv}</a>
+            <small>{t.stats.downloadNote}</small>
+          </p>
         </div>
 
         {!ok ? (

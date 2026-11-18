@@ -759,3 +759,81 @@
     margin: 0 0 16px;
   }
 }
+
+.nearby {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--blush);
+  border-radius: 16px;
+  background: var(--blush-soft);
+}
+
+.nearby > strong {
+  color: var(--blush-ink);
+  font-size: 15px;
+}
+
+.nearby > p {
+  margin: 0;
+  color: #3d5248;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nearby ul {
+  display: grid;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nearby a {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid rgba(24, 51, 44, 0.1);
+  border-radius: 12px;
+  background: #fff;
+  transition: border-color 0.2s;
+}
+
+.nearby a:hover {
+  border-color: #2b7055;
+}
+
+.nearbyName {
+  color: #19372f;
+  font-weight: 700;
+}
+
+.nearbyMeta {
+  color: #7f8b82;
+  font-size: 13px;
+}
+
+.nearbyCta {
+  color: #2b7055;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nearby > small {
+  color: #7f8b82;
+  font-size: 13px;
+}
+
+/* Account note and form share the left column; tips stay on the right. */
+@media (min-width: 901px) {
+  .account,
+  .card {
+    grid-column: 1;
+  }
+
+  .aside {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+}

@@ -4,7 +4,8 @@ import { useActionState, useEffect, useId, useRef, useState, startTransition, ty
 import type { Dictionary } from "@/lib/dictionaries";
 import { categoryOrder, type CategoryKey } from "@/lib/reports";
 import { createReport } from "./actions";
-import { lookupAddress } from "./location-actions";
+import { findNearby, type NearbyCandidate } from "@/lib/nearby";
+import { lookupAddress, lookupCoordinates } from "./location-actions";
 import { limits, photoTypes, type FieldName, type FormErrorCode, type ReportFormState } from "./form-config";
 import styles from "./report.module.css";
 
@@ -63,7 +64,7 @@ function validate(values: { title: string; category: string; location: string; d
   return errors;
 }
 
-export default function ReportForm({ t, categories, locale }: { t: FormLabels; categories: Record<CategoryKey, string>; locale: string }) {
+export default function ReportForm({ t, categories, locale, nearbyCandidates = [] }: { t: FormLabels; categories: Record<CategoryKey, string>; locale: string; nearbyCandidates?: NearbyCandidate[] }) {
   const [state, formAction, isPending] = useActionState<ReportFormState, FormData>(createReport, { status: "idle" });
   const [values, setValues] = useState({ title: "", category: "", location: "", description: "" });
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldName, FormErrorCode>>>({});
@@ -74,6 +75,8 @@ export default function ReportForm({ t, categories, locale }: { t: FormLabels; c
   const [position, setPosition] = useState<{ latitude: number; longitude: number; accuracy: number } | null>(null);
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
+  const [typedPoint, setTypedPoint] = useState<{ address: string; latitude: number; longitude: number } | null>(null);
+  const lastLookup = useRef("");
   const fileInput = useRef<HTMLInputElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
   const id = useId();
@@ -102,6 +105,18 @@ export default function ReportForm({ t, categories, locale }: { t: FormLabels; c
   useEffect(() => () => {
     if (preview) URL.revokeObjectURL(preview);
   }, [preview]);
+
+  // Look up the typed address once the person leaves the field, to spot similar reports close by.
+  async function locateTypedAddress() {
+    const address = values.location.trim();
+    if (position || nearbyCandidates.length === 0 || address.length < 5 || address === lastLookup.current) return;
+    lastLookup.current = address;
+    const found = await lookupCoordinates(address).catch(() => null);
+    setTypedPoint(found ? { address, ...found } : null);
+  }
+
+  const nearbyPoint = position ?? (typedPoint && typedPoint.address === values.location.trim() ? typedPoint : null);
+  const nearby = findNearby(nearbyPoint, values.category, nearbyCandidates);
 
   function update(field: keyof typeof values, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
@@ -249,6 +264,7 @@ export default function ReportForm({ t, categories, locale }: { t: FormLabels; c
             name="location"
             value={values.location}
             onChange={(event) => update("location", event.target.value)}
+            onBlur={locateTypedAddress}
             placeholder={t.locationPlaceholder}
             maxLength={limits.location[1]}
             required
@@ -272,6 +288,28 @@ export default function ReportForm({ t, categories, locale }: { t: FormLabels; c
           {locationError && <p className={styles.locationError} role="alert">{locationError}</p>}
         </div>
         {fieldErrors.location && <p className={styles.error} id={`${id}-location-error`}>{message(fieldErrors.location)}</p>}
+        {nearby.length > 0 && (
+          <div className={styles.nearby} role="status">
+            <strong>{t.nearbyTitle}</strong>
+            <p>{t.nearbyText}</p>
+            <ul>
+              {nearby.map((item) => (
+                <li key={item.id}>
+                  <a href={`/reports/${encodeURIComponent(item.id)}`} target="_blank" rel="noopener">
+                    <span className={styles.nearbyName}>{item.title}</span>
+                    <span className={styles.nearbyMeta}>
+                      {t.nearbyDistance.replace("{meters}", String(Math.max(10, Math.round(item.meters / 10) * 10)))}
+                      {item.location ? ` · ${item.location}` : ""}
+                      {item.supportCount > 0 ? ` · ✋ ${item.supportCount}` : ""}
+                    </span>
+                    <span className={styles.nearbyCta}>{t.nearbyOpen} ↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <small>{t.nearbyDifferent}</small>
+          </div>
+        )}
       </div>
 
       <div className={styles.field} data-invalid={Boolean(fieldErrors.description) || undefined}>
