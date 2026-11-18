@@ -25,7 +25,7 @@ export default async function AboutPage() {
   const values = [
     { icon: "◎", title: t.about.valueOpenTitle, text: t.about.valueOpenText },
     { icon: "⌖", title: t.about.valueLocalTitle, text: t.about.valueLocalText },
-    { icon: "✳", title: t.about.valueGlobalTitle, text: t.about.valueGlobalText },
+    { icon: "◍", title: t.about.valueGlobalTitle, text: t.about.valueGlobalText },
     { icon: "♡", title: t.about.valuePrivacyTitle, text: t.about.valuePrivacyText },
   ];
 
