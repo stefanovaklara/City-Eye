@@ -83,7 +83,7 @@ const en = {
     titleA: "See something?",
     titleB: "Say something.",
     description:
-      "The broken streetlight. The sidewalk that needs a little love. CityEye helps you report the small things that make a big difference in your neighborhood.",
+      "Potholes, dark streetlights, overflowing bins — report them in a minute and follow them until they’re fixed.",
     primary: "Report a Problem",
     secondary: "Explore Reports",
     proofTitle: "Good neighbors make great cities.",
@@ -495,7 +495,7 @@ const mk: Dictionary = {
     titleA: "Гледаш проблем?",
     titleB: "Пријави го.",
     description:
-      "Скршената улична светилка. Тротоарот на кој му треба малку внимание. CityEye ти помага да ги пријавиш малите работи што прават голема разлика во твоето маало.",
+      "Дупки на патот, изгорени светилки, преполни канти — пријави ги за една минута и следи ги додека не се поправат.",
     primary: "Пријави проблем",
     secondary: "Види пријави",
     proofTitle: "Добрите соседи прават добри градови.",
