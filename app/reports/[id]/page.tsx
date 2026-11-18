@@ -15,6 +15,7 @@ import CopyLinkButton from "./copy-link-button";
 import RememberReport from "./remember-report";
 import ShareButtons from "./share-buttons";
 import SupportButton from "./support-button";
+import ReportComments from "./comments";
 import styles from "./details.module.css";
 
 export const dynamic = "force-dynamic";
@@ -219,6 +220,8 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
             </div>
           </article>
         )}
+
+        {report && <ReportComments reportId={String(report.id)} t={t} locale={locale} flagged={query.flagged === "1"} />}
 
         {related.length > 0 && (
           <section className={styles.related} aria-labelledby="related-title">

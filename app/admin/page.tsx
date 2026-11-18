@@ -63,6 +63,10 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       </header>
 
       <section className={styles.content}>
+        <nav className={styles.tabs} aria-label={t.admin.metaTitle}>
+          <Link href="/admin" aria-current="page">{t.admin.reportsTab}</Link>
+          <Link href="/admin/community">{t.admin.communityTab}</Link>
+        </nav>
         <h1>{t.admin.title}</h1>
         <nav className={styles.tabs} aria-label={t.admin.statusLabel}>
           {views.map((key) => (
