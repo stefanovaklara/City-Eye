@@ -37,6 +37,7 @@ export default async function PrivacyPage() {
         <section className={styles.highlight}>
           <h2>{p.publicTitle}</h2>
           <p>{p.publicText}</p>
+          <p>{p.publicCommunity}</p>
         </section>
 
         <section>
@@ -45,6 +46,7 @@ export default async function PrivacyPage() {
             <li>{p.deviceLanguage}</li>
             <li>{p.deviceMyReports}</li>
             <li>{p.deviceSupport}</li>
+            <li>{p.deviceOffline}</li>
             <li>{p.deviceNoTracking}</li>
           </ul>
         </section>

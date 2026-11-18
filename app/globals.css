@@ -121,3 +121,22 @@ h1 span{display:inline-block;margin-top:4px}
 @media(max-width:760px){h1{font-size:46px!important;letter-spacing:-1px!important;line-height:1.1!important}.hero{padding:40px 22px 56px!important;gap:40px!important}.hero-description{font-size:16px!important}.hero-actions{flex-direction:column}.button,.button-primary,.button-secondary{width:100%;min-width:0!important;justify-content:center}.recent-section{padding-bottom:64px!important}.recent-heading h2,.categories-section h2,.faq-intro h2{font-size:28px!important}.categories-section{padding-bottom:64px!important}.impact-strip{margin-bottom:64px!important;padding:26px 22px!important}.city-reach{margin-bottom:64px!important;padding:26px 22px!important}.how-strip{padding:44px 22px!important;gap:28px 20px!important}.faq-section{padding-top:64px!important;gap:20px!important}.final-cta{margin-top:56px!important;padding:30px 22px!important}.final-cta h2{font-size:26px!important}}
 @media(max-width:760px){.hero-actions .button{flex:none!important}}
 @media(max-width:390px){h1{font-size:40px!important}}
+
+/* Account entry in the header */
+.login-link{height:40px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:650;color:#24402f;transition:background .2s}.login-link:hover,.login-link[aria-current="page"]{background:#f1f5ed}
+.profile-chip{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blush) 0%,#e8f1e8 100%);color:#2b7055;font:600 17px/1 Georgia,'Times New Roman',serif;box-shadow:0 0 0 2px white,0 0 0 3px #e3e9e1;transition:box-shadow .2s}.profile-chip:hover,.profile-chip[aria-current="page"]{box-shadow:0 0 0 2px white,0 0 0 3px var(--blush-ink)}
+.login-link:focus-visible,.profile-chip:focus-visible{outline:2px solid #2a755b;outline-offset:3px}
+@media(max-width:860px){.login-link{display:none}.profile-chip{width:38px;height:38px;font-size:15px}}
+/* PWA: install card and offline note */
+.install-card{position:fixed;left:50%;bottom:20px;z-index:60;translate:-50% 0;width:min(100% - 32px,520px);display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--blush);border-radius:20px;background:#fff;box-shadow:0 18px 44px rgba(24,51,44,.16);animation:install-in .35s ease}
+.install-card strong{display:block;color:#19372f;font-size:15px}
+.install-card p{margin:2px 0 0;color:#5c6d63;font-size:13px;line-height:1.4}
+.install-icon img{display:block;border-radius:12px}
+.install-actions{display:flex;gap:6px;margin-left:auto;flex:none}
+.install-actions button{min-height:40px;padding:0 14px;border:0;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.install-later{background:transparent;color:#7f8b82}
+.install-go{background:#2b7055;color:#fff}
+.offline-banner{position:fixed;top:0;left:0;right:0;z-index:70;margin:0;padding:8px 16px;background:#fbf2de;color:#8a5f0b;font-size:13px;font-weight:650;text-align:center}
+@keyframes install-in{from{opacity:0;translate:-50% 12px}}
+@media (max-width:520px){.install-card{flex-wrap:wrap}.install-actions{width:100%;justify-content:flex-end}}
+@media (prefers-reduced-motion:reduce){.install-card{animation:none}}

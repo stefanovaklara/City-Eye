@@ -855,3 +855,10 @@ button.stateLink {
     transform: none;
   }
 }
+
+.reportedBy {
+  margin: -8px 0 18px;
+  color: #7f8b82;
+  font-size: 13px;
+  font-weight: 600;
+}
