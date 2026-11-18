@@ -77,10 +77,6 @@ function CityVisual({ t, locale, data }: { t: Dictionary; locale: Locale; data: 
         </div>
         <Link className="all-reports" href="/reports">{t.home.pulseAll} <span aria-hidden="true">→</span></Link>
       </div>
-      <div className="floating-note"><span className="note-check" aria-hidden="true">✓</span><span><strong>{t.home.noteTitle}</strong><small>{t.home.noteSub}</small></span></div>
-      {data.ok && (
-        <div className="floating-stat"><span className="stat-spark" aria-hidden="true">✳</span><span><strong>{number.format(data.total)}</strong><small>{plural(locale, data.total, t.home.totalReports)}</small></span></div>
-      )}
     </section>
   );
 }
@@ -96,7 +92,7 @@ function RecentReports({ t, locale, data }: { t: Dictionary; locale: Locale; dat
         <div className="recent-state" role="alert"><span aria-hidden="true">!</span><div><strong>{t.home.recentErrorTitle}</strong><p>{t.home.recentErrorText}</p></div></div>
       ) : data.latest.length === 0 ? (
         <div className="recent-state" role="status">
-          <span aria-hidden="true">✳</span>
+          <span aria-hidden="true">+</span>
           <div><strong>{t.home.recentEmptyTitle}</strong><p>{t.home.recentEmptyText}</p></div>
           <Link className="button button-primary recent-state-cta" href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
         </div>
@@ -257,11 +253,10 @@ export default async function Home() {
       <SiteHeader t={t} locale={locale} home />
       <section className="hero">
         <div className="hero-copy">
-          <div className="eyebrow hero-kicker"><span className="kicker-icon" aria-hidden="true">✳</span>{t.home.kicker}</div>
+          <div className="eyebrow hero-kicker">{t.home.kicker}</div>
           <h1>{t.home.titleA}<br /><span>{t.home.titleB}</span></h1>
           <p className="hero-description">{t.home.description}</p>
-          <div className="hero-actions"><Link className="button button-primary" href="/report">{t.home.primary} <span aria-hidden="true">↗</span></Link><Link className="button button-secondary" href="/reports"><span className="play-icon" aria-hidden="true">▷</span>{t.home.secondary}</Link></div>
-          <div className="hero-proof"><div className="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span><span>+</span></div><p><strong>{t.home.proofTitle}</strong><br />{t.home.proofText}</p></div>
+          <div className="hero-actions"><Link className="button button-primary" href="/report">{t.home.primary} <span aria-hidden="true">↗</span></Link><Link className="button button-secondary" href="/reports">{t.home.secondary}</Link></div>
         </div>
         <CityVisual t={t} locale={locale} data={data} />
       </section>

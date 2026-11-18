@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Pwa from "@/app/components/pwa";
 import { getI18n } from "@/lib/i18n";
 import "./globals.css";
 
@@ -16,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t.meta.siteTitle, template: "%s | CityEye" },
     description: t.meta.siteDescription,
     applicationName: "CityEye",
+    appleWebApp: { capable: true, title: "CityEye", statusBarStyle: "default" },
     openGraph: {
       type: "website",
       siteName: "CityEye",
@@ -29,9 +31,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: "#2b7055",
+  viewportFit: "cover",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const { locale } = await getI18n();
-  return <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}><body className="min-h-full flex flex-col">{children}</body></html>;
+  const { locale, t } = await getI18n();
+  return (
+    <html lang={locale} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Pwa labels={t.pwa} />
+      </body>
+    </html>
+  );
 }
