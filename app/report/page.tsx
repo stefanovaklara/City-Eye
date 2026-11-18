@@ -3,6 +3,9 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
 import { fill } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
+import type { NearbyCandidate } from "@/lib/nearby";
+import { getAllReports } from "@/lib/report-queries";
+import { categoryGroup, normalizeStatus } from "@/lib/reports";
 import { getCurrentUser } from "@/lib/supabase-server";
 import ReportForm from "./report-form";
 import styles from "./report.module.css";
@@ -15,7 +18,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export const dynamic = "force-dynamic";
 
 export default async function ReportPage() {
-  const [{ locale, t }, user] = await Promise.all([getI18n(), getCurrentUser()]);
+  const [{ locale, t }, user, { reports }] = await Promise.all([getI18n(), getCurrentUser(), getAllReports()]);
+  const nearbyCandidates: NearbyCandidate[] = reports
+    .filter((report) => typeof report.latitude === "number" && typeof report.longitude === "number" && normalizeStatus(report.status) !== "resolved")
+    .slice(0, 400)
+    .map((report) => ({
+      id: String(report.id),
+      title: report.title || t.reports.untitled,
+      group: categoryGroup(report.category),
+      latitude: report.latitude as number,
+      longitude: report.longitude as number,
+      location: report.location ?? "",
+      supportCount: report.support_count ?? 0,
+      status: normalizeStatus(report.status),
+    }));
 
   return (
     <main className={styles.page}>
@@ -41,7 +57,7 @@ export default async function ReportPage() {
               )}
             </p>
             <div className={styles.card}>
-              <ReportForm t={t.form} categories={t.categories} locale={locale} />
+              <ReportForm t={t.form} categories={t.categories} locale={locale} nearbyCandidates={nearbyCandidates} />
             </div>
           </div>
           <aside className={styles.aside} aria-labelledby="tips-title">
