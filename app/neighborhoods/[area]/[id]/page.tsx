@@ -7,6 +7,7 @@ import { Guidelines, KindTag } from "@/app/community/discussion-parts";
 import { ReplyForm, SignInPrompt } from "@/app/community/post-form";
 import { Avatar, PostActions, PostByline, PostList, postingNote } from "@/app/community/post-list";
 import styles from "@/app/community/community.module.css";
+import FollowButton from "@/app/notifications/follow-button";
 import { findArea, type Discussion, type DiscussionReply } from "@/lib/community";
 import { plural } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
@@ -67,6 +68,7 @@ export default async function DiscussionPage({ params, searchParams }: PageProps
               </div>
               {discussion.hidden && <p className={styles.hiddenNote}>{user?.isAdmin ? c.hiddenAdmin : c.hiddenOwn}</p>}
               <p className={styles.discussionBody}>{discussion.body}</p>
+              <FollowButton type="discussion" id={discussion.id} path={path} t={t.follow} />
               <PostActions post={discussion} type="discussion" user={user} path={path} t={c} />
             </article>
 

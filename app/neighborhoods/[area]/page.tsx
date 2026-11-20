@@ -6,6 +6,7 @@ import { DiscussionCard, Guidelines } from "@/app/community/discussion-parts";
 import { SignInPrompt, StartDiscussionForm } from "@/app/community/post-form";
 import { postingNote } from "@/app/community/post-list";
 import styles from "@/app/community/community.module.css";
+import FollowButton from "@/app/notifications/follow-button";
 import { discussionKinds, findArea, isDiscussionKind, type Discussion } from "@/lib/community";
 import { fill } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
@@ -54,6 +55,7 @@ export default async function AreaPage({ params, searchParams }: PageProps<"/nei
           <h1>{name}</h1>
           <p>{fill(c.areaIntro, { area: name })}</p>
           <div className={styles.heroLinks}>
+            <FollowButton type="area" id={area.slug} path={`/neighborhoods/${area.slug}`} t={t.follow} areaLabel={name} compact />
             <a className={styles.primarySmall} href="#start">{c.startTitle}</a>
             {area.slug !== "other" && <Link className={styles.secondarySmall} href={`/reports?q=${encodeURIComponent(area.mk)}`}>{fill(c.areaReports, { area: name })} →</Link>}
           </div>
