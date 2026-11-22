@@ -64,9 +64,9 @@ function validate(values: { title: string; category: string; location: string; d
   return errors;
 }
 
-export default function ReportForm({ t, categories, locale, nearbyCandidates = [] }: { t: FormLabels; categories: Record<CategoryKey, string>; locale: string; nearbyCandidates?: NearbyCandidate[] }) {
+export default function ReportForm({ t, categories, locale, nearbyCandidates = [], prefill }: { t: FormLabels; categories: Record<CategoryKey, string>; locale: string; nearbyCandidates?: NearbyCandidate[]; prefill?: { location?: string; category?: string } }) {
   const [state, formAction, isPending] = useActionState<ReportFormState, FormData>(createReport, { status: "idle" });
-  const [values, setValues] = useState({ title: "", category: "", location: "", description: "" });
+  const [values, setValues] = useState({ title: "", category: prefill?.category ?? "", location: prefill?.location ?? "", description: "" });
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<FieldName, FormErrorCode>>>({});
   const [formError, setFormError] = useState<FormErrorCode | null>(null);
   const [photo, setPhoto] = useState<File | null>(null);

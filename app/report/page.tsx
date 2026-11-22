@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
+import { areaName, findArea } from "@/lib/community";
 import { fill } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
 import type { NearbyCandidate } from "@/lib/nearby";
 import { getAllReports } from "@/lib/report-queries";
-import { categoryGroup, normalizeStatus } from "@/lib/reports";
+import { categoryGroup, categoryOrder, normalizeStatus, type CategoryKey } from "@/lib/reports";
 import { getCurrentUser } from "@/lib/supabase-server";
 import ReportForm from "./report-form";
 import styles from "./report.module.css";
@@ -17,8 +18,17 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const dynamic = "force-dynamic";
 
-export default async function ReportPage() {
-  const [{ locale, t }, user, { reports }] = await Promise.all([getI18n(), getCurrentUser(), getAllReports()]);
+function firstValue(value: string | string[] | undefined) {
+  return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
+}
+
+export default async function ReportPage({ searchParams }: PageProps<"/report">) {
+  const [{ locale, t }, user, { reports }, params] = await Promise.all([getI18n(), getCurrentUser(), getAllReports(), searchParams]);
+  const citySlug = firstValue(params.city);
+  const categoryParam = firstValue(params.category);
+  const area = citySlug ? findArea(citySlug) : null;
+  const category = categoryParam && (categoryOrder as string[]).includes(categoryParam) ? (categoryParam as CategoryKey) : undefined;
+  const prefill = (area || category) ? { location: area ? areaName(area.slug, locale) : undefined, category } : undefined;
   const nearbyCandidates: NearbyCandidate[] = reports
     .filter((report) => typeof report.latitude === "number" && typeof report.longitude === "number" && normalizeStatus(report.status) !== "resolved")
     .slice(0, 400)
@@ -57,7 +67,7 @@ export default async function ReportPage() {
               )}
             </p>
             <div className={styles.card}>
-              <ReportForm t={t.form} categories={t.categories} locale={locale} nearbyCandidates={nearbyCandidates} />
+              <ReportForm t={t.form} categories={t.categories} locale={locale} nearbyCandidates={nearbyCandidates} prefill={prefill} />
             </div>
           </div>
           <aside className={styles.aside} aria-labelledby="tips-title">

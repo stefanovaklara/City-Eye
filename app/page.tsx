@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MacedoniaMap from "@/app/components/macedonia-map";
 import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
 import { fill, plural, type Dictionary, type Locale } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
@@ -50,19 +51,9 @@ function CityVisual({ t, locale, data }: { t: Dictionary; locale: Locale; data: 
     <section className="visual-wrap" aria-label={t.home.visualAria}>
       <div className="visual-halo" />
       <div className="map-card">
-        <div className="map-topline"><span className="live-dot" /><span>{t.home.mapTopline}</span><span className="map-menu" aria-hidden="true">•••</span></div>
-        <div className="map-art" role="img" aria-label={t.home.mapAria}>
-          <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="560" height="360" fill="#e8efdf" />
-            <path d="M-30 99 158 147 304 119 590 175M-35 283 166 229 313 258 585 205M204-25 225 390M417-20 367 387" stroke="white" strokeWidth="31" fill="none" />
-            <path d="M-30 99 158 147 304 119 590 175M-35 283 166 229 313 258 585 205M204-25 225 390M417-20 367 387" stroke="#d9dfd1" strokeWidth="2" fill="none" strokeDasharray="4 5" />
-            <path d="m11 29 67-14 18 46-59 15ZM290 18l83-4 11 51-71 7ZM463 249l75-17 13 57-74 20ZM71 183l63-20 15 42-67 20Z" fill="#d0dfc7" />
-            <path d="M274 181c22-20 46-25 73-17 22 7 37 22 43 44-17 27-35 40-59 43-26-8-45-28-57-70Z" fill="#c1d8b8" />
-          </svg>
-          <span className="map-pin pin-one"><span>!</span></span><span className="map-pin pin-two"><span>!</span></span><span className="map-pin pin-three"><span>✓</span></span>
-          {data.ok && <div className="map-label"><span className="live-dot" />{plural(locale, active, t.home.activeReports)}</div>}
-        </div>
-        <div className="map-foot"><span><strong>{t.home.mapFootTitle}</strong><br />{t.home.mapFootSub}</span><span className="map-zoom" aria-hidden="true">＋<i />−</span></div>
+        <div className="map-topline"><span className="live-dot" /><span>{t.home.mapTopline}</span>{data.ok && <span className="map-live-count">{plural(locale, active, t.home.activeReports)}</span>}</div>
+        <MacedoniaMap locale={locale} t={t} />
+        <div className="map-foot"><span>{t.home.pickerCredit}</span></div>
       </div>
       <div className="reports-card">
         <div className="reports-heading"><div><span className="eyebrow">{t.home.pulseEyebrow}</span><h3>{t.home.pulseTitle}</h3></div><Link href="/reports" aria-label={t.home.pulseAllAria}>↗</Link></div>
