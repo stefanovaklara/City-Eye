@@ -3,7 +3,7 @@
 // Built assets (/_next/static, icons): cache first, they never change under the same URL.
 // Everything else (form posts, Server Actions, Supabase, map tiles) goes straight to the network.
 
-const VERSION = "cityeye-v1";
+const VERSION = "cityeye-v2";
 const PAGES = `${VERSION}-pages`;
 const ASSETS = `${VERSION}-assets`;
 const OFFLINE_URL = "/offline";

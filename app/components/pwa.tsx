@@ -22,9 +22,38 @@ export default function Pwa({ labels }: { labels: Labels }) {
   const [offline, setOffline] = useState(false);
 
   useEffect(() => {
+    let registration: ServiceWorkerRegistration | undefined;
     if (process.env.NODE_ENV === "production" && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+      navigator.serviceWorker
+        .register("/sw.js", { scope: "/", updateViaCache: "none" })
+        .then((reg) => {
+          registration = reg;
+        })
+        .catch(() => {});
     }
+
+    // Keep the installed app current: when it comes back to the foreground, look for a newer deployment.
+    const buildId = process.env.NEXT_PUBLIC_BUILD_ID;
+    let lastCheck = 0;
+    let reloading = false;
+    const checkForUpdate = async () => {
+      if (reloading || document.visibilityState !== "visible" || !navigator.onLine) return;
+      if (Date.now() - lastCheck < 60_000) return;
+      lastCheck = Date.now();
+      registration?.update().catch(() => {});
+      if (!buildId) return;
+      try {
+        const response = await fetch(`/version?t=${Date.now()}`, { cache: "no-store" });
+        const { v } = (await response.json()) as { v?: string };
+        if (v && v !== buildId) {
+          reloading = true;
+          window.location.reload();
+        }
+      } catch {}
+    };
+    const updateTimer = window.setInterval(checkForUpdate, 5 * 60_000);
+    document.addEventListener("visibilitychange", checkForUpdate);
+    window.addEventListener("focus", checkForUpdate);
     const onPrompt = (event: Event) => {
       event.preventDefault();
       if (!recentlyDismissed()) setInstallEvent(event as InstallPrompt);
@@ -37,6 +66,9 @@ export default function Pwa({ labels }: { labels: Labels }) {
     window.addEventListener("online", onOnline);
     window.addEventListener("offline", onOffline);
     return () => {
+      window.clearInterval(updateTimer);
+      document.removeEventListener("visibilitychange", checkForUpdate);
+      window.removeEventListener("focus", checkForUpdate);
       window.removeEventListener("beforeinstallprompt", onPrompt);
       window.removeEventListener("appinstalled", onInstalled);
       window.removeEventListener("online", onOnline);

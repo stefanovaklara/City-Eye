@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
+// Changes with every deployment, so an open (or installed) app can notice a new version and reload itself.
+const buildId = process.env.VERCEL_DEPLOYMENT_ID || process.env.VERCEL_GIT_COMMIT_SHA || "";
+
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_BUILD_ID: buildId },
   async headers() {
     return [
       {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
+import { fill } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
 import styles from "./about.module.css";
 
@@ -8,6 +9,15 @@ export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
   return { title: t.about.metaTitle, description: t.about.metaDescription };
 }
+
+const cities = [
+  { query: "Skopje", mk: "Скопје", en: "Skopje" },
+  { query: "Bitola", mk: "Битола", en: "Bitola" },
+  { query: "Ohrid", mk: "Охрид", en: "Ohrid" },
+  { query: "London", mk: "Лондон", en: "London" },
+  { query: "Berlin", mk: "Берлин", en: "Berlin" },
+  { query: "New York", mk: "Њујорк", en: "New York" },
+] as const;
 
 export default async function AboutPage() {
   const { locale, t } = await getI18n();
@@ -65,6 +75,15 @@ export default async function AboutPage() {
               <span className={styles.statusPill} data-tone={status.tone}><i aria-hidden="true" />{status.label}</span>
               <p>{status.text}</p>
             </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="city-reach" id="cities" aria-labelledby="city-reach-title">
+        <div className="city-reach-copy"><span className="eyebrow">{t.home.reachEyebrow}</span><h2 id="city-reach-title">{t.home.reachTitle}</h2><p>{t.home.reachText}</p></div>
+        <ul className="city-list" aria-label={t.home.reachListAria}>
+          {cities.map((city) => (
+            <li key={city.query}><Link href={`/reports?q=${encodeURIComponent(city.query)}`} aria-label={fill(t.home.cityLinkAria, { city: city[locale] })}>{city[locale]}</Link></li>
           ))}
         </ul>
       </section>

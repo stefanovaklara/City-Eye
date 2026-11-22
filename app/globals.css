@@ -147,3 +147,24 @@ h1 span{display:inline-block;margin-top:4px}
 .bell-link svg{width:20px;height:20px}
 .bell-link[aria-current="page"]{border-color:#2b7055}
 .bell-count{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#b04569;color:#fff;font-size:11px;font-weight:800;line-height:20px;text-align:center}
+
+/* Home hero: text left, map right, both centered on one line; pulse as its own strip below. */
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;min-height:0;padding-top:64px;padding-bottom:56px}
+.hero h1{font-size:clamp(44px,4.4vw,64px)}
+.visual-wrap{max-width:540px;margin-left:auto;padding:0;width:100%}
+.map-card{transform:none}
+.pulse-strip{max-width:1156px;margin:0 auto 64px;display:grid;grid-template-columns:1.1fr repeat(3,1fr);gap:0;background:white;border:1px solid #e8ece5;border-radius:12px;box-shadow:0 12px 36px #2343320d;overflow:hidden}
+.pulse-strip-head{padding:20px 22px;display:flex;flex-direction:column;gap:6px;border-right:1px solid #edf0eb}
+.pulse-strip-head .eyebrow{font-size:10px;letter-spacing:1.2px}
+.pulse-strip-head h2{font:500 20px/1.2 Georgia,'Times New Roman',serif;margin:0;color:#19372f}
+.pulse-strip-head .all-reports{padding:6px 0 0;justify-content:flex-start;gap:8px}
+.pulse-strip-item{display:flex;align-items:center;gap:12px;padding:20px 22px;border-right:1px solid #edf0eb;color:inherit;transition:background .2s}
+.pulse-strip-item:last-child{border-right:none}
+.pulse-strip-item:hover{background:#f7faf5}
+.pulse-strip-item:hover strong{color:var(--brand)}
+@media(max-width:1100px){.visual-wrap{margin:0 auto!important}.pulse-strip{margin:0 32px 56px}}
+@media(max-width:900px){.pulse-strip{grid-template-columns:1fr}.pulse-strip-head,.pulse-strip-item{border-right:none;border-bottom:1px solid #edf0eb}.pulse-strip-item:last-child{border-bottom:none}}
+@media(max-width:760px){.pulse-strip{margin:0 22px 44px}}
+@media(max-width:760px){.citymap-head{flex-direction:column;align-items:flex-start;gap:2px}}
+.citymap-browse{align-self:center;margin-top:4px;font-size:12px;font-weight:650;color:#2b7055}.citymap-browse:hover{text-decoration:underline}
+.impact-strip{margin-bottom:24px!important}.faq-section{padding-top:56px!important}@media(max-width:760px){.impact-strip{margin-bottom:16px!important}.faq-section{padding-top:40px!important}}

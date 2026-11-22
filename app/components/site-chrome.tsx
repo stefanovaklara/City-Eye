@@ -18,7 +18,7 @@ export function BrandMark() {
 
 type NavKey = "notifications" | "neighborhoods" | "reports" | "about" | "report" | "stats" | "my-reports" | "map" | "privacy" | "login" | "profile";
 
-export async function SiteHeader({ t, locale, home = false, current }: { t: Dictionary; locale: Locale; home?: boolean; current?: NavKey }) {
+export async function SiteHeader({ t, locale, current }: { t: Dictionary; locale: Locale; home?: boolean; current?: NavKey }) {
   const user = await getCurrentUser();
   const userName = user ? user.displayName || user.email.split("@")[0] : null;
   let unread = 0;
@@ -32,7 +32,7 @@ export async function SiteHeader({ t, locale, home = false, current }: { t: Dict
     }
   }
   const bellLabel = unread > 0 ? `${t.notifications.title} (${unread})` : t.notifications.title;
-  const howHref = home ? "#how-it-works" : "/#how-it-works";
+  const howHref = "/about#how-title";
   const mobileLinks = [
     { href: "/reports", label: t.common.navReports, current: current === "reports" },
     { href: "/map", label: t.common.navMap, current: current === "map" },
