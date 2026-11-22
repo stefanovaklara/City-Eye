@@ -4,6 +4,7 @@ import { createSupabaseServerClient, getCurrentUser } from "@/lib/supabase-serve
 import { ReplyForm, SignInPrompt } from "@/app/community/post-form";
 import { PostList, postingNote } from "@/app/community/post-list";
 import styles from "@/app/community/community.module.css";
+import FollowButton from "@/app/notifications/follow-button";
 
 export default async function ReportComments({ reportId, t, locale, flagged }: { reportId: string; t: Dictionary; locale: Locale; flagged: boolean }) {
   const user = await getCurrentUser();
@@ -31,6 +32,7 @@ export default async function ReportComments({ reportId, t, locale, flagged }: {
         {comments.length > 0 && <span>{plural(locale, comments.length, c.commentCount)}</span>}
       </header>
       <p className={styles.threadIntro}>{c.commentsIntro}</p>
+      <FollowButton type="report" id={reportId} path={`${path}#conversation`} t={t.follow} />
       {official && (
         <div className={styles.officialCallout}>
           <strong>✓ {c.official}</strong>
