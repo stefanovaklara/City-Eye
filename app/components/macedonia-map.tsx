@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { areaName } from "@/lib/community";
+import { areaName, findArea } from "@/lib/community";
 import type { Dictionary, Locale } from "@/lib/dictionaries";
 import { fill } from "@/lib/dictionaries";
 import { categoryOrder, type CategoryKey } from "@/lib/reports";
@@ -31,6 +31,8 @@ export default function MacedoniaMap({ locale, t }: { locale: Locale; t: Diction
   const [citySlug, setCitySlug] = useState<string | null>(null);
 
   const cityLabel = citySlug ? areaName(citySlug, locale) : "";
+  // Reports store a free-text location, so Skopje's municipalities are browsed as "Skopje".
+  const browseCity = findArea(citySlug)?.parent === "skopje" ? (locale === "mk" ? "Скопје" : "Skopje") : cityLabel;
 
   return (
     <div className="citymap" aria-label={t.home.pickerAria}>
@@ -86,6 +88,9 @@ export default function MacedoniaMap({ locale, t }: { locale: Locale; t: Diction
               </Link>
             ))}
           </div>
+          <Link className="citymap-browse" href={`/reports?q=${encodeURIComponent(browseCity)}`}>
+            {fill(t.home.pickerBrowse, { city: browseCity })}
+          </Link>
         </div>
       )}
     </div>

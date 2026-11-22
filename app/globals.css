@@ -166,3 +166,5 @@ h1 span{display:inline-block;margin-top:4px}
 @media(max-width:900px){.pulse-strip{grid-template-columns:1fr}.pulse-strip-head,.pulse-strip-item{border-right:none;border-bottom:1px solid #edf0eb}.pulse-strip-item:last-child{border-bottom:none}}
 @media(max-width:760px){.pulse-strip{margin:0 22px 44px}}
 @media(max-width:760px){.citymap-head{flex-direction:column;align-items:flex-start;gap:2px}}
+.citymap-browse{align-self:center;margin-top:4px;font-size:12px;font-weight:650;color:#2b7055}.citymap-browse:hover{text-decoration:underline}
+.impact-strip{margin-bottom:24px!important}.faq-section{padding-top:56px!important}@media(max-width:760px){.impact-strip{margin-bottom:16px!important}.faq-section{padding-top:40px!important}}
