@@ -37,10 +37,22 @@ const categoryTone: Record<CategoryKey, "gold" | "coral" | "green"> = {
 };
 
 function CityVisual({ t, locale, data }: { t: Dictionary; locale: Locale; data: HomeData }) {
-  const number = new Intl.NumberFormat(locale);
-  const count = (value: number) => (data.ok ? number.format(value) : "—");
   const active = data.ok ? data.counts.open + data.counts.in_progress : 0;
 
+  return (
+    <section className="visual-wrap" aria-label={t.home.visualAria}>
+      <div className="map-card">
+        <div className="map-topline"><span className="live-dot" /><span>{t.home.mapTopline}</span>{data.ok && <span className="map-live-count">{plural(locale, active, t.home.activeReports)}</span>}</div>
+        <MacedoniaMap locale={locale} t={t} />
+        <div className="map-foot"><span>{t.home.pickerCredit}</span></div>
+      </div>
+    </section>
+  );
+}
+
+function PulseStrip({ t, locale, data }: { t: Dictionary; locale: Locale; data: HomeData }) {
+  const number = new Intl.NumberFormat(locale);
+  const count = (value: number) => (data.ok ? number.format(value) : "—");
   const pulse = [
     { key: "open", icon: "!", tone: "coral", title: t.home.pulseOpenTitle, sub: t.home.pulseOpenSub, value: data.ok ? data.counts.open : 0 },
     { key: "in_progress", icon: "↻", tone: "gold", title: t.home.pulseProgressTitle, sub: t.home.pulseProgressSub, value: data.ok ? data.counts.in_progress : 0 },
@@ -48,26 +60,19 @@ function CityVisual({ t, locale, data }: { t: Dictionary; locale: Locale; data: 
   ] as const;
 
   return (
-    <section className="visual-wrap" aria-label={t.home.visualAria}>
-      <div className="visual-halo" />
-      <div className="map-card">
-        <div className="map-topline"><span className="live-dot" /><span>{t.home.mapTopline}</span>{data.ok && <span className="map-live-count">{plural(locale, active, t.home.activeReports)}</span>}</div>
-        <MacedoniaMap locale={locale} t={t} />
-        <div className="map-foot"><span>{t.home.pickerCredit}</span></div>
-      </div>
-      <div className="reports-card">
-        <div className="reports-heading"><div><span className="eyebrow">{t.home.pulseEyebrow}</span><h3>{t.home.pulseTitle}</h3></div><Link href="/reports" aria-label={t.home.pulseAllAria}>↗</Link></div>
-        <div className="report-list">
-          {pulse.map((row) => (
-            <Link className="report-row" href={`/reports?status=${row.key}`} key={row.key}>
-              <span className={`report-icon ${row.tone}`} aria-hidden="true">{row.icon}</span>
-              <span className="report-copy"><strong>{row.title}</strong><span>{row.sub}</span></span>
-              <span className={`pulse-count status-${row.tone}`}>{count(row.value)}</span>
-            </Link>
-          ))}
-        </div>
+    <section className="pulse-strip" aria-label={t.home.pulseTitle}>
+      <div className="pulse-strip-head">
+        <span className="eyebrow">{t.home.pulseEyebrow}</span>
+        <h2>{t.home.pulseTitle}</h2>
         <Link className="all-reports" href="/reports">{t.home.pulseAll} <span aria-hidden="true">→</span></Link>
       </div>
+      {pulse.map((row) => (
+        <Link className="pulse-strip-item" href={`/reports?status=${row.key}`} key={row.key}>
+          <span className={`report-icon ${row.tone}`} aria-hidden="true">{row.icon}</span>
+          <span className="report-copy"><strong>{row.title}</strong><span>{row.sub}</span></span>
+          <span className={`pulse-count status-${row.tone}`}>{count(row.value)}</span>
+        </Link>
+      ))}
     </section>
   );
 }
@@ -251,6 +256,7 @@ export default async function Home() {
         </div>
         <CityVisual t={t} locale={locale} data={data} />
       </section>
+      <PulseStrip t={t} locale={locale} data={data} />
       <RecentReports t={t} locale={locale} data={data} />
       <Categories t={t} locale={locale} data={data} />
       <Impact t={t} locale={locale} data={data} />
