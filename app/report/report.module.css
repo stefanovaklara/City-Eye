@@ -838,3 +838,28 @@
     grid-row: 2 / span 2;
   }
 }
+
+.lookupNote,
+.lookupFound,
+.lookupMissing {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.lookupNote {
+  color: #5f6b63;
+}
+
+.lookupFound {
+  color: #2b7055;
+  font-weight: 650;
+}
+
+.lookupMissing {
+  padding: 10px 12px;
+  border: 1px solid #f0dcae;
+  border-radius: 10px;
+  background: #fdf7e8;
+  color: #6b5320;
+}

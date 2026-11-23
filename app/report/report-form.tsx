@@ -76,6 +76,8 @@ export default function ReportForm({ t, categories, locale, nearbyCandidates = [
   const [locating, setLocating] = useState(false);
   const [locationError, setLocationError] = useState<string | null>(null);
   const [typedPoint, setTypedPoint] = useState<{ address: string; latitude: number; longitude: number } | null>(null);
+  // Result of looking up the typed address, so we can say whether it will land on the map.
+  const [lookup, setLookup] = useState<{ address: string; state: "checking" | "found" | "missing" } | null>(null);
   const lastLookup = useRef("");
   const fileInput = useRef<HTMLInputElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
@@ -109,13 +111,17 @@ export default function ReportForm({ t, categories, locale, nearbyCandidates = [
   // Look up the typed address once the person leaves the field, to spot similar reports close by.
   async function locateTypedAddress() {
     const address = values.location.trim();
-    if (position || nearbyCandidates.length === 0 || address.length < 5 || address === lastLookup.current) return;
+    if (position || address.length < 5 || address === lastLookup.current) return;
     lastLookup.current = address;
+    setLookup({ address, state: "checking" });
     const found = await lookupCoordinates(address).catch(() => null);
     setTypedPoint(found ? { address, ...found } : null);
+    setLookup((current) => (current?.address === address ? { address, state: found ? "found" : "missing" } : current));
   }
 
-  const nearbyPoint = position ?? (typedPoint && typedPoint.address === values.location.trim() ? typedPoint : null);
+  const typedMatch = typedPoint && typedPoint.address === values.location.trim() ? typedPoint : null;
+  const nearbyPoint = position ?? typedMatch;
+  const lookupState = !position && lookup && lookup.address === values.location.trim() ? lookup.state : null;
   const nearby = findNearby(nearbyPoint, values.category, nearbyCandidates);
 
   function update(field: keyof typeof values, value: string) {
@@ -195,9 +201,10 @@ export default function ReportForm({ t, categories, locale, nearbyCandidates = [
     data.set("location", values.location);
     data.set("description", values.description);
     if (startedAt.current) data.set("startedAt", String(startedAt.current));
-    if (position) {
-      data.set("latitude", String(position.latitude));
-      data.set("longitude", String(position.longitude));
+    const point = position ?? typedMatch;
+    if (point) {
+      data.set("latitude", String(point.latitude));
+      data.set("longitude", String(point.longitude));
     }
     data.set("website", (event.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "");
     if (photo) data.set("photo", photo);
@@ -287,6 +294,9 @@ export default function ReportForm({ t, categories, locale, nearbyCandidates = [
           )}
           {locationError && <p className={styles.locationError} role="alert">{locationError}</p>}
         </div>
+        {lookupState === "checking" && <p className={styles.lookupNote} role="status">{t.locationChecking}</p>}
+        {lookupState === "found" && <p className={styles.lookupFound} role="status"><span aria-hidden="true">✓</span> {t.locationFound}</p>}
+        {lookupState === "missing" && <p className={styles.lookupMissing} role="status">{t.locationNotFound}</p>}
         {fieldErrors.location && <p className={styles.error} id={`${id}-location-error`}>{message(fieldErrors.location)}</p>}
         {nearby.length > 0 && (
           <div className={styles.nearby} role="status">
