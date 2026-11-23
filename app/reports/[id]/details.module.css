@@ -21,7 +21,7 @@
   gap: 8px;
   min-width: 0;
   margin: 0 0 18px;
-  color: #86918a;
+  color: #69736c;
   font-size: 12px;
 }
 
@@ -66,7 +66,7 @@
   padding: 6px 9px;
   border-radius: 5px;
   background: #eef4ec;
-  color: #4f7a5d;
+  color: #4c7559;
   font-size: 12px;
   font-weight: 650;
 }
@@ -102,22 +102,22 @@
   flex: none;
   border-radius: 7px;
   background: #edf3eb;
-  color: #508063;
+  color: #477258;
   display: grid;
   place-items: center;
   font-size: 15px;
 }
 
-.fact dt {
+.factLabel {
   margin: 1px 0 4px;
-  color: #77917e;
+  color: #607666;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 
-.fact dd {
+.factValue {
   margin: 0;
   color: #30483a;
   font-size: 14px;
@@ -188,7 +188,7 @@
 .progressStep[data-state="done"] .progressDot {
   border-color: #b7d3be;
   background: #e8f1e8;
-  color: #3f7a57;
+  color: #3c7553;
 }
 
 .progressStep[data-state="current"] .progressDot {
@@ -210,7 +210,7 @@
 }
 
 .progressCopy strong {
-  color: #8a958d;
+  color: #69736c;
   font-size: 13px;
   font-weight: 650;
 }
@@ -221,14 +221,14 @@
 }
 
 .progressCopy small {
-  color: #8d988e;
+  color: #687369;
   font-size: 11px;
   line-height: 1.4;
 }
 
 .progressNote {
   margin: 12px 0 0;
-  color: #8d988e;
+  color: #687369;
   font-size: 12px;
 }
 
@@ -287,7 +287,7 @@
 }
 
 .actionButton[data-state="failed"] {
-  color: #ad7864;
+  color: #996551;
 }
 
 .moreLink {
@@ -337,7 +337,7 @@
   margin-bottom: 14px;
   border-radius: 50%;
   background: #edf3eb;
-  color: #508063;
+  color: #477258;
   display: grid;
   place-items: center;
   font-size: 16px;
@@ -352,7 +352,7 @@
 .stateCard p {
   max-width: 420px;
   margin: 0;
-  color: #7b887f;
+  color: #69746c;
   font-size: 14px;
   line-height: 1.65;
 }
@@ -484,6 +484,7 @@ button.stateLink {
 
 .photo img {
   width: 100%;
+  height: auto;
   max-height: 520px;
   display: block;
   object-fit: cover;
@@ -713,7 +714,7 @@ button.stateLink {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: #66806c;
+  color: #5e7664;
   font-size: 11px;
   font-weight: 650;
 }
@@ -729,7 +730,7 @@ button.stateLink {
   justify-content: space-between;
   gap: 8px;
   margin-top: auto;
-  color: #8a958d;
+  color: #69736c;
   font-size: 12px;
 }
 
@@ -858,7 +859,7 @@ button.stateLink {
 
 .reportedBy {
   margin: -8px 0 18px;
-  color: #7f8b82;
+  color: #69736c;
   font-size: 13px;
   font-weight: 600;
 }

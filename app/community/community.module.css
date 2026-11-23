@@ -24,7 +24,7 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 24px;
-  color: #7f8b82;
+  color: #69736c;
   font-size: 14px;
 }
 
@@ -123,7 +123,7 @@
 }
 
 .areaCard span {
-  color: #7f8b82;
+  color: #69736c;
   font-size: 14px;
 }
 
@@ -191,7 +191,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px 16px;
-  color: #7f8b82;
+  color: #69736c;
   font-size: 13px;
 }
 
@@ -277,7 +277,7 @@
   padding: 28px;
   border: 1px dashed rgba(24, 51, 44, 0.18);
   border-radius: 20px;
-  color: #7f8b82;
+  color: #69736c;
   text-align: center;
 }
 
@@ -308,7 +308,7 @@
 
 .guidelinesNote {
   margin: 16px 0 0;
-  color: #7f8b82;
+  color: #5c665f;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -365,7 +365,7 @@
 }
 
 .threadHead span {
-  color: #7f8b82;
+  color: #69736c;
   font-size: 14px;
 }
 
@@ -425,7 +425,8 @@
 
 .post[data-hidden],
 .discussion[data-hidden] {
-  opacity: 0.7;
+  border-style: dashed;
+  background: #fbfaf5;
 }
 
 .avatar {
@@ -463,7 +464,7 @@
 }
 
 .byline time {
-  color: #7f8b82;
+  color: #69736c;
   font-size: 13px;
 }
 
@@ -496,7 +497,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #7f8b82;
+  color: #69736c;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -607,7 +608,7 @@
 }
 
 .formFoot small {
-  color: #7f8b82;
+  color: #69736c;
   font-size: 13px;
   line-height: 1.45;
 }

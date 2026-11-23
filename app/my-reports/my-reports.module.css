@@ -39,7 +39,7 @@
 
 .loading,
 .count {
-  color: #789080;
+  color: #607568;
   font-size: 13px;
   font-weight: 600;
 }
@@ -75,7 +75,7 @@
   padding: 5px 9px;
   border-radius: 5px;
   background: #eef4ec;
-  color: #4f7a5d;
+  color: #4c7559;
   font-size: 12px;
   font-weight: 650;
 }
@@ -100,9 +100,9 @@
   background: currentColor;
 }
 
-.status[data-status="open"] { background: #f7f0dc; color: #8a6b25; }
-.status[data-status="in_progress"] { background: #f8e8e0; color: #a5603f; }
-.status[data-status="resolved"] { background: #e8f1e8; color: #3f7a57; }
+.status[data-status="open"] { background: #f7f0dc; color: #846623; }
+.status[data-status="in_progress"] { background: #f8e8e0; color: #965739; }
+.status[data-status="resolved"] { background: #e8f1e8; color: #3c7553; }
 
 .card h2 {
   margin: 14px 0 8px;
@@ -122,7 +122,7 @@
   flex-wrap: wrap;
   gap: 6px 18px;
   margin: 0;
-  color: #7f8b82;
+  color: #69736c;
   font-size: 13px;
 }
 
@@ -207,7 +207,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  color: #7f8b82;
+  color: #69736c;
   font-size: 14px;
 }
 
@@ -229,7 +229,7 @@
   margin-bottom: 12px;
   border-radius: 50%;
   background: #edf3eb;
-  color: #508063;
+  color: #477258;
   display: grid;
   place-items: center;
 }
@@ -243,7 +243,7 @@
 .empty p {
   max-width: 420px;
   margin: 0;
-  color: #7b887f;
+  color: #69746c;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -279,7 +279,7 @@
   display: flex;
   gap: 8px;
   margin: 22px 0 0;
-  color: #8a958d;
+  color: #69736c;
   font-size: 12px;
 }
 

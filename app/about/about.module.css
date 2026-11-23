@@ -103,7 +103,7 @@
 }
 
 .stepNumber {
-  color: #7ba185;
+  color: #55785f;
   font: italic 22px Georgia, serif;
 }
 
@@ -118,7 +118,7 @@
 .values p,
 .statuses p {
   margin: 0;
-  color: #748178;
+  color: #68736b;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -151,9 +151,9 @@
   background: currentColor;
 }
 
-.statusPill[data-tone="gold"] { background: #f7f0dc; color: #8a6b25; }
-.statusPill[data-tone="coral"] { background: #f8e8e0; color: #a5603f; }
-.statusPill[data-tone="green"] { background: #e8f1e8; color: #3f7a57; }
+.statusPill[data-tone="gold"] { background: #f7f0dc; color: #846623; }
+.statusPill[data-tone="coral"] { background: #f8e8e0; color: #965739; }
+.statusPill[data-tone="green"] { background: #e8f1e8; color: #3c7553; }
 
 .values {
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -168,7 +168,7 @@
   height: 34px;
   border-radius: 9px;
   background: #edf3eb;
-  color: #508063;
+  color: #477258;
   display: grid;
   place-items: center;
   font-size: 16px;

@@ -61,7 +61,7 @@
 }
 
 .kpi span {
-  color: #6b7d71;
+  color: #64756a;
   font-size: 13px;
   font-weight: 650;
 }
@@ -76,7 +76,7 @@
 
 .kpi small,
 .muted {
-  color: #8a958d;
+  color: #69736c;
   font-size: 12px;
 }
 
@@ -233,7 +233,7 @@
 }
 
 .barLabel small {
-  color: #8a958d;
+  color: #69736c;
   font-size: 11px;
   font-weight: 500;
 }
@@ -290,7 +290,7 @@
   position: absolute;
   top: -8px;
   left: 0;
-  color: #8a958d;
+  color: #69736c;
   font-size: 11px;
   font-style: normal;
   font-variant-numeric: tabular-nums;
@@ -338,7 +338,7 @@
 .columnLabel {
   position: absolute;
   bottom: 4px;
-  color: #8a958d;
+  color: #69736c;
   font-size: 11px;
   white-space: nowrap;
 }
@@ -371,7 +371,7 @@
 }
 
 .table th {
-  color: #6b7d71;
+  color: #64756a;
   font-weight: 650;
 }
 
@@ -502,6 +502,6 @@
 }
 
 .download small {
-  color: #7f8b82;
+  color: #69736c;
   font-size: 13px;
 }

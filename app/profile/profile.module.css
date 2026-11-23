@@ -47,7 +47,7 @@
 
 .hero p {
   margin: 0;
-  color: #7f8b82;
+  color: #69736c;
   font-size: 14px;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .panelHead span {
-  color: #8a958d;
+  color: #69736c;
   font-size: 13px;
   font-weight: 600;
 }
@@ -122,7 +122,7 @@
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  color: #66806c;
+  color: #5e7664;
   font-size: 12px;
   font-weight: 650;
 }
@@ -133,7 +133,7 @@
 }
 
 .itemMeta {
-  color: #7f8b82;
+  color: #69736c;
   font-size: 13px;
 }
 
@@ -144,9 +144,9 @@
   color: #66736b;
 }
 
-.status[data-status="open"] { background: #f7f0dc; color: #8a6b25; }
+.status[data-status="open"] { background: #f7f0dc; color: #846623; }
 .status[data-status="in_progress"] { background: #e6edf9; color: #3a5f9e; }
-.status[data-status="resolved"] { background: #e8f1e8; color: #3f7a57; }
+.status[data-status="resolved"] { background: #e8f1e8; color: #3c7553; }
 
 .steps {
   display: flex;
@@ -221,7 +221,7 @@
 
 .note {
   margin: 12px 0 0;
-  color: #8a958d;
+  color: #69736c;
   font-size: 13px;
   line-height: 1.6;
 }

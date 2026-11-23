@@ -26,7 +26,7 @@ const statusColor: Record<StatusKey, string> = {
   open: "#c98f1c",
   in_progress: "#4b74c4",
   resolved: "#3a9a5f",
-  unknown: "#8a958d",
+  unknown: "#69736c",
 };
 
 const filterable = ["open", "in_progress", "resolved"] as const;
@@ -62,7 +62,7 @@ function spread(points: FullMapPoint[]) {
   });
 }
 
-export default function FullMap({ points, cities, t, locale }: { points: FullMapPoint[]; cities: JumpCity[]; t: Dictionary; locale: Locale }) {
+export default function FullMap({ points, cities, t, locale }: { points: FullMapPoint[]; cities: JumpCity[]; t: Pick<Dictionary, "map" | "status" | "reports" | "home">; locale: Locale }) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const markersRef = useRef<Map<string, CircleMarker>>(new Map());

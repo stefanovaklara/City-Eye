@@ -52,7 +52,7 @@ export default async function NeighborhoodsPage() {
           <p>{c.intro} <Link href="/report">{c.reportInstead} →</Link></p>
         </header>
 
-        <AreaPicker areas={pickerAreas} t={t} locale={locale} />
+        <AreaPicker areas={pickerAreas} t={{ home: t.home, categories: t.categories, community: t.community }} locale={locale} />
 
         <section className={local.latest} aria-labelledby="latest-title">
           <h2 id="latest-title">{c.latestTitle}</h2>

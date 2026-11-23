@@ -10,7 +10,7 @@ export type PickerArea = { slug: string; label: string; other: string; group: "s
 
 type Tab = "all" | "skopje" | "cities";
 
-export default function AreaPicker({ areas, t, locale }: { areas: PickerArea[]; t: Dictionary; locale: Locale }) {
+export default function AreaPicker({ areas, t, locale }: { areas: PickerArea[]; t: Pick<Dictionary, "home" | "categories" | "community">; locale: Locale }) {
   const c = t.community;
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<Tab>("all");
@@ -34,7 +34,7 @@ export default function AreaPicker({ areas, t, locale }: { areas: PickerArea[]; 
   return (
     <div className={styles.picker}>
       <div className={styles.mapSide}>
-        <MacedoniaMap locale={locale} t={t} mode="neighborhoods" highlight={hovered} active={active} title={c.pickTitle} hint={c.pickHint} />
+        <MacedoniaMap locale={locale} t={{ home: t.home, categories: t.categories }} mode="neighborhoods" highlight={hovered} active={active} title={c.pickTitle} hint={c.pickHint} />
       </div>
       <div className={styles.listSide}>
         <input

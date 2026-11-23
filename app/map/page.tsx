@@ -56,7 +56,7 @@ export default async function MapPage() {
       {!ok ? (
         <p className={styles.error} role="alert">{t.reports.errorTitle}</p>
       ) : (
-        <FullMap points={points} cities={cities} t={t} locale={locale} />
+        <FullMap points={points} cities={cities} t={{ map: t.map, status: t.status, reports: t.reports, home: t.home }} locale={locale} />
       )}
     </main>
   );

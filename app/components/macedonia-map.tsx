@@ -64,6 +64,8 @@ function skopjeView(): View {
   return clampView({ w, h, x: (minX + maxX) / 2 - w / 2, y: (minY + maxY) / 2 - h / 2 });
 }
 
+export type MapLabels = Pick<Dictionary, "home" | "categories">;
+
 export default function MacedoniaMap({
   locale,
   t,
@@ -75,7 +77,8 @@ export default function MacedoniaMap({
   hint,
 }: {
   locale: Locale;
-  t: Dictionary;
+  /** Only the strings the map needs, so the page doesn't ship the whole dictionary to the browser. */
+  t: MapLabels;
   /** "report": pick a city, then a problem. "neighborhoods": open that area's conversations. */
   mode?: "report" | "neighborhoods";
   /** An area highlighted from outside (e.g. hovering it in a list). */
@@ -210,7 +213,7 @@ export default function MacedoniaMap({
             ref={svgRef}
             className={`citymap-svg${zoomed ? " is-zoomed" : ""}`}
             viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
-            role="img"
+            role="group"
             aria-label={title ?? t.home.pickerCityStep}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}

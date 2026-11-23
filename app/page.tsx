@@ -27,7 +27,7 @@ function CityVisual({ t, locale, data }: { t: Dictionary; locale: Locale; data: 
     <section className="visual-wrap" aria-label={t.home.visualAria}>
       <div className="map-card">
         <div className="map-topline"><span className="live-dot" /><span>{t.home.mapTopline}</span>{data.ok && <span className="map-live-count">{plural(locale, active, t.home.activeReports)}</span>}</div>
-        <MacedoniaMap locale={locale} t={t} />
+        <MacedoniaMap locale={locale} t={{ home: t.home, categories: t.categories }} />
         <div className="map-foot"><span>{t.home.pickerCredit}</span></div>
       </div>
     </section>
