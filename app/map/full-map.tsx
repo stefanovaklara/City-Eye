@@ -90,10 +90,11 @@ export default function FullMap({ points, cities, t, locale }: { points: FullMap
       if (cancelled || !container.current || mapRef.current) return;
       const map = L.map(container.current, { zoomControl: false, scrollWheelZoom: true, worldCopyJump: true, minZoom: 3 });
       L.control.zoom({ position: "bottomright" }).addTo(map);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      // OpenStreetMap's own tiles: no API key needed (CARTO started asking for one).
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
-        subdomains: "abcd",
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        className: "cityeye-tiles",
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       }).addTo(map);
       map.fitBounds(macedoniaBounds, fitPadding());
       mapRef.current = map;
