@@ -28,6 +28,11 @@
   z-index: 0;
 }
 
+/* Calmer base map, so the report pins stand out. */
+.canvas :global(.cityeye-tiles) {
+  filter: saturate(0.65) brightness(1.03);
+}
+
 .loading {
   position: absolute;
   inset: 0;
