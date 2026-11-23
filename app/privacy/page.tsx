@@ -52,6 +52,25 @@ export default async function PrivacyPage() {
         </section>
 
         <section>
+          <h2>{p.accountTitle}</h2>
+          <ul>
+            <li>{p.accountEmail}</li>
+            <li>{p.accountName}</li>
+            <li>{p.accountReports}</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>{p.followTitle}</h2>
+          <ul>
+            <li>{p.followWhat}</li>
+            <li>{p.followNotes}</li>
+            <li>{p.followKeep}</li>
+            <li>{p.followStop}</li>
+          </ul>
+        </section>
+
+        <section>
           <h2>{p.storageTitle}</h2>
           <p>{p.storageText}</p>
         </section>
@@ -64,6 +83,7 @@ export default async function PrivacyPage() {
         <section>
           <h2>{p.rightsTitle}</h2>
           <p>{p.rightsText}</p>
+          <p>{p.rightsAccount}</p>
           <p className={styles.contact}>
             <strong>{p.contactLabel}</strong>{" "}
             {contactEmail ? <a href={`mailto:${contactEmail}`}>{contactEmail}</a> : <span>{p.contactPending}</span>}
