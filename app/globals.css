@@ -169,3 +169,6 @@ h1 span{display:inline-block;margin-top:4px}
 .citymap-browse{align-self:center;margin-top:4px;font-size:12px;font-weight:650;color:#2b7055}.citymap-browse:hover{text-decoration:underline}
 .impact-strip{margin-bottom:24px!important}.faq-section{padding-top:56px!important}@media(max-width:760px){.impact-strip{margin-bottom:16px!important}.faq-section{padding-top:40px!important}}
 .citymap-region.is-live.is-active{fill:#8fbb92}
+.citymap-stage{position:relative}.citymap-svg{touch-action:none;user-select:none;cursor:default}.citymap-svg.is-zoomed{cursor:grab}.citymap-svg.is-zoomed:active{cursor:grabbing}.citymap-region{vector-effect:non-scaling-stroke}
+.citymap-zoom{position:absolute;top:6px;right:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.citymap-zoom button{min-width:32px;height:32px;padding:0 10px;border:1px solid #dfe6dc;border-radius:8px;background:white;color:#2b7055;font-size:16px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 3px 10px #23433214}.citymap-zoom button:disabled{opacity:.4;cursor:default}.citymap-zoom .citymap-skopje{font-size:11px;font-weight:650}.citymap-zoom button:hover:not(:disabled){background:#f4f8f1}
+.citymap-stage{overflow:hidden;border-radius:10px}.citymap-svg{overflow:hidden!important}
