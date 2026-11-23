@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { areaName, findArea } from "@/lib/community";
 import type { Dictionary, Locale } from "@/lib/dictionaries";
@@ -26,9 +27,43 @@ const categoryTone: Record<CategoryKey, "coral" | "gold" | "green" | "blue" | "g
   other: "gray",
 };
 
-export default function MacedoniaMap({ locale, t }: { locale: Locale; t: Dictionary }) {
-  const [hovered, setHovered] = useState<string | null>(null);
+export default function MacedoniaMap({
+  locale,
+  t,
+  mode = "report",
+  highlight = null,
+  active = [],
+  onHover,
+  title,
+  hint,
+}: {
+  locale: Locale;
+  t: Dictionary;
+  /** "report": pick a city, then a problem. "neighborhoods": open that area's conversations. */
+  mode?: "report" | "neighborhoods";
+  /** An area highlighted from outside (e.g. hovering it in a list). */
+  highlight?: string | null;
+  /** Areas with activity get a stronger tint. */
+  active?: string[];
+  onHover?: (slug: string | null) => void;
+  title?: string;
+  hint?: string;
+}) {
+  const router = useRouter();
+  const [hoveredInside, setHoveredInside] = useState<string | null>(null);
   const [citySlug, setCitySlug] = useState<string | null>(null);
+  const hovered = hoveredInside ?? highlight;
+  const setHovered = (next: string | null) => {
+    setHoveredInside(next);
+    onHover?.(next);
+  };
+  const leave = (slug: string | null) => {
+    if (hoveredInside === slug) setHovered(null);
+  };
+  const choose = (slug: string) => {
+    if (mode === "neighborhoods") router.push(`/neighborhoods/${slug}`);
+    else setCitySlug(slug);
+  };
 
   const cityLabel = citySlug ? areaName(citySlug, locale) : "";
   // Reports store a free-text location, so Skopje's municipalities are browsed as "Skopje".
@@ -39,8 +74,8 @@ export default function MacedoniaMap({ locale, t }: { locale: Locale; t: Diction
       {!citySlug ? (
         <>
           <div className="citymap-head">
-            <span className="citymap-step">{t.home.pickerCityStep}</span>
-            <span className="citymap-hint">{t.home.pickerCityHint}</span>
+            <span className="citymap-step">{title ?? t.home.pickerCityStep}</span>
+            <span className="citymap-hint">{hint ?? t.home.pickerCityHint}</span>
           </div>
           <svg className="citymap-svg" viewBox={MAP_VIEW_BOX} role="img" aria-label={t.home.pickerCityStep}>
             {macedoniaRegions.map((region) => {
@@ -50,12 +85,22 @@ export default function MacedoniaMap({ locale, t }: { locale: Locale; t: Diction
                 <path
                   key={region.hasc}
                   d={region.path}
-                  className={`citymap-region${isInteractive ? " is-live" : " is-muted"}${isHovered ? " is-hovered" : ""}`}
+                  className={`citymap-region${isInteractive ? " is-live" : " is-muted"}${isHovered ? " is-hovered" : ""}${region.slug && active.includes(region.slug) ? " is-active" : ""}`}
                   onMouseEnter={isInteractive ? () => setHovered(region.slug) : undefined}
-                  onMouseLeave={isInteractive ? () => setHovered((current) => (current === region.slug ? null : current)) : undefined}
+                  onMouseLeave={isInteractive ? () => leave(region.slug) : undefined}
                   onFocus={isInteractive ? () => setHovered(region.slug) : undefined}
-                  onBlur={isInteractive ? () => setHovered((current) => (current === region.slug ? null : current)) : undefined}
-                  onClick={isInteractive ? () => setCitySlug(region.slug) : undefined}
+                  onBlur={isInteractive ? () => leave(region.slug) : undefined}
+                  onClick={isInteractive && region.slug ? () => choose(region.slug!) : undefined}
+                  onKeyDown={
+                    isInteractive && region.slug
+                      ? (event) => {
+                          if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            choose(region.slug!);
+                          }
+                        }
+                      : undefined
+                  }
                   tabIndex={isInteractive ? 0 : -1}
                   role={isInteractive ? "button" : undefined}
                   aria-label={isInteractive && region.slug ? areaName(region.slug, locale) : undefined}

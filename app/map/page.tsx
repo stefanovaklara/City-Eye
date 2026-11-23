@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import ReportMap, { type MapPoint } from "@/app/components/report-map";
-import { SiteFooter, SiteHeader } from "@/app/components/site-chrome";
-import { plural } from "@/lib/dictionaries";
+import { SiteHeader } from "@/app/components/site-chrome";
 import { getI18n } from "@/lib/i18n";
+import { cityCenters } from "@/lib/city-centers";
 import { getAllReports } from "@/lib/report-queries";
 import { categoryLabel, formatRelative, normalizeStatus } from "@/lib/reports";
+import { cityOf } from "@/lib/stats";
+import FullMap, { type FullMapPoint, type JumpCity } from "./full-map";
 import styles from "./map.module.css";
 
 export const dynamic = "force-dynamic";
@@ -15,59 +15,58 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.map.metaTitle, description: t.map.metaDescription };
 }
 
-const legend = ["open", "in_progress", "resolved"] as const;
+const defaultCities = ["Skopje", "Bitola", "Ohrid", "Kumanovo", "Tetovo", "Štip"];
 
 export default async function MapPage() {
   const [{ locale, t }, { reports, ok }] = await Promise.all([getI18n(), getAllReports()]);
 
-  const points: MapPoint[] = reports
-    .filter((report) => typeof report.latitude === "number" && typeof report.longitude === "number")
-    .map((report) => {
-      const status = normalizeStatus(report.status);
-      return {
-        id: String(report.id),
-        title: report.title || t.reports.untitled,
-        latitude: report.latitude as number,
-        longitude: report.longitude as number,
-        status,
-        statusLabel: status === "unknown" ? report.status || t.status.unknown : t.status[status],
-        meta: [categoryLabel(report.category, t.categories, t.reports.communityReport), formatRelative(report.created_at, locale)].filter(Boolean).join(" · "),
-      };
+  const points: FullMapPoint[] = [];
+  const cityCounts = new Map<string, { label: string; count: number }>();
+  for (const report of reports) {
+    const status = normalizeStatus(report.status);
+    const city = cityOf(report.location);
+    if (city) cityCounts.set(city.key, { label: city[locale], count: (cityCounts.get(city.key)?.count ?? 0) + 1 });
+
+    const exact = typeof report.latitude === "number" && typeof report.longitude === "number";
+    // Reports without exact coordinates are still shown, at the centre of their city.
+    const center = !exact && city ? cityCenters[city.key] : undefined;
+    if (!exact && !center) continue;
+    points.push({
+      id: String(report.id),
+      title: report.title || t.reports.untitled,
+      latitude: exact ? (report.latitude as number) : center![0],
+      longitude: exact ? (report.longitude as number) : center![1],
+      status,
+      statusLabel: status === "unknown" ? report.status || t.status.unknown : t.status[status],
+      meta: [categoryLabel(report.category, t.categories, t.reports.communityReport), report.location, formatRelative(report.created_at, locale)].filter(Boolean).join(" · "),
+      approximate: !exact,
     });
-  const withoutLocation = reports.length - points.length;
+  }
+
+  // Cities with reports first, then the big Macedonian cities.
+  const keys = [...[...cityCounts.entries()].sort((a, b) => b[1].count - a[1].count).map(([key]) => key), ...defaultCities];
+  const cities: JumpCity[] = [...new Set(keys)]
+    .filter((key) => cityCenters[key])
+    .slice(0, 8)
+    .map((key) => ({ key, label: cityCounts.get(key)?.label ?? (locale === "mk" ? mkName[key] ?? key : key), center: cityCenters[key] }));
 
   return (
     <main className={styles.page}>
       <SiteHeader t={t} locale={locale} current="map" />
-      <section className={styles.content} aria-labelledby="map-title">
-        <div className={styles.intro}>
-          <div>
-            <span className={styles.eyebrow}>{t.map.eyebrow}</span>
-            <h1 id="map-title">{t.map.title}</h1>
-            <p>{t.map.intro}</p>
-          </div>
-          <ul className={styles.legend}>
-            {legend.map((key) => (
-              <li key={key}><span className={styles.dot} data-status={key} aria-hidden="true" />{t.status[key]}</li>
-            ))}
-          </ul>
-        </div>
-
-        {!ok ? (
-          <p className={styles.note} role="alert">{t.reports.errorTitle}</p>
-        ) : (
-          <>
-            <ReportMap points={points} label={t.map.mapLabel} loadingLabel={t.map.loading} viewLabel={t.home.viewReport} className={styles.map} />
-            {points.length === 0 && <p className={styles.note}>{t.map.empty}</p>}
-            {withoutLocation > 0 && (
-              <p className={styles.note}>
-                {plural(locale, withoutLocation, t.map.notShown)} <Link href="/reports">{t.home.recentLink} →</Link>
-              </p>
-            )}
-          </>
-        )}
-      </section>
-      <SiteFooter t={t} />
+      {!ok ? (
+        <p className={styles.error} role="alert">{t.reports.errorTitle}</p>
+      ) : (
+        <FullMap points={points} cities={cities} t={t} locale={locale} />
+      )}
     </main>
   );
 }
+
+const mkName: Record<string, string> = {
+  Skopje: "Скопје",
+  Bitola: "Битола",
+  Ohrid: "Охрид",
+  Kumanovo: "Куманово",
+  Tetovo: "Тетово",
+  Štip: "Штип",
+};
