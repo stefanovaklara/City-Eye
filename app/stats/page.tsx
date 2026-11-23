@@ -26,7 +26,7 @@ function StatusBar({ stats, t, locale }: { stats: ReportStats; t: Dictionary; lo
   return (
     <section className={styles.panel} aria-labelledby="status-title">
       <h2 id="status-title">{t.stats.statusTitle}</h2>
-      <div className={styles.segmented} role="img" aria-label={statusOrder.map((key) => `${t.status[key]}: ${stats.byStatus[key]}`).join(", ")}>
+      <div className={styles.segmented} role="group" aria-label={statusOrder.map((key) => `${t.status[key]}: ${stats.byStatus[key]}`).join(", ")}>
         {statusOrder.map((key) =>
           stats.byStatus[key] > 0 ? (
             <Link

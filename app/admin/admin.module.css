@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #6b7d71;
+  color: #64756a;
   font-size: 13px;
 }
 
@@ -61,7 +61,7 @@
 }
 
 .tabs a span {
-  color: #8a958d;
+  color: #69736c;
   font-size: 12px;
 }
 
@@ -95,7 +95,7 @@
 
 .count,
 .empty {
-  color: #6b7d71;
+  color: #64756a;
   font-size: 13px;
   font-weight: 600;
 }
@@ -146,7 +146,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
-  color: #7f8b82;
+  color: #69736c;
   font-size: 12px;
 }
 
@@ -160,14 +160,14 @@
 
 .info p {
   margin: 0;
-  color: #6b7d71;
+  color: #64756a;
   font-size: 13px;
 }
 
 .changed {
   margin-top: 4px !important;
   font-size: 12px !important;
-  color: #8a958d !important;
+  color: #69736c !important;
 }
 
 .hiddenBadge,
@@ -303,7 +303,7 @@
 
 .loginCard > p {
   margin: 0 0 22px;
-  color: #6b7d71;
+  color: #64756a;
   font-size: 14px;
 }
 

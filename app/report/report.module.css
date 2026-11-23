@@ -15,7 +15,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 26px;
-  color: #86918a;
+  color: #69736c;
   font-size: 12px;
 }
 
@@ -145,7 +145,7 @@
 
 .hint {
   margin: 4px 0 10px;
-  color: #849088;
+  color: #69736c;
   font-size: 13px;
   line-height: 1.45;
 }
@@ -228,7 +228,7 @@
 }
 
 .counter[data-low] {
-  color: #b39a5b;
+  color: #826f3c;
 }
 
 .optional {
@@ -353,7 +353,7 @@
   height: 34px;
   border-radius: 50%;
   background: #e8f1e8;
-  color: #3f7a57;
+  color: #3c7553;
   display: grid;
   place-items: center;
   font-size: 18px;
@@ -448,7 +448,7 @@
   gap: 8px;
   max-width: 360px;
   margin: 0;
-  color: #7f8b82;
+  color: #69736c;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -539,7 +539,7 @@
   flex: none;
   border-radius: 50%;
   background: #fff;
-  color: #3f7a57;
+  color: #3c7553;
   display: grid;
   place-items: center;
   font-size: 10px;
@@ -567,7 +567,7 @@
 }
 
 .flow b {
-  color: #7ba185;
+  color: #55785f;
   font: italic 400 15px Georgia, serif;
 }
 
@@ -810,7 +810,7 @@
 }
 
 .nearbyMeta {
-  color: #7f8b82;
+  color: #69736c;
   font-size: 13px;
 }
 
@@ -821,7 +821,7 @@
 }
 
 .nearby > small {
-  color: #7f8b82;
+  color: #69736c;
   font-size: 13px;
 }
 

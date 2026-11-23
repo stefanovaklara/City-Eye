@@ -151,12 +151,12 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
             <h1>{title}</h1>
             {report.reporter_name && <p className={styles.reportedBy}>{fill(t.detail.reportedBy, { name: report.reporter_name })}</p>}
 
-            <dl className={styles.facts}>
+            <div className={styles.facts}>
               <div className={styles.fact}>
                 <span className={styles.factIcon} aria-hidden="true">⌖</span>
                 <div>
-                  <dt>{t.detail.location}</dt>
-                  <dd>{report.location || t.reports.noLocation}</dd>
+                  <p className={styles.factLabel}>{t.detail.location}</p>
+                  <p className={styles.factValue}>{report.location || t.reports.noLocation}</p>
                   {report.location && (
                     <a className={styles.mapLink} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hasCoordinates ? `${report.latitude},${report.longitude}` : report.location)}`} target="_blank" rel="noopener noreferrer">
                       {t.detail.openMap} <span aria-hidden="true">↗</span>
@@ -167,23 +167,23 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
               <div className={styles.fact}>
                 <span className={styles.factIcon} aria-hidden="true">◷</span>
                 <div>
-                  <dt>{t.detail.reported}</dt>
-                  <dd>{reportedAt ? <time dateTime={report.created_at ?? undefined}>{reportedAt}</time> : t.reports.dateUnavailable}</dd>
+                  <p className={styles.factLabel}>{t.detail.reported}</p>
+                  <p className={styles.factValue}>{reportedAt ? <time dateTime={report.created_at ?? undefined}>{reportedAt}</time> : t.reports.dateUnavailable}</p>
                 </div>
               </div>
-            </dl>
+            </div>
 
             {report.image_url && (
               <figure className={styles.photo}>
                 <a href={report.image_url} target="_blank" rel="noopener noreferrer">
                   {/* eslint-disable-next-line @next/next/no-img-element -- user photos come from Supabase Storage */}
-                  <img src={report.image_url} alt={fill(t.detail.photoAlt, { title })} />
+                  <img src={report.image_url} alt={fill(t.detail.photoAlt, { title })} width={1600} height={1200} decoding="async" />
                 </a>
               </figure>
             )}
 
             {hasCoordinates && (
-              <section className={styles.mapSection} aria-label={t.detail.mapTitle}>
+              <div className={styles.mapSection}>
                 <ReportMap
                   points={[{ id: String(report.id), title, latitude: report.latitude as number, longitude: report.longitude as number, status: statusKey, statusLabel: t.status[statusKey === "unknown" ? "open" : statusKey], meta: report.location ?? "" }]}
                   label={t.detail.mapTitle}
@@ -192,7 +192,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
                   interactive={false}
                   className={styles.miniMap}
                 />
-              </section>
+              </div>
             )}
 
             <SupportButton
@@ -232,7 +232,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
                 const itemTitle = item.title || t.reports.untitled;
                 return (
                   <li key={item.id}>
-                    <Link href={`/reports/${encodeURIComponent(item.id)}`} aria-label={fill(t.reports.viewAria, { title: itemTitle })}>
+                    <Link href={`/reports/${encodeURIComponent(item.id)}`}>
                       <span className={styles.relatedTop}>
                         <span>{categoryLabel(item.category, t.categories, t.reports.communityReport)}</span>
                         <span className={`${reportStyles.status} ${statusClass[itemStatus]}`}><i aria-hidden="true" />{itemStatus === "unknown" ? item.status || t.status.unknown : t.status[itemStatus]}</span>

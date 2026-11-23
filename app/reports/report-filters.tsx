@@ -181,7 +181,6 @@ export default function ReportFilters({
               <Link
                 className={styles.reportLink}
                 href={`/reports/${encodeURIComponent(report.id)}`}
-                aria-label={fill(t.reports.viewAria, { title })}
                 key={report.id}
               >
                 <article className={styles.reportCard}>

@@ -26,7 +26,7 @@ const statusColor: Record<StatusKey, string> = {
   open: "#c98f1c",
   in_progress: "#4b74c4",
   resolved: "#3a9a5f",
-  unknown: "#8a958d",
+  unknown: "#69736c",
 };
 
 const filterable = ["open", "in_progress", "resolved"] as const;

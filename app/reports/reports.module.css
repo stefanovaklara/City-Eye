@@ -91,7 +91,7 @@
 .reportCount {
   display: inline-block;
   margin-top: 18px;
-  color: #789080;
+  color: #607568;
   font-size: 12px;
   font-weight: 600;
 }
@@ -128,7 +128,7 @@
 .category {
   max-width: 60%;
   overflow: hidden;
-  color: #66806c;
+  color: #5e7664;
   font-size: 11px;
   font-weight: 650;
   text-overflow: ellipsis;
@@ -155,17 +155,17 @@
 
 .statusOpen {
   background: #f7f0dc;
-  color: #967329;
+  color: #846524;
 }
 
 .statusInProgress {
   background: #f8e8e0;
-  color: #ad684a;
+  color: #92583f;
 }
 
 .statusResolved {
   background: #e8f1e8;
-  color: #508063;
+  color: #477258;
 }
 
 .statusUnknown {
@@ -184,7 +184,7 @@
 
 .description {
   margin: 0 0 20px;
-  color: #77847b;
+  color: #69746c;
   font-size: 13px;
   line-height: 1.65;
 }
@@ -197,7 +197,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  color: #929b94;
+  color: #6a746d;
   font-size: 11px;
 }
 
@@ -236,7 +236,7 @@
   margin-bottom: 13px;
   border-radius: 50%;
   background: #edf3eb;
-  color: #508063;
+  color: #477258;
   display: grid;
   place-items: center;
   font-size: 16px;
@@ -250,7 +250,7 @@
 
 .stateCard p {
   margin: 0;
-  color: #7b887f;
+  color: #69746c;
   font-size: 14px;
   line-height: 1.6;
 }
@@ -363,7 +363,7 @@
   display: flex;
   flex-direction: column;
   gap: 7px;
-  color: #66806c;
+  color: #5e7664;
   font-size: 11px;
   font-weight: 650;
 }
@@ -411,7 +411,7 @@
   top: 50%;
   left: 13px;
   transform: translateY(-52%);
-  color: #789080;
+  color: #607568;
   font-size: 20px;
   font-weight: 400;
   pointer-events: none;
@@ -619,7 +619,7 @@
   align-items: center;
   gap: 4px;
   margin-top: 26px;
-  color: #789080;
+  color: #607568;
   font-size: 13px;
 }
 
