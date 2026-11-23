@@ -642,3 +642,10 @@
   font-size: 12px;
   font-weight: 700;
 }
+
+/* Small phones: one filter per row so the choices aren't cut off. */
+@media (max-width: 400px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}

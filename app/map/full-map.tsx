@@ -62,7 +62,7 @@ function spread(points: FullMapPoint[]) {
   });
 }
 
-export default function FullMap({ points, cities, t, locale }: { points: FullMapPoint[]; cities: JumpCity[]; t: Dictionary; locale: Locale }) {
+export default function FullMap({ points, cities, t, locale }: { points: FullMapPoint[]; cities: JumpCity[]; t: Pick<Dictionary, "map" | "status" | "reports" | "home">; locale: Locale }) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const markersRef = useRef<Map<string, CircleMarker>>(new Map());
