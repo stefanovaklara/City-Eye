@@ -1,17 +1,66 @@
 # CityEye
 
-CityEye is a civic reporting web app: neighbors report everyday city problems — potholes, broken streetlights, overflowing bins — and follow them until they're fixed. It starts with Macedonian cities and is built to work anywhere.
+**See something? Say something.** CityEye is a civic reporting web app: neighbors report everyday city problems — potholes, broken streetlights, overflowing bins — and follow them until they're fixed. It starts with North Macedonia and is built to work in any city.
+
+**Live:** [cityeye-mk.vercel.app](https://cityeye-mk.vercel.app) · Macedonian and English
+
+![CityEye home page](docs/screenshots/home.png)
+
+## Why
+
+Small problems stay unfixed because reporting them is a hassle and nobody can see what's already been reported. CityEye makes a report take about a minute, puts every report on a public map, and shows its status as the city works on it — so the same pothole isn't reported fifty times, and neighbors can see things actually getting fixed.
 
 ## Features
 
-- **Landing page** with live numbers from Supabase (open / in progress / resolved), latest reports, categories with counts, impact numbers, FAQ and city shortcuts
-- **Reports** (`/reports`): search (city names match in Cyrillic and Latin), category and status filters, sorting and "show more"; filters are kept in the URL so a view can be shared (`/reports?q=Skopje&status=open`)
-- **Report details** (`/reports/[id]`): status progress, location with "open in map", date, optional photo, share buttons (Viber, WhatsApp, Facebook, X, email, native share), copy-link, related reports, per-report page title and share preview
-- **Statistics** (`/stats`): reports shared, resolved share, this month, cities; weekly activity, status, categories and most active cities, each with hover details and a table view
-- **My reports** (`/my-reports`): reports sent from this browser are remembered locally, so people can follow their status without an account
-- **Report a problem** (`/report`): title, category, location, description and an optional photo (resized in the browser before upload). Works without JavaScript, has basic bot protection (honeypot + minimum fill time) and keeps what the person typed if something fails
-- **Macedonian / English**: picked from the browser language, switchable from the header, remembered in a cookie
-- **About** page, branded 404 and error pages, favicon, app icons, web manifest and Open Graph image
+**Reporting**
+- Interactive map of North Macedonia's municipalities: pick your city, pick the problem, and the form opens pre-filled
+- Report form with optional photo (resized in the browser), GPS location, address lookup that says whether the report will land on the map, and a "someone already reported this nearby" hint
+- Works without an account; optional profiles keep your reports in one place
+- Basic bot protection (honeypot, minimum fill time, rate limits)
+
+**Following up**
+- Reports list with search (Cyrillic and Latin city names), category and status filters, shareable URLs
+- Full-screen map of every report, colored by status, with city shortcuts and "my location"
+- Report pages with status progress, "Me too", comments, official updates and share buttons
+- Follow reports, conversations and neighborhoods, with an in-app notification inbox
+
+**Community and city**
+- Neighborhood pages for Skopje's municipalities and other cities, with discussions
+- Admin panel for status changes, official updates and moderation (flagging hides a post after 3 flags)
+- Statistics page with live charts and an open-data CSV export
+
+**Quality**
+- Bilingual MK/EN throughout, picked from the browser and switchable
+- Installable PWA with offline pages and automatic updates
+- WCAG AA contrast, screen-reader labels and keyboard support; Lighthouse accessibility 100
+- Row Level Security on every table, security headers, sitemap and robots
+
+<table>
+  <tr>
+    <td><img src="docs/screenshots/home-pick-problem.png" alt="Picking a problem after choosing a city on the map" /></td>
+    <td><img src="docs/screenshots/reports.png" alt="Reports list with filters" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/report-detail.png" alt="A report with status progress and Me too" /></td>
+    <td><img src="docs/screenshots/neighborhoods.png" alt="Neighborhoods page with map and search" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/stats.png" alt="Statistics with weekly chart" /></td>
+    <td>
+      <img src="docs/screenshots/mobile-home.png" alt="Home on a phone" width="32%" />
+      <img src="docs/screenshots/mobile-report.png" alt="Report form on a phone" width="32%" />
+      <img src="docs/screenshots/mobile-reports.png" alt="Reports on a phone" width="32%" />
+    </td>
+  </tr>
+</table>
+
+## Tech stack
+
+- **Next.js 16** (App Router, Server Components, Server Actions) and **React 19**
+- **Tailwind CSS 4** plus CSS modules
+- **Supabase**: Postgres with Row Level Security, Auth, Storage, database triggers for notifications
+- **Leaflet** with OpenStreetMap tiles, Nominatim for addresses
+- **Vercel** for hosting, preview deployments and a daily cron
 
 ## Getting started
 
@@ -26,53 +75,44 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | yes | Your Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Your Supabase anon (public) key |
-| `NEXT_PUBLIC_SITE_URL` | recommended in production | Public URL of the site, e.g. `https://cityeye.mk`. Used for absolute links in share previews |
+| `NEXT_PUBLIC_SUPABASE_URL` | yes | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | yes | Supabase anon (public) key |
+| `NEXT_PUBLIC_SITE_URL` | in production | Public URL, used for share previews, sitemap and sign-up emails |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | optional | Contact address shown on the Privacy page |
+| `CRON_SECRET` | on Vercel | Protects the daily `/api/keepalive` cron |
 
-On **Vercel** the same variables are set under Project → Settings → Environment Variables (already done for the `city-eye` project). Without them the build still succeeds, and pages show a "not available" message instead of data.
+Without the Supabase variables the build still succeeds and pages show a friendly "not available" state.
 
-### Supabase setup
+### Database
 
-Already applied to the City Eye project (migration `report_submissions_and_photos`). For a new project, run
-[`supabase/setup-report-submissions.sql`](supabase/setup-report-submissions.sql) once in **Supabase → SQL Editor**. It:
+The SQL lives in [`supabase/`](supabase). For a new Supabase project, run the files once in the SQL Editor in this order:
 
-1. adds an optional `image_url` column to `public.reports`
-2. makes new reports start as `open`
-3. adds a policy that lets visitors insert reports within the same limits as the form
-4. creates a public `report-photos` storage bucket (JPG/PNG/WebP, max 5 MB) and lets visitors upload to it
+1. `setup-report-submissions.sql`
+2. `admin-moderation.sql`
+3. `report-coordinates.sql`
+4. `report-supports.sql`
+5. `user-profiles.sql`
+6. `community.sql`
+7. `follows-notifications.sql`
 
-Until it's run, the form shows a friendly "submissions aren't enabled yet" message. If only the photo part is missing, reports are still saved without the photo.
-
-> Free Supabase projects are paused after a period of inactivity. If the site suddenly shows "Reports aren't available right now", open the Supabase dashboard and restore the project.
+To make someone an admin, add their email to `public.admins` (see the comment at the top of `admin-moderation.sql`).
 
 ## Project structure
 
 ```
-app/
-  page.tsx                 Landing page
-  reports/                 Reports list, filters and report details
-  report/                  "Report a problem" form and its server action
-  about/                   About page
-  stats/                   Statistics page
-  my-reports/              Reports saved in this browser
-  components/              Shared header, footer and language switcher
-  actions/locale.ts        Saves the chosen language
-lib/
-  supabase.ts              Supabase client
-  reports.ts               Report types, categories, statuses, date helpers
-  report-queries.ts        Shared, per-request cached report query
-  stats.ts                 Statistics and city detection (Cyrillic/Latin)
-  my-reports.ts            "My reports" storage in the browser
-  dictionaries.ts          Macedonian and English text
-  i18n.ts                  Detects the visitor's language
-supabase/
-  setup-report-submissions.sql
+app/            routes (home, reports, report, map, neighborhoods, stats, admin, profile…)
+app/components/ shared UI: header/footer, Macedonia map, report map, PWA helpers
+lib/            data queries, dictionaries (MK/EN), geo helpers, Supabase clients
+supabase/       SQL for tables, RLS policies and triggers
+public/         icons, manifest, service worker
 ```
 
-## Scripts
+## Credits
 
-- `npm run dev` — development server
-- `npm run build` — production build
-- `npm run start` — run the production build
-- `npm run lint` — ESLint
+- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL)
+- North Macedonia municipality boundaries from [klupp/opendata](https://github.com/klupp/opendata) (OpenStreetMap-derived)
+- Address search by [Nominatim](https://nominatim.org/)
+
+## License
+
+No open-source license has been chosen yet, so all rights are reserved. Please get in touch before reusing the code.
