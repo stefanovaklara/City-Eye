@@ -269,3 +269,36 @@
     padding: 18px;
   }
 }
+
+.danger summary {
+  color: #9b2c2c;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.danger[open] summary {
+  margin-bottom: 12px;
+}
+
+.dangerButton {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #b42318;
+  border-radius: 10px;
+  background: #b42318;
+  color: white;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.dangerButton:disabled {
+  border-color: #e4c4c0;
+  background: #f4e4e2;
+  color: #8f5b55;
+  cursor: not-allowed;
+}
+
+.dangerButton:focus-visible {
+  outline: 3px solid #b4231855;
+  outline-offset: 2px;
+}
