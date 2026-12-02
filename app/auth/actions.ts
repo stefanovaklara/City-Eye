@@ -109,6 +109,25 @@ export async function updateProfileAction(_previous: AuthState, formData: FormDa
   return { done: true };
 }
 
+export type DeleteState = { error?: "confirm" | "generic" };
+
+/** Deletes the signed-in person's account (see supabase/delete-account.sql). */
+export async function deleteAccountAction(_previous: DeleteState, formData: FormData): Promise<DeleteState> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login?next=/profile");
+  const typed = String(formData.get("confirm") ?? "").trim().toLocaleUpperCase();
+  if (typed !== "DELETE" && typed !== "ИЗБРИШИ") return { error: "confirm" };
+
+  const supabase = await createSupabaseServerClient();
+  const { error } = await supabase.rpc("delete_my_account");
+  if (error) return { error: "generic" };
+
+  // The account is gone; clear the session cookies too.
+  await supabase.auth.signOut().catch(() => {});
+  revalidatePath("/", "layout");
+  redirect("/");
+}
+
 export async function signOutAction() {
   const supabase = await createSupabaseServerClient();
   await supabase.auth.signOut();

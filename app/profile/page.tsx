@@ -7,6 +7,7 @@ import { fill, plural } from "@/lib/dictionaries";
 import { getI18n } from "@/lib/i18n";
 import { categoryLabel, formatDateTime, normalizeStatus, type Report } from "@/lib/reports";
 import { createSupabaseServerClient, getCurrentUser } from "@/lib/supabase-server";
+import DeleteAccount from "./delete-account";
 import ProfileForm from "./profile-form";
 import styles from "./profile.module.css";
 
@@ -95,7 +96,9 @@ export default async function ProfilePage() {
             </section>
             <section className={styles.panel}>
               <Link className={styles.textLink} href="/profile/password">{t.auth.changePassword} →</Link>
-              <p className={styles.note}>{t.auth.deleteNote}</p>
+            </section>
+            <section className={styles.panel}>
+              <DeleteAccount t={t.auth} />
             </section>
           </aside>
         </div>
