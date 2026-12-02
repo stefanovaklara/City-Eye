@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // Personal and admin pages stay out of search results.
-      disallow: ["/admin", "/profile", "/my-reports", "/notifications", "/login", "/signup", "/forgot-password", "/auth", "/offline", "/version"],
+      disallow: ["/admin", "/profile", "/my-reports", "/notifications", "/login", "/signup", "/forgot-password", "/auth", "/offline", "/version", "/api/"],
     },
     sitemap: `${siteUrl}/sitemap.xml`,
   };
