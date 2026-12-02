@@ -42,3 +42,7 @@ next-env.d.ts
 
 # WebStorm
 .idea/
+
+# local tool notes (kept out of the repo)
+CLAUDE.md
+AGENTS.md
