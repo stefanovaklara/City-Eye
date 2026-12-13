@@ -184,3 +184,9 @@ h1 span{display:inline-block;margin-top:4px}
 .report-icon.blue{background:#e6edf9;color:#3a5f9e}.status-blue{color:#3a5f9e}.report-icon.gold{color:#8a6b25}
 .status-gold{color:#866a24}
 .citymap{display:grid}.citymap>.citymap-mapview,.citymap>.citymap-categories{grid-area:1/1;min-width:0}
+.site-footer{border-top:1px solid var(--line);padding-top:26px!important;align-items:center;font-size:13px!important;color:#55625b!important}
+.footer-links{gap:21px!important}
+.footer-links a{color:#55625b;border-bottom:1px solid transparent;padding-bottom:1px}
+.footer-links a:hover{color:var(--brand);border-bottom-color:var(--brand)}
+.footer-made{color:#67736b}
+@media(max-width:760px){.site-footer{padding-top:20px!important;font-size:12px!important}.footer-links{gap:14px!important;row-gap:9px!important}}
