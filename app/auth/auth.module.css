@@ -180,3 +180,19 @@
   place-items: center;
   font-size: 22px;
 }
+
+.waiting {
+  margin: 14px auto 0;
+  max-width: 34ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #5c6861;
+}
+
+.done a {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand);
+}
