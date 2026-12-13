@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import Pwa from "@/app/components/pwa";
 import { getI18n } from "@/lib/i18n";
 import "./globals.css";
@@ -41,6 +42,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {children}
         <Pwa labels={t.pwa} />
+        <Analytics />
       </body>
     </html>
   );

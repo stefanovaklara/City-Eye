@@ -21,6 +21,7 @@ export default async function MapPage() {
   const [{ locale, t }, { reports, ok }] = await Promise.all([getI18n(), getAllReports()]);
 
   const points: FullMapPoint[] = [];
+  let unplaced = 0;
   const cityCounts = new Map<string, { label: string; count: number }>();
   for (const report of reports) {
     const status = normalizeStatus(report.status);
@@ -30,7 +31,10 @@ export default async function MapPage() {
     const exact = typeof report.latitude === "number" && typeof report.longitude === "number";
     // Reports without exact coordinates are still shown, at the centre of their city.
     const center = !exact && city ? cityCenters[city.key] : undefined;
-    if (!exact && !center) continue;
+    if (!exact && !center) {
+      unplaced += 1;
+      continue;
+    }
     points.push({
       id: String(report.id),
       title: report.title || t.reports.untitled,
@@ -56,7 +60,7 @@ export default async function MapPage() {
       {!ok ? (
         <p className={styles.error} role="alert">{t.reports.errorTitle}</p>
       ) : (
-        <FullMap points={points} cities={cities} t={{ map: t.map, status: t.status, reports: t.reports, home: t.home }} locale={locale} />
+        <FullMap points={points} unplaced={unplaced} cities={cities} t={{ map: t.map, status: t.status, reports: t.reports, home: t.home }} locale={locale} />
       )}
     </main>
   );
