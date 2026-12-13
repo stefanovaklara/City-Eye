@@ -131,7 +131,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
                           <input type="hidden" name="hidden" value={report.hidden ? "false" : "true"} />
                           <button className={styles.link} type="submit">{report.hidden ? t.admin.unhide : t.admin.hide}</button>
                         </form>
-                        {!report.hidden && <Link className={styles.link} href={`/reports/${encodeURIComponent(report.id)}`} target="_blank">{t.admin.view} ↗</Link>}
+                        {!report.hidden && <Link className={styles.link} href={`/reports/${encodeURIComponent(report.id)}`} target="_blank">{t.admin.view}</Link>}
                       </div>
                     </div>
                   </li>

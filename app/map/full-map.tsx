@@ -130,7 +130,7 @@ export default function FullMap({ points, unplaced = 0, cities, t, locale }: { p
           `<div class="map-popup"><span class="map-popup-status" style="--dot:${statusColor[point.status]}">${escapeHtml(point.statusLabel)}</span>` +
             `<strong>${escapeHtml(point.title)}</strong><small>${escapeHtml(point.meta)}</small>` +
             (point.approximate ? `<small><em>${escapeHtml(t.map.approximate)}</em></small>` : "") +
-            `<a href="/reports/${encodeURIComponent(point.id)}">${escapeHtml(t.home.viewReport)} →</a></div>`,
+            `<a href="/reports/${encodeURIComponent(point.id)}">${escapeHtml(t.home.viewReport)}</a></div>`,
         );
         marker.addTo(map);
         markersRef.current.set(point.id, marker);

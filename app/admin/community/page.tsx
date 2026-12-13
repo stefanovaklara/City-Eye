@@ -72,7 +72,7 @@ export default async function AdminCommunityPage() {
           <ul className={styles.list}>
             {rows.map((row) => (
               <li key={`${row.type}-${row.id}`} className={styles.row} data-hidden={row.hidden || undefined}>
-                <span className={styles.thumb} aria-hidden="true">{row.type === "discussion" ? "💬" : row.type === "reply" ? "↳" : "✎"}</span>
+                <span className={styles.thumb} aria-hidden="true">{row.type === "discussion" ? "#" : row.type === "reply" ? "↳" : "✎"}</span>
                 <div className={styles.info}>
                   <div className={styles.meta}>
                     <span>{typeLabel[row.type]}</span>
@@ -99,7 +99,7 @@ export default async function AdminCommunityPage() {
                       <input type="hidden" name="path" value={path} />
                       <button className={styles.link} type="submit">{t.community.delete}</button>
                     </form>
-                    <Link className={styles.link} href={row.href} target="_blank">{t.admin.open} ↗</Link>
+                    <Link className={styles.link} href={row.href} target="_blank">{t.admin.open}</Link>
                   </div>
                 </div>
               </li>

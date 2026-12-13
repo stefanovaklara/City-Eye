@@ -174,7 +174,7 @@ export default async function StatsPage() {
         ) : stats.total === 0 ? (
           <div className={styles.state} role="status">
             <p>{t.stats.empty}</p>
-            <Link className={styles.stateCta} href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
+            <Link className={styles.stateCta} href="/report">{t.common.reportCta}</Link>
           </div>
         ) : (
           <>

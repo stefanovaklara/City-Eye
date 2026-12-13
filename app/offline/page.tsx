@@ -20,8 +20,8 @@ export default function OfflinePage() {
         <div className={styles.stateCard} role="status" style={{ marginTop: 32 }}>
           <span className={styles.stateIcon} aria-hidden="true">⌁</span>
           <h1 lang="mk">Немаш интернет</h1>
-          <p lang="mk">Оваа страница не е зачувана на уредот. Провери ја врската и обиди се повторно — пријавите што веќе си ги отворил/а се достапни и без интернет.</p>
-          <p lang="en">You’re offline. This page isn’t saved on your device yet. Check your connection and try again — reports you’ve opened before still work offline.</p>
+          <p lang="mk">Оваа страница не е зачувана на уредот. Провери ја врската и обиди се повторно. Пријавите што веќе си ги отворил/а се достапни и без интернет.</p>
+          <p lang="en">You’re offline. This page isn’t saved on your device yet. Check your connection and try again. Reports you’ve opened before still work offline.</p>
           <div className={styles.stateActions}>
             <RetryButton className={styles.stateLink} label="Обиди се пак · Try again" />
             <Link className={styles.stateLink} href="/">CityEye</Link>

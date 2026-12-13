@@ -1,6 +1,6 @@
 # CityEye
 
-**See something? Say something.** CityEye is a civic reporting web app: neighbors report everyday city problems — potholes, broken streetlights, overflowing bins — and follow them until they're fixed. It starts with North Macedonia and is built to work in any city.
+**See something? Say something.** CityEye is a civic reporting web app: neighbors report everyday city problems such as potholes, broken streetlights, and overflowing bins, and follow them until they're fixed. It starts with North Macedonia and is built to work in any city.
 
 **Live:** [cityeye-mk.vercel.app](https://cityeye-mk.vercel.app) · Macedonian and English
 
@@ -8,7 +8,7 @@
 
 ## Why
 
-Small problems stay unfixed because reporting them is a hassle and nobody can see what's already been reported. CityEye makes a report take about a minute, puts every report on a public map, and shows its status as the city works on it — so the same pothole isn't reported fifty times, and neighbors can see things actually getting fixed.
+Small problems stay unfixed because reporting them is a hassle and nobody can see what's already been reported. CityEye makes a report take about a minute, puts every report on a public map, and shows its status as the city works on it. That way the same pothole isn't reported fifty times, and neighbors can see things get fixed.
 
 ## Features
 

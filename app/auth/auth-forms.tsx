@@ -102,7 +102,7 @@ export function NewPasswordForm({ t }: { t: Labels }) {
     <form className={styles.form} action={action}>
       {state.done && (
         <p className={styles.success} role="status">
-          {t.passwordSaved} <Link href="/profile">{t.profileTitle} →</Link>
+          {t.passwordSaved} <Link href="/profile">{t.profileTitle}</Link>
         </p>
       )}
       <ErrorBox state={state} t={t} />

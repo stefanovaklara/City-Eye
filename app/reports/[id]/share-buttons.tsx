@@ -29,7 +29,7 @@ export default function ShareButtons({ url, text, labels }: { url: string; text:
             className={styles.sharePill}
             onClick={() => navigator.share({ title: text, text, url }).catch(() => {})}
           >
-            <span aria-hidden="true">↗</span> {labels.share}
+            {labels.share}
           </button>
         )}
         {networks.map((network) => (

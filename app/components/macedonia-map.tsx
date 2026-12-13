@@ -9,15 +9,6 @@ import { fill } from "@/lib/dictionaries";
 import { categoryOrder, type CategoryKey } from "@/lib/reports";
 import { MAP_VIEW_BOX, macedoniaRegions } from "@/lib/macedonia-map-data";
 
-const categoryIcon: Record<CategoryKey, string> = {
-  roads: "🛣",
-  lighting: "💡",
-  waste: "🗑",
-  parks: "🌳",
-  water: "💧",
-  other: "📍",
-};
-
 const categoryTone: Record<CategoryKey, "coral" | "gold" | "green" | "blue" | "gray"> = {
   roads: "coral",
   lighting: "gold",
@@ -278,7 +269,6 @@ export default function MacedoniaMap({
                 href={`/report?city=${encodeURIComponent(citySlug)}&category=${key}`}
                 className={`citymap-chip tone-${categoryTone[key]}`}
               >
-                <span className="citymap-chip-icon" aria-hidden="true">{categoryIcon[key]}</span>
                 <span>{t.categories[key]}</span>
               </Link>
             ))}

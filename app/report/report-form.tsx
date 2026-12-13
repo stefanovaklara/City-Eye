@@ -312,7 +312,7 @@ export default function ReportForm({ t, categories, locale, nearbyCandidates = [
                       {item.location ? ` · ${item.location}` : ""}
                       {item.supportCount > 0 ? ` · ✋ ${item.supportCount}` : ""}
                     </span>
-                    <span className={styles.nearbyCta}>{t.nearbyOpen} ↗</span>
+                    <span className={styles.nearbyCta}>{t.nearbyOpen}</span>
                   </a>
                 </li>
               ))}
@@ -394,7 +394,7 @@ export default function ReportForm({ t, categories, locale, nearbyCandidates = [
           </p>
         </div>
         <button className={styles.submit} type="submit" disabled={isPending || preparingPhoto} aria-busy={isPending || undefined}>
-          {isPending ? t.submitting : t.submit} <span aria-hidden="true">↗</span>
+          {isPending ? t.submitting : t.submit}
         </button>
       </div>
     </form>

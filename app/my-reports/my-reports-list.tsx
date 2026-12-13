@@ -40,7 +40,7 @@ export default function MyReportsList({ t, locale }: { t: Labels; locale: Locale
         <span aria-hidden="true">+</span>
         <h2>{t.myReports.emptyTitle}</h2>
         <p>{t.myReports.emptyText}</p>
-        <Link className={styles.cta} href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
+        <Link className={styles.cta} href="/report">{t.common.reportCta}</Link>
       </div>
     );
   }
@@ -98,7 +98,7 @@ export default function MyReportsList({ t, locale }: { t: Labels; locale: Locale
               </ol>
               <div className={styles.actions}>
                 <Link className={styles.view} href={`/reports/${encodeURIComponent(report.id)}`} aria-label={fill(t.reports.viewAria, { title })}>
-                  {t.detail.metaTitle} <span aria-hidden="true">→</span>
+                  {t.detail.metaTitle}
                 </Link>
                 <button className={styles.remove} type="button" onClick={() => removeMyReport(item.id)}>{t.myReports.remove}</button>
               </div>

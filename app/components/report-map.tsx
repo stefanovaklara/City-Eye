@@ -79,7 +79,7 @@ export default function ReportMap({
           marker.bindPopup(
             `<div class="map-popup"><span class="map-popup-status" style="--dot:${statusColor[point.status]}">${escapeHtml(point.statusLabel)}</span>` +
               `<strong>${escapeHtml(point.title)}</strong><small>${escapeHtml(point.meta)}</small>` +
-              `<a href="/reports/${encodeURIComponent(point.id)}">${escapeHtml(viewLabel)} →</a></div>`,
+              `<a href="/reports/${encodeURIComponent(point.id)}">${escapeHtml(viewLabel)}</a></div>`,
           );
         }
         return marker.addTo(map!);

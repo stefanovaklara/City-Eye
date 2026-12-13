@@ -63,7 +63,7 @@ export default async function ReportPage({ searchParams }: PageProps<"/report">)
               {user ? (
                 <><span aria-hidden="true">●</span> {user.displayName ? fill(t.form.signedInAs, { name: user.displayName }) : t.form.signedInAnonymous}</>
               ) : (
-                <>{t.form.signInHint} <Link href="/login?next=/report">{t.common.navLogin} →</Link></>
+                <>{t.form.signInHint} <Link href="/login?next=/report">{t.common.navLogin}</Link></>
               )}
             </p>
             <div className={styles.card}>

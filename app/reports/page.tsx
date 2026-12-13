@@ -58,7 +58,7 @@ export default async function ReportsPage({ searchParams }: PageProps<"/reports"
             <h1 id="reports-title">{t.reports.title}</h1>
             <p>{t.reports.intro}</p>
           </div>
-          <Link className={styles.introCta} href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
+          <Link className={styles.introCta} href="/report">{t.common.reportCta}</Link>
         </div>
 
         {hasError ? (
