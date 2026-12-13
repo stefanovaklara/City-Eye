@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect } from "react";
 import type { Dictionary } from "@/lib/dictionaries";
 import { forgotPasswordAction, signInAction, signUpAction, updatePasswordAction, type AuthError, type AuthState } from "./actions";
 import styles from "./auth.module.css";
@@ -21,6 +22,44 @@ const errorKey: Record<AuthError, keyof Labels> = {
 
 function ErrorBox({ state, t }: { state: AuthState; t: Labels }) {
   return state.error ? <p className={styles.error} role="alert">{t[errorKey[state.error]] as string}</p> : null;
+}
+
+// After the confirmation link is opened (often in the installed app, which has
+// its own window), this page would otherwise sit on "check your email" forever.
+function ConfirmWatcher() {
+  const router = useRouter();
+  useEffect(() => {
+    let stopped = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const startedAt = Date.now();
+    const check = async () => {
+      if (stopped) return;
+      try {
+        const res = await fetch("/auth/session-check", { cache: "no-store" });
+        const json = (await res.json()) as { signedIn?: boolean };
+        if (!stopped && json.signedIn) {
+          router.replace("/profile");
+          return;
+        }
+      } catch {
+        // offline or a hiccup: just try again on the next tick
+      }
+      if (!stopped && Date.now() - startedAt < 10 * 60 * 1000) timer = setTimeout(check, 3000);
+    };
+    const onWake = () => {
+      if (document.visibilityState === "visible") void check();
+    };
+    timer = setTimeout(check, 2000);
+    document.addEventListener("visibilitychange", onWake);
+    window.addEventListener("focus", onWake);
+    return () => {
+      stopped = true;
+      if (timer) clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onWake);
+      window.removeEventListener("focus", onWake);
+    };
+  }, [router]);
+  return null;
 }
 
 export function SignInForm({ t, next, linkError }: { t: Labels; next: string; linkError: boolean }) {
@@ -51,6 +90,9 @@ export function SignUpForm({ t }: { t: Labels }) {
         <span aria-hidden="true">✉</span>
         <h2>{t.checkEmailTitle}</h2>
         <p className={styles.intro}>{t.checkEmail.replace("{email}", state.email ?? "")}</p>
+        <p className={styles.waiting}>{t.checkEmailWaiting}</p>
+        <Link href="/profile">{t.checkEmailDone}</Link>
+        <ConfirmWatcher />
       </div>
     );
   }
