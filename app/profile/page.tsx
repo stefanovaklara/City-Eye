@@ -58,7 +58,7 @@ export default async function ProfilePage() {
             {reports.length === 0 ? (
               <div className={styles.empty}>
                 <p>{t.auth.myReportsEmpty}</p>
-                <Link className={styles.primary} href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
+                <Link className={styles.primary} href="/report">{t.common.reportCta}</Link>
               </div>
             ) : (
               <ul className={styles.list}>
@@ -95,7 +95,7 @@ export default async function ProfilePage() {
               <ProfileForm t={t.auth} displayName={user.displayName ?? ""} showName={user.showName} />
             </section>
             <section className={styles.panel}>
-              <Link className={styles.textLink} href="/profile/password">{t.auth.changePassword} →</Link>
+              <Link className={styles.textLink} href="/profile/password">{t.auth.changePassword}</Link>
             </section>
             <section className={styles.panel}>
               <DeleteAccount t={t.auth} />

@@ -9,15 +9,6 @@ import { fill } from "@/lib/dictionaries";
 import { categoryOrder, type CategoryKey } from "@/lib/reports";
 import { MAP_VIEW_BOX, macedoniaRegions } from "@/lib/macedonia-map-data";
 
-const categoryIcon: Record<CategoryKey, string> = {
-  roads: "🛣",
-  lighting: "💡",
-  waste: "🗑",
-  parks: "🌳",
-  water: "💧",
-  other: "📍",
-};
-
 const categoryTone: Record<CategoryKey, "coral" | "gold" | "green" | "blue" | "gray"> = {
   roads: "coral",
   lighting: "gold",
@@ -202,8 +193,8 @@ export default function MacedoniaMap({
 
   return (
     <div className="citymap" aria-label={t.home.pickerAria}>
-      {!citySlug ? (
-        <>
+      {/* The map stays in place (hidden) while picking a problem, so the card keeps its height and nothing jumps. */}
+      <div className="citymap-mapview" inert={Boolean(citySlug)} aria-hidden={citySlug ? true : undefined} style={citySlug ? { visibility: "hidden" } : undefined}>
           <div className="citymap-head">
             <span className="citymap-step">{title ?? t.home.pickerCityStep}</span>
             <span className="citymap-hint">{hint ?? t.home.pickerCityHint}</span>
@@ -258,11 +249,11 @@ export default function MacedoniaMap({
             <button type="button" onClick={() => zoomBy(1 / 1.5)} aria-label={t.home.zoomOut} disabled={!zoomed}>−</button>
           </div>
           </div>
-          {hovered && (
+          {hovered && !citySlug && (
             <div className="citymap-tag" aria-hidden="true">{areaName(hovered, locale)}</div>
           )}
-        </>
-      ) : (
+      </div>
+      {citySlug && (
         <div className="citymap-categories">
           <div className="citymap-head">
             <button type="button" className="citymap-back" onClick={() => setCitySlug(null)}>{t.home.pickerBack}</button>
@@ -278,7 +269,6 @@ export default function MacedoniaMap({
                 href={`/report?city=${encodeURIComponent(citySlug)}&category=${key}`}
                 className={`citymap-chip tone-${categoryTone[key]}`}
               >
-                <span className="citymap-chip-icon" aria-hidden="true">{categoryIcon[key]}</span>
                 <span>{t.categories[key]}</span>
               </Link>
             ))}

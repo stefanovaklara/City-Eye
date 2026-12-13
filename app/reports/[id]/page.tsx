@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps<"/reports/[id]">): 
   if (!report) return { title: t.detail.notFoundTitle, robots: { index: false } };
 
   const title = report.title || t.reports.untitled;
-  const description = [report.location, report.description].filter(Boolean).join(" — ").slice(0, 160) || t.meta.siteDescription;
+  const description = [report.location, report.description].filter(Boolean).join(". ").slice(0, 160) || t.meta.siteDescription;
   return {
     title,
     description,
@@ -126,7 +126,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
             <div>
               <strong>{t.detail.submittedTitle}</strong>
               <p>{photoSkipped ? t.detail.photoSkipped : t.detail.submittedText}</p>
-              <p className={styles.savedHint}>{t.detail.savedHint} <Link href="/my-reports">{t.detail.myReportsLink} →</Link></p>
+              <p className={styles.savedHint}>{t.detail.savedHint} <Link href="/my-reports">{t.detail.myReportsLink}</Link></p>
             </div>
           </div>
         )}
@@ -159,7 +159,7 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
                   <p className={styles.factValue}>{report.location || t.reports.noLocation}</p>
                   {report.location && (
                     <a className={styles.mapLink} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hasCoordinates ? `${report.latitude},${report.longitude}` : report.location)}`} target="_blank" rel="noopener noreferrer">
-                      {t.detail.openMap} <span aria-hidden="true">↗</span>
+                      {t.detail.openMap}
                     </a>
                   )}
                 </div>
@@ -214,8 +214,8 @@ export default async function ReportDetailsPage({ params, searchParams }: PagePr
             <div className={styles.cardActions}>
               <CopyLinkButton labels={{ idle: t.detail.copyLink, copied: t.detail.copied, failed: t.detail.copyFailed }} />
               <div className={styles.actionLinks}>
-                {justSubmitted && <Link className={styles.moreLink} href="/report">{t.detail.reportAnother} <span aria-hidden="true">↗</span></Link>}
-                <Link className={styles.moreLink} href="/reports">{t.detail.moreReports} <span aria-hidden="true">→</span></Link>
+                {justSubmitted && <Link className={styles.moreLink} href="/report">{t.detail.reportAnother}</Link>}
+                <Link className={styles.moreLink} href="/reports">{t.detail.moreReports}</Link>
               </div>
             </div>
           </article>

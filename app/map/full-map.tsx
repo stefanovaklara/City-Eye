@@ -62,7 +62,7 @@ function spread(points: FullMapPoint[]) {
   });
 }
 
-export default function FullMap({ points, cities, t, locale }: { points: FullMapPoint[]; cities: JumpCity[]; t: Pick<Dictionary, "map" | "status" | "reports" | "home">; locale: Locale }) {
+export default function FullMap({ points, unplaced = 0, cities, t, locale }: { points: FullMapPoint[]; unplaced?: number; cities: JumpCity[]; t: Pick<Dictionary, "map" | "status" | "reports" | "home">; locale: Locale }) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const markersRef = useRef<Map<string, CircleMarker>>(new Map());
@@ -130,7 +130,7 @@ export default function FullMap({ points, cities, t, locale }: { points: FullMap
           `<div class="map-popup"><span class="map-popup-status" style="--dot:${statusColor[point.status]}">${escapeHtml(point.statusLabel)}</span>` +
             `<strong>${escapeHtml(point.title)}</strong><small>${escapeHtml(point.meta)}</small>` +
             (point.approximate ? `<small><em>${escapeHtml(t.map.approximate)}</em></small>` : "") +
-            `<a href="/reports/${encodeURIComponent(point.id)}">${escapeHtml(t.home.viewReport)} →</a></div>`,
+            `<a href="/reports/${encodeURIComponent(point.id)}">${escapeHtml(t.home.viewReport)}</a></div>`,
         );
         marker.addTo(map);
         markersRef.current.set(point.id, marker);
@@ -228,7 +228,9 @@ export default function FullMap({ points, cities, t, locale }: { points: FullMap
 
         {listOpen && (
           <div className={styles.list}>
-            <p className={styles.count}>{points.length === 0 ? t.map.empty : inViewPoints.length === 0 ? t.map.noneInView : plural(locale, inViewPoints.length, t.map.inView)}</p>
+            <p className={styles.count}>
+              {points.length === 0 ? (unplaced > 0 ? plural(locale, unplaced, t.map.notShown) : t.map.empty) : inViewPoints.length === 0 ? t.map.noneInView : plural(locale, inViewPoints.length, t.map.inView)}
+            </p>
             <ul>
               {inViewPoints.slice(0, 50).map((point) => (
                 <li key={point.id}>
@@ -243,6 +245,7 @@ export default function FullMap({ points, cities, t, locale }: { points: FullMap
                 </li>
               ))}
             </ul>
+            {points.length > 0 && unplaced > 0 && <p className={styles.count}>{plural(locale, unplaced, t.map.notShown)}</p>}
           </div>
         )}
       </aside>

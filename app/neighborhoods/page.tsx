@@ -49,7 +49,7 @@ export default async function NeighborhoodsPage() {
         <header className={local.hero}>
           <span className={styles.eyebrow}>{c.eyebrow}</span>
           <h1>{c.title}</h1>
-          <p>{c.intro} <Link href="/report">{c.reportInstead} →</Link></p>
+          <p>{c.intro} <Link href="/report">{c.reportInstead}</Link></p>
         </header>
 
         <AreaPicker areas={pickerAreas} t={{ home: t.home, categories: t.categories, community: t.community }} locale={locale} />

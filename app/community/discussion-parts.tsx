@@ -21,7 +21,7 @@ export function DiscussionCard({ discussion, t, locale, showArea = false }: { di
       <span className={styles.excerpt}>{excerpt}</span>
       <span className={styles.cardMeta}>
         <span>{discussion.author_name || (discussion.is_official ? t.officialName : t.neighbor)}</span>
-        <span>💬 {discussion.reply_count > 0 ? plural(locale, discussion.reply_count, t.replies) : t.noReplies}</span>
+        <span>{discussion.reply_count > 0 ? plural(locale, discussion.reply_count, t.replies) : t.noReplies}</span>
         <span>{fill(t.active, { time: formatRelative(discussion.last_activity_at, locale) ?? "" })}</span>
       </span>
     </Link>
@@ -40,7 +40,7 @@ export function Guidelines({ t }: { t: Dictionary["community"] }) {
       </ol>
       <p className={styles.guidelinesNote}>{t.guidelinesFlag}</p>
       <p className={styles.emergency}><strong>112</strong> {t.emergency}</p>
-      <Link className={styles.reportLink} href="/report">{t.reportInstead} <span aria-hidden="true">→</span></Link>
+      <Link className={styles.reportLink} href="/report">{t.reportInstead}</Link>
     </aside>
   );
 }

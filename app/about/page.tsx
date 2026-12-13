@@ -107,7 +107,7 @@ export default async function AboutPage() {
           <p>{t.about.ctaText}</p>
         </div>
         <div className={styles.ctaActions}>
-          <Link className={styles.ctaPrimary} href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
+          <Link className={styles.ctaPrimary} href="/report">{t.common.reportCta}</Link>
           <Link className={styles.ctaSecondary} href="/reports">{t.common.exploreReports}</Link>
         </div>
       </section>

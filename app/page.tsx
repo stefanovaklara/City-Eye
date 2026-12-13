@@ -38,8 +38,8 @@ function PulseStrip({ t, locale, data }: { t: Dictionary; locale: Locale; data: 
   const number = new Intl.NumberFormat(locale);
   const count = (value: number) => (data.ok ? number.format(value) : "—");
   const pulse = [
-    { key: "open", icon: "!", tone: "coral", title: t.home.pulseOpenTitle, sub: t.home.pulseOpenSub, value: data.ok ? data.counts.open : 0 },
-    { key: "in_progress", icon: "↻", tone: "gold", title: t.home.pulseProgressTitle, sub: t.home.pulseProgressSub, value: data.ok ? data.counts.in_progress : 0 },
+    { key: "open", icon: "!", tone: "gold", title: t.home.pulseOpenTitle, sub: t.home.pulseOpenSub, value: data.ok ? data.counts.open : 0 },
+    { key: "in_progress", icon: "↻", tone: "blue", title: t.home.pulseProgressTitle, sub: t.home.pulseProgressSub, value: data.ok ? data.counts.in_progress : 0 },
     { key: "resolved", icon: "✓", tone: "green", title: t.home.pulseResolvedTitle, sub: t.home.pulseResolvedSub, value: data.ok ? data.counts.resolved : 0 },
   ] as const;
 
@@ -48,7 +48,7 @@ function PulseStrip({ t, locale, data }: { t: Dictionary; locale: Locale; data: 
       <div className="pulse-strip-head">
         <span className="eyebrow">{t.home.pulseEyebrow}</span>
         <h2>{t.home.pulseTitle}</h2>
-        <Link className="all-reports" href="/reports">{t.home.pulseAll} <span aria-hidden="true">→</span></Link>
+        <Link className="all-reports" href="/reports">{t.home.pulseAll}</Link>
       </div>
       {pulse.map((row) => (
         <Link className="pulse-strip-item" href={`/reports?status=${row.key}`} key={row.key}>
@@ -76,7 +76,7 @@ function Impact({ t, locale, data }: { t: Dictionary; locale: Locale; data: Home
       <div className="impact-copy">
         <span className="eyebrow">{t.home.impactEyebrow}</span>
         <h2 id="impact-title">{t.home.impactTitle}</h2>
-        <Link className="recent-link" href="/stats">{t.home.impactLink} <span aria-hidden="true">→</span></Link>
+        <Link className="recent-link" href="/stats">{t.home.impactLink}</Link>
       </div>
       <dl className="impact-numbers">
         {items.map((item) => (
@@ -119,7 +119,7 @@ function FinalCta({ t }: { t: Dictionary }) {
         <p>{t.about.ctaText}</p>
       </div>
       <div className="final-cta-actions">
-        <Link className="final-cta-primary" href="/report">{t.common.reportCta} <span aria-hidden="true">↗</span></Link>
+        <Link className="final-cta-primary" href="/report">{t.common.reportCta}</Link>
         <Link className="final-cta-secondary" href="/reports">{t.common.exploreReports}</Link>
       </div>
     </section>
@@ -137,7 +137,7 @@ export default async function Home() {
           <div className="eyebrow hero-kicker">{t.home.kicker}</div>
           <h1>{t.home.titleA}<br /><span>{t.home.titleB}</span></h1>
           <p className="hero-description">{t.home.description}</p>
-          <div className="hero-actions"><Link className="button button-primary" href="/report">{t.home.primary} <span aria-hidden="true">↗</span></Link><Link className="button button-secondary" href="/reports">{t.home.secondary}</Link></div>
+          <div className="hero-actions"><Link className="button button-primary" href="/report">{t.home.primary}</Link><Link className="button button-secondary" href="/reports">{t.home.secondary}</Link></div>
         </div>
         <CityVisual t={t} locale={locale} data={data} />
       </section>

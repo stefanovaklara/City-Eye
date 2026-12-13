@@ -101,7 +101,7 @@
 }
 
 .status[data-status="open"] { background: #f7f0dc; color: #846623; }
-.status[data-status="in_progress"] { background: #f8e8e0; color: #965739; }
+.status[data-status="in_progress"] { background: #e6edf9; color: #3a5f9e; }
 .status[data-status="resolved"] { background: #e8f1e8; color: #3c7553; }
 
 .card h2 {
