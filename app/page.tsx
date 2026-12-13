@@ -38,8 +38,8 @@ function PulseStrip({ t, locale, data }: { t: Dictionary; locale: Locale; data: 
   const number = new Intl.NumberFormat(locale);
   const count = (value: number) => (data.ok ? number.format(value) : "—");
   const pulse = [
-    { key: "open", icon: "!", tone: "coral", title: t.home.pulseOpenTitle, sub: t.home.pulseOpenSub, value: data.ok ? data.counts.open : 0 },
-    { key: "in_progress", icon: "↻", tone: "gold", title: t.home.pulseProgressTitle, sub: t.home.pulseProgressSub, value: data.ok ? data.counts.in_progress : 0 },
+    { key: "open", icon: "!", tone: "gold", title: t.home.pulseOpenTitle, sub: t.home.pulseOpenSub, value: data.ok ? data.counts.open : 0 },
+    { key: "in_progress", icon: "↻", tone: "blue", title: t.home.pulseProgressTitle, sub: t.home.pulseProgressSub, value: data.ok ? data.counts.in_progress : 0 },
     { key: "resolved", icon: "✓", tone: "green", title: t.home.pulseResolvedTitle, sub: t.home.pulseResolvedSub, value: data.ok ? data.counts.resolved : 0 },
   ] as const;
 
