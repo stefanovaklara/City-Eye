@@ -183,3 +183,4 @@ h1 span{display:inline-block;margin-top:4px}
 .citymap-svg .citymap-region.is-live:hover,.citymap-svg .citymap-region.is-live.is-hovered,.citymap-svg .citymap-region.is-live:focus-visible{fill:#2b7055}
 .report-icon.blue{background:#e6edf9;color:#3a5f9e}.status-blue{color:#3a5f9e}.report-icon.gold{color:#8a6b25}
 .status-gold{color:#866a24}
+.citymap{display:grid}.citymap>.citymap-mapview,.citymap>.citymap-categories{grid-area:1/1;min-width:0}

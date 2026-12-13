@@ -202,8 +202,8 @@ export default function MacedoniaMap({
 
   return (
     <div className="citymap" aria-label={t.home.pickerAria}>
-      {!citySlug ? (
-        <>
+      {/* The map stays in place (hidden) while picking a problem, so the card keeps its height and nothing jumps. */}
+      <div className="citymap-mapview" inert={Boolean(citySlug)} aria-hidden={citySlug ? true : undefined} style={citySlug ? { visibility: "hidden" } : undefined}>
           <div className="citymap-head">
             <span className="citymap-step">{title ?? t.home.pickerCityStep}</span>
             <span className="citymap-hint">{hint ?? t.home.pickerCityHint}</span>
@@ -258,11 +258,11 @@ export default function MacedoniaMap({
             <button type="button" onClick={() => zoomBy(1 / 1.5)} aria-label={t.home.zoomOut} disabled={!zoomed}>−</button>
           </div>
           </div>
-          {hovered && (
+          {hovered && !citySlug && (
             <div className="citymap-tag" aria-hidden="true">{areaName(hovered, locale)}</div>
           )}
-        </>
-      ) : (
+      </div>
+      {citySlug && (
         <div className="citymap-categories">
           <div className="citymap-head">
             <button type="button" className="citymap-back" onClick={() => setCitySlug(null)}>{t.home.pickerBack}</button>
